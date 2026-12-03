@@ -162,7 +162,7 @@ module.exports = {
     title: "Mentions légales",
     lastUpdated: "Dernière mise à jour : décembre 2026",
     sections: [
-      { h: "1. Éditeur du site", p: "Le présent site est édité par The Wealthy Walk. Directeur de la publication : [Nom complet]. Siège social : [Adresse]. Email : hello@thealthywalk.com." },
+      { h: "1. Éditeur du site", p: "Le présent site est édité par The Wealthy Walk. Directeur de la publication : Benabderrahmane Lahouari. Email : hello@thealthywalk.com." },
       { h: "2. Hébergement", p: "Ce site est hébergé par Hostinger International Ltd, 61 Lordou Vironos, 6023 Larnaca, Chypre." },
       { h: "3. Propriété intellectuelle", p: "L'ensemble des contenus du site (textes, graphiques, logos, code) est la propriété de The Wealthy Walk ou de ses ayants droit. Toute reproduction sans autorisation écrite préalable est interdite." },
       { h: "4. Responsabilité", p: "The Wealthy Walk s'efforce d'assurer l'exactitude des informations publiées mais ne peut en garantir l'exhaustivité. L'utilisation du site se fait sous votre propre responsabilité." },

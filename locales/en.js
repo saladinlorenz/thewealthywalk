@@ -162,7 +162,7 @@ module.exports = {
     title: "Legal Notice",
     lastUpdated: "Last updated: December 2026",
     sections: [
-      { h: "1. Site publisher", p: "This website is published by The Wealthy Walk. Managing director: [Full name]. Registered address: [Address]. Email: hello@thealthywalk.com. Publication director: [Full name]." },
+      { h: "1. Site publisher", p: "This website is published by The Wealthy Walk. Managing director: Benabderrahmane Lahouari. Email: hello@thealthywalk.com. Publication director: Benabderrahmane Lahouari." },
       { h: "2. Hosting", p: "This site is hosted by Hostinger International Ltd, 61 Lordou Vironos, 6023 Larnaca, Cyprus." },
       { h: "3. Intellectual property", p: "All content on this site (texts, graphics, logos, code) is the property of The Wealthy Walk or its licensors. Any reproduction without prior written permission is prohibited." },
       { h: "4. Liability", p: "The Wealthy Walk strives to keep information accurate and up to date, but cannot guarantee its completeness. Use of this site is at your own risk." },
