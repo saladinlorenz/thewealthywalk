@@ -1,0 +1,36 @@
+  </main>
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <a href="/" class="logo">
+          <span class="logo-mark">TW</span>
+          The Wealthy Walk
+        </a>
+        <p><%= t.footer.text %></p>
+      </div>
+      <div>
+        <h4><%= t.footer.company %></h4>
+        <a href="/"><%= t.nav.home %></a>
+        <a href="/about"><%= t.nav.about %></a>
+        <a href="/services"><%= t.nav.services %></a>
+        <a href="/contact"><%= t.nav.contact %></a>
+      </div>
+      <div>
+        <h4><%= t.footer.services %></h4>
+        <a href="/services"><%= t.services.list[0].name %></a>
+        <a href="/services"><%= t.services.list[1].name %></a>
+        <a href="/services"><%= t.services.list[2].name %></a>
+        <a href="/services"><%= t.services.list[3].name %></a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="container">
+        © <%= new Date().getFullYear() %> The Wealthy Walk. <%= t.footer.rights %>
+        · <a href="/legal"><%= t.legal.title %></a>
+        · <a href="/privacy"><%= t.privacy.title %></a>
+      </div>
+    </div>
+  </footer>
+  <script src="/js/main.js" defer></script>
+</body>
+</html>

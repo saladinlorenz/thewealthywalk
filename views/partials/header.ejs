@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="<%= locale %>">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title><%= meta.title %> | The Wealthy Walk</title>
+  <meta name="description" content="<%= meta.description %>">
+  <link rel="canonical" href="https://thealthywalk.com<%= typeof canonicalPath !== 'undefined' ? canonicalPath : '' %>">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="The Wealthy Walk">
+  <meta property="og:title" content="<%= meta.title %>">
+  <meta property="og:description" content="<%= meta.description %>">
+  <meta property="og:url" content="https://thealthywalk.com<%= typeof canonicalPath !== 'undefined' ? canonicalPath : '' %>">
+  <meta property="og:locale" content="<%= locale === 'fr' ? 'fr_FR' : 'en_US' %>">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="<%= meta.title %>">
+  <meta name="twitter:description" content="<%= meta.description %>">
+
+  <!-- Alternate language -->
+  <link rel="alternate" hreflang="<%= locale %>" href="https://thealthywalk.com<%= typeof canonicalPath !== 'undefined' ? canonicalPath : '' %>">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/style.css">
+
+  <script type="application/ld+json">
+  <%- JSON.stringify({
+    "@context": "https://schema.org",
+    "@type": "ProfessionalService",
+    "name": "The Wealthy Walk",
+    "url": "https://thealthywalk.com",
+    "email": "hello@thealthywalk.com",
+    "description": meta.description,
+    "areaServed": "Worldwide",
+    "serviceType": ["AI Automation", "Creative Production", "Web Development", "Data Operations"]
+  }) %>
+  </script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav">
+      <a href="/" class="logo">
+        <span class="logo-mark">TW</span>
+        The Wealthy Walk
+      </a>
+      <input type="checkbox" id="nav-toggle" class="nav-toggle">
+      <label for="nav-toggle" class="nav-toggle-label" aria-label="Menu">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </label>
+      <nav class="nav-links">
+        <a href="/"><%= t.nav.home %></a>
+        <a href="/about"><%= t.nav.about %></a>
+        <a href="/services"><%= t.nav.services %></a>
+        <a href="/?lang=<%= t.switchTo %>" class="lang-switch" title="Switch language"><%= t.switchLabel %></a>
+        <a href="/contact" class="btn"><%= t.nav.contact %></a>
+      </nav>
+    </div>
+  </header>
+  <main>

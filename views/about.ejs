@@ -1,0 +1,38 @@
+<%- include('partials/header') %>
+
+<section class="page-hero">
+  <div class="container">
+    <span class="eyebrow reveal"><%= t.about.eyebrow %></span>
+    <h1 class="reveal"><%= t.about.title %></h1>
+    <p class="reveal"><%= t.about.sub %></p>
+  </div>
+</section>
+
+<section class="container section">
+  <div class="about-grid">
+    <div class="about-copy reveal">
+      <h2><%= t.about.copyTitle %></h2>
+      <% t.about.paragraphs.forEach(function(p) { %>
+      <p><%= p %></p>
+      <% }) %>
+    </div>
+    <div class="about-values">
+      <% t.about.values.forEach(function(v) { %>
+      <div class="value-card reveal">
+        <h3><%= v.t %></h3>
+        <p><%= v.d %></p>
+      </div>
+      <% }) %>
+    </div>
+  </div>
+</section>
+
+<section class="cta-band reveal">
+  <div class="container">
+    <h2><%= t.about.cta.title %></h2>
+    <p><%= t.about.cta.sub %></p>
+    <a href="/contact" class="btn"><%= t.about.cta.btn %></a>
+  </div>
+</section>
+
+<%- include('partials/footer') %>

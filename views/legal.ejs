@@ -1,0 +1,22 @@
+<%- include('partials/header') %>
+
+<section class="page-hero">
+  <div class="container">
+    <span class="eyebrow reveal"><%= doc.eyebrow %></span>
+    <h1 class="reveal"><%= doc.title %></h1>
+    <p class="reveal"><%= doc.lastUpdated %></p>
+  </div>
+</section>
+
+<section class="container section">
+  <div class="legal-doc reveal">
+    <% doc.sections.forEach(function(s) { %>
+    <div class="legal-section">
+      <h2><%= s.h %></h2>
+      <p><%= s.p %></p>
+    </div>
+    <% }) %>
+  </div>
+</section>
+
+<%- include('partials/footer') %>
