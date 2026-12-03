@@ -1,0 +1,49 @@
+<%- include('partials/header') %>
+<section class="page-hero">
+  <div class="container">
+    <span class="eyebrow">AI Lab</span>
+    <h1><%= t.audit.title %></h1>
+    <p><%= t.audit.intro %></p>
+  </div>
+</section>
+
+<section class="container section">
+  <% if (showResults) { %>
+  <div id="audit-result" class="service-card audit-result">
+    <h2><%= t.audit.score %> · <%= confirmed %>/<%= t.audit.checks.length %></h2>
+    <% if (fix.length) { %>
+    <h3><%= t.audit.fix %></h3>
+    <ul class="feature-list">
+      <% fix.forEach(function(check) { %><li><%= check.advice %></li><% }) %>
+    </ul>
+    <% } %>
+    <% if (verify.length) { %>
+    <h3><%= t.audit.verify %></h3>
+    <ul class="feature-list">
+      <% verify.forEach(function(check) { %><li><%= check.advice %></li><% }) %>
+    </ul>
+    <% } %>
+    <% if (!fix.length && !verify.length) { %><p><%= t.audit.complete %></p><% } %>
+    <a class="btn" href="<%= urlFor('/contact?service=web') %>"><%= t.audit.contact %></a>
+  </div>
+  <% } %>
+
+  <form action="<%= urlFor('/website-audit#audit-result') %>" method="post" class="contact-form audit-form">
+    <% if (answers.length && !showResults) { %><p class="form-error" role="alert"><%= t.audit.incomplete %></p><% } %>
+    <% t.audit.checks.forEach(function(check, index) { %>
+    <fieldset class="audit-check">
+      <legend><%= check.question %></legend>
+      <div class="audit-options">
+        <% ['yes', 'no', 'unknown'].forEach(function(option) { %>
+        <label>
+          <input type="radio" name="check-<%= index %>" value="<%= option %>" required<% if (answers[index] === option) { %> checked<% } %>>
+          <%= t.audit[option] %>
+        </label>
+        <% }) %>
+      </div>
+    </fieldset>
+    <% }) %>
+    <button class="btn" type="submit"><%= t.audit.submit %></button>
+  </form>
+</section>
+<%- include('partials/footer') %>

@@ -1,15 +1,15 @@
 <%- include('partials/header') %>
 
 <section class="container section center">
-  <div class="result-box reveal">
+  <div class="result-box">
     <div class="result-icon">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 13l4 4L19 7"/></svg>
     </div>
     <h1><%= t.sent.title %></h1>
     <p><%= t.sent.text.replace('{comma}', name ? ', ' + name : '') %></p>
     <div class="hero-actions">
-      <a href="/" class="btn"><%= t.sent.back %></a>
-      <a href="/services" class="btn btn-outline"><%= t.sent.services %></a>
+      <a href="<%= urlFor('/') %>" class="btn"><%= t.sent.back %></a>
+      <a href="<%= urlFor('/services') %>" class="btn btn-outline"><%= t.sent.services %></a>
     </div>
   </div>
 </section>

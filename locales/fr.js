@@ -11,7 +11,7 @@ module.exports = {
     about: {
       title: "À propos",
       description:
-        "The Wealthy Walk est un studio de services numériques senior, alliant levier IA et savoir-faire humain. Orienté résultats, transparent, rapide."
+        "Découvrez le studio The Wealthy Walk et sa méthode pour vos projets d’automatisation, de contenu, de développement web et de données."
     },
     services: {
       title: "Services",
@@ -21,7 +21,7 @@ module.exports = {
     contact: {
       title: "Contact",
       description:
-        "Démarrez un projet avec The Wealthy Walk. Envoyez un message et obtenez une réponse claire sous 24 heures."
+        "Décrivez votre projet de site, de contenu, de données ou d’automatisation à The Wealthy Walk."
     },
     blog: {
       title: "Blog",
@@ -49,7 +49,7 @@ module.exports = {
   },
   blog: {
     eyebrow: "Blog",
-    title: "Des idées qui font avancer les choses.",
+    title: "Ressources sur l’IA, la création et le web.",
     sub: "Guides pratiques sur l'IA, la vidéo, le web et la data — écrits par ceux qui font le travail.",
     readArticle: "Lire l'article →",
     backToBlog: "← Retour au blog",
@@ -111,12 +111,202 @@ module.exports = {
       }
     ]
   },
+  studio: {
+    "menu": "Menu",
+    "breadcrumb": "Fil d’Ariane",
+    "skip": "Aller au contenu",
+    "portfolio": "Réalisations",
+    "insights": "Ressources",
+    "portfolioIntro": "Explorez un projet du studio et essayez les outils que nous avons développés.",
+    "internal": "Projet interne",
+    "demos": "Démonstrations interactives",
+    "labIntro": "Évaluez votre site, estimez le temps récupérable par l’automatisation et essayez un contrôle qualité de données.",
+    "viewLab": "Explorer les outils",
+    "briefTitle": "Préparer mon projet",
+    "briefIntro": "Choisissez un service, indiquez où vous en êtes et ajoutez ces informations à votre demande de devis.",
+    "stage": "Avancement du projet",
+    "chooseStage": "Sélectionnez une étape",
+    "stages": [
+      "J’explore les possibilités",
+      "J’ai une idée précise",
+      "Je souhaite améliorer l’existant"
+    ],
+    "continueText": "Continuer vers le devis",
+    "deliverables": "Ce que nous pouvons livrer",
+    "examples": "Exemples de projets",
+    "related": "Pour aller plus loin",
+    "nextSteps": "Après votre demande",
+    "nextStepsText": "Nous examinons votre objectif, les éléments disponibles et l’échéance. Nous vous recontactons pour préciser le périmètre et préparer une proposition.",
+    "privacyNote": "Vos coordonnées servent à répondre à votre demande.",
+    "pricing": "Comment nous établissons un devis",
+    "pricingText": "Le prix dépend du volume, des intégrations et des livrables. Nous précisons le périmètre, le calendrier et le prix dans une proposition écrite.",
+    "offerHeading": "Formats de projet",
+    "offerInput": "À préparer",
+    "offerOutput": "Livrables",
+    "offerLabel": "Format choisi",
+    "serviceExamples": [
+      [
+        "Relance des demandes entrantes",
+        "Assistant interne connecté à vos outils",
+        "Traitement automatique de tâches récurrentes"
+      ],
+      [
+        "Série de vidéos courtes pour un lancement",
+        "Déclinaisons d’une publicité pour plusieurs plateformes",
+        "Montage à partir de vos images"
+      ],
+      [
+        "Site vitrine avec formulaire de devis",
+        "Refonte d’un parcours de conversion",
+        "Tableau de bord ou application métier"
+      ],
+      [
+        "Extraction de données depuis des documents",
+        "Annotation de textes ou d’images",
+        "Contrôle qualité d’un jeu de données"
+      ]
+    ]
+  },
+  offers: {
+    "automation": [
+      {
+        "name": "Automatiser une tâche récurrente",
+        "description": "Un processus identifié, de son déclenchement jusqu’au résultat dans votre outil.",
+        "input": "Un exemple de tâche, sa fréquence et les outils utilisés.",
+        "output": "Un workflow documenté, des essais et une procédure de reprise en cas d’erreur."
+      },
+      {
+        "name": "Assistant interne",
+        "description": "Un assistant pour retrouver des informations ou préparer une réponse.",
+        "input": "Des exemples de questions et les documents que l’équipe peut consulter.",
+        "output": "Un prototype, un jeu de tests et des consignes de prise en main."
+      }
+    ],
+    "video": [
+      {
+        "name": "Série de vidéos courtes",
+        "description": "Des vidéos conçues pour une campagne ou une série éditoriale.",
+        "input": "Votre offre, le public cible, vos visuels et des exemples de ton.",
+        "output": "Des scripts, des montages sous-titrés et des fichiers prêts à publier dans les formats convenus."
+      },
+      {
+        "name": "Déclinaisons d’une publicité",
+        "description": "Plusieurs versions d’un message pour tester l’accroche ou le format.",
+        "input": "Le message, les images disponibles et les plateformes visées.",
+        "output": "Des variantes identifiées par angle et par format, prêtes à comparer."
+      }
+    ],
+    "web": [
+      {
+        "name": "Site vitrine et devis",
+        "description": "Présentez vos services et guidez le visiteur vers une demande de devis.",
+        "input": "Vos offres, vos contenus existants et l’adresse qui recevra les demandes.",
+        "output": "Un site adapté au mobile, un formulaire testé et les réglages de référencement convenus."
+      },
+      {
+        "name": "Refonte d’un site existant",
+        "description": "Améliorez une page ou un parcours déjà en ligne.",
+        "input": "L’adresse du site et un problème à résoudre, comme un formulaire peu utilisé.",
+        "output": "Un parcours révisé, des vérifications sur mobile et une liste des changements livrés."
+      }
+    ],
+    "data": [
+      {
+        "name": "Contrôle qualité d’un fichier",
+        "description": "Repérez les lignes incomplètes, les doublons et les formats incohérents.",
+        "input": "Un échantillon anonymisé, les champs obligatoires et un exemple de format attendu.",
+        "output": "Un fichier traité, un relevé des anomalies et les règles utilisées."
+      },
+      {
+        "name": "Extraction et structuration",
+        "description": "Transformez des documents ou des notes en données prêtes à exploiter.",
+        "input": "Des échantillons anonymisés et la liste des champs à extraire.",
+        "output": "Un tableau structuré avec les valeurs incertaines signalées pour vérification."
+      }
+    ]
+  },
+  dataDemo: {
+    "title": "Contrôle qualité de données",
+    "intro": "Essayez les contrôles sur un jeu de données fictif. Repérez les adresses manquantes, les doublons et les formats invalides.",
+    "start": "Vérifier les lignes",
+    "reset": "Réinitialiser",
+    "issues": "Afficher les anomalies",
+    "row": "Ligne",
+    "name": "Nom",
+    "email": "E-mail",
+    "status": "État",
+    "pending": "À vérifier",
+    "valid": "Valide",
+    "missing": "E-mail manquant",
+    "duplicate": "Doublon",
+    "invalid": "Format invalide",
+    "result": "{issues} lignes à vérifier sur {total}.",
+    "contact": "Demander un contrôle qualité"
+  },
+  audit: {
+    "incomplete": "Répondez à toutes les questions pour voir vos priorités.",
+    "title": "Auto-évaluation de votre site",
+    "intro": "Vérifiez si un visiteur peut comprendre votre offre et vous contacter facilement. Répondez selon ce que vous avez vérifié sur votre site.",
+    "yes": "Oui",
+    "no": "Non",
+    "unknown": "À vérifier",
+    "submit": "Voir mes priorités",
+    "score": "Points confirmés",
+    "fix": "Commencez par ces corrections",
+    "verify": "Points à vérifier",
+    "complete": "Vous avez confirmé tous les points de cette évaluation.",
+    "contact": "Être accompagné pour améliorer mon site",
+    "link": "Évaluer mon site",
+    "checks": [
+      {
+        "question": "Votre offre est-elle claire dès le premier écran ?",
+        "advice": "Expliquez en une phrase ce que vous faites, pour qui et ce que le client obtient."
+      },
+      {
+        "question": "Le bouton de contact ou de devis est-il facile à trouver ?",
+        "advice": "Placez un bouton d’action principal sur l’accueil et les pages de services."
+      },
+      {
+        "question": "Avez-vous vérifié qu’une demande de test arrive dans votre boîte ?",
+        "advice": "Envoyez un test depuis une autre adresse et vérifiez la réception et la réponse."
+      },
+      {
+        "question": "Peut-on utiliser la navigation et le formulaire sur téléphone ?",
+        "advice": "Ouvrez le site sur un téléphone et suivez le parcours de l’accueil au formulaire."
+      },
+      {
+        "question": "Présentez-vous un exemple de réalisation pertinent ?",
+        "advice": "Ajoutez un projet avec le besoin initial, le livrable et un résultat vérifiable."
+      }
+    ]
+  },
   home: {
-    titleA: "Transformez vos visites en",
-    titleAccent: "demandes de devis.",
-    sub: "The Wealthy Walk crée des sites web pour capter des prospects, des vidéos courtes pour faire connaître votre offre et des automatisations pour simplifier leur suivi.",
+    slogan: "Where technology meets ambition",
+    titleA: "Automatisez vos tâches.",
+    titleAccent: "Faites connaître votre offre.",
+    sub: "Un studio digital pour les PME et les équipes marketing. Nous créons des automatisations IA, des vidéos courtes et des sites web qui facilitent la prise de contact.",
     ctaPrimary: "Parler de votre projet",
-    ctaSecondary: "Explorer les services",
+    ctaSecondary: "Voir une réalisation",
+    work: {
+      heading: "Réalisations",
+      title: "The Wealthy Walk",
+      desc: "Refonte du parcours de demande de devis de notre propre site bilingue.",
+      details: "Découvrir les changements",
+      before: "Avant",
+      beforeText: "Les cartes de service menaient toutes à la même page et le formulaire demandait au prospect de préciser son besoin.",
+      after: "Après",
+      afterText: "Chaque offre mène à un devis avec le service déjà sélectionné. Le prospect peut répondre aux autres questions sans ressaisir ce choix.",
+      demo: "Essayer le parcours"
+    },
+    lab: {
+      title: "Combien de temps pourriez-vous économiser ?",
+      intro: "Estimez le temps récupérable chaque mois en automatisant une tâche répétitive.",
+      hours: "Heures consacrées à la tâche par semaine",
+      share: "Part automatisable estimée (%)",
+      result: "Heures récupérables par mois",
+      method: "Estimation basée sur 52 semaines par an. Le temps de mise en place et de maintenance reste à prendre en compte.",
+      action: "Discuter d’une automatisation"
+    },
     section: {
       title: "Que souhaitez-vous améliorer ?",
       sub: "Choisissez le service qui répond à votre besoin et découvrez ce que nous pouvons réaliser."
@@ -136,38 +326,40 @@ module.exports = {
     },
     cta: {
       title: "Prêt à accélérer ?",
-      sub: "Parlez-nous du projet. Nous répondons sous 24 heures avec un périmètre et un délai clairs.",
+      sub: "Parlez-nous du projet. Nous échangeons avec vous pour définir le périmètre et le calendrier.",
       btn: "Démarrer un projet"
     }
   },
   about: {
-    eyebrow: "À propos",
-    title: "Construisez plus malin. Travaillez mieux. Grandissez plus vite.",
-    sub: "Une équipe senior qui allie levier IA et savoir-faire humain — sans blabla, sans lourdeur d'agence.",
-    copyTitle: "Qui sommes-nous",
+    groupAlt: "Portrait de groupe devant une façade moderne",
+    groupCaption: "Portrait de groupe · Visuel d’illustration",
+    portraitAlt: "Portrait de Benabderrahmane Lahouari",
+    founderRole: "Fondateur de The Wealthy Walk",
+    eyebrow: "Le studio",
+    title: "Un studio pour vos projets numériques.",
+    sub: "The Wealthy Walk accompagne les PME et les équipes marketing dans leurs projets d’automatisation, de contenu, de développement web et de données.",
+    copyTitle: "Une méthode centrée sur votre besoin",
     paragraphs: [
-      "The Wealthy Walk est un studio de services numériques pensé pour les fondateurs, créateurs et agences qui ont besoin d'une exécution senior sans le poids d'une agence traditionnelle.",
-      "Nous intervenons sur quatre disciplines — automatisation IA, production créative, web et data — avec un standard commun : des résultats mesurables, une tarification transparente et des livraisons rapides.",
-      "Chaque mission démarre avec un objectif clair et se termine par quelque chose de mesurable. Aucun livrable décoratif."
+      "The Wealthy Walk est le studio de Benabderrahmane Lahouari. Nous commençons par comprendre votre objectif et ce que vous avez déjà en place.",
+      "Pour chaque projet, nous identifions les livrables utiles, les outils à conserver et les étapes qui vous permettront de valider le travail."
     ],
     values: [
-      { t: "Orienté résultats", d: "Chaque projet démarre par une métrique, pas par une planche d'ambiance." },
-      { t: "Exécution senior", d: "Vous travaillez directement avec les personnes qui produisent le travail." },
-      { t: "Transparence par défaut", d: "Périmètres fixes, délais clairs, aucune facture surprise." },
-      { t: "Délais rapides", d: "Première livraison en jours, pas en trimestres." }
+      { t: "Objectif défini ensemble", d: "Nous convenons du résultat attendu avant de choisir la solution." },
+      { t: "Périmètre écrit", d: "La proposition précise les livrables, le calendrier et le prix." },
+      { t: "Livraison adaptée à vos outils", d: "Nous préparons la remise du projet pour que vous puissiez l’utiliser et le faire évoluer." }
     ],
-    cta: { title: "Construisons ensemble", sub: "Apportez l'objectif — nous apportons le système pour l'atteindre.", btn: "Nous contacter" }
+    cta: { title: "Parlons de votre projet", sub: "Présentez votre objectif et ce que vous souhaitez améliorer.", btn: "Nous contacter" }
   },
   services: {
     eyebrow: "Services",
-    title: "Tout ce qu'il faut pour lancer et scaler.",
-    sub: "Quatre disciplines, une équipe senior, un seul standard de qualité.",
+    title: "Des services pour vos projets numériques.",
+    sub: "Découvrez les livrables et les exemples de projets pour chacun de nos quatre services.",
     quote: "Demander un devis →",
     faqLabel: "FAQ",
     faqTitle: "Questions fréquentes.",
     cta: {
       title: "Pas sûr de vos besoins ?",
-      sub: "Réservez un appel découverte gratuit de 15 minutes. Nous vous dirons honnêtement si nous sommes adaptés.",
+      sub: "Décrivez votre besoin et nous vous orienterons vers le service adapté.",
       btn: "Nous parler"
     },
     list: [
@@ -197,7 +389,7 @@ module.exports = {
       }
     ],
     faq: [
-      { q: "En combien de temps peut-on démarrer ?", a: "La plupart des projets démarrent sous 48 heures après validation du périmètre. Les appels découverte sont gratuits et durent 15 minutes." },
+      { q: "En combien de temps peut-on démarrer ?", a: "Nous convenons d’une date de démarrage après avoir défini les livrables et validé le devis." },
       { q: "Comment sont structurés les tarifs ?", a: "Forfait pour les projets définis, retainer mensuel pour le travail en continu. Vous recevez un devis écrit avant tout démarrage — aucune facture surprise." },
       { q: "Travaillez-vous avec nos outils existants ?", a: "Oui. Nous nous intégrons à la stack que vous utilisez déjà (Slack, Notion, HubSpot, Google Workspace, API maison) au lieu de forcer une migration." },
       { q: "Et si le projet est petit ?", a: "Petit, très bien. Nous vous disons honnêtement au premier appel si le projet est trop petit pour nous et vous orientons vers mieux quand c'est le cas." }
@@ -226,14 +418,13 @@ module.exports = {
       errEmail: "Merci de saisir une adresse email valide."
     },
     info: [
-      { h: "Délai de réponse", p: "Sous 24 heures, du lundi au vendredi." },
       { h: "Types de mission", p: "Forfait projet, retainer ou équipe dédiée — ce qui correspond à l'objectif." },
       { h: "Localisation", p: "Remote-first — avec des clients dans le monde entier." }
     ]
   },
   sent: {
     title: "Message envoyé",
-    text: "Merci{comma} — votre message a bien été reçu et nous répondrons sous 24 heures.",
+    text: "Merci{comma} — votre message a bien été reçu et nous vous recontacterons.",
     back: "Retour à l'accueil",
     services: "Voir les services"
   },

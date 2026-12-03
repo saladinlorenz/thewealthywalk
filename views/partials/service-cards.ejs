@@ -1,0 +1,25 @@
+  <div class="services-grid">
+    <% t.services.list.forEach(function(s, i) { %>
+    <article class="service-card" id="<%= s.id %>">
+      <div class="card-icon" aria-hidden="true">
+        <% if (i === 0) { %>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M9 9h6v6H9z"/><path d="M9 1v3M15 1v3M9 20v3M15 20v3M1 9h3M1 15h3M20 9h3M20 15h3"/></svg>
+        <% } else if (i === 1) { %>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M10 9.5v5l4.5-2.5z"/></svg>
+        <% } else if (i === 2) { %>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 2.5 15.3 0 18M12 3c-2.5 2.7-2.5 15.3 0 18"/></svg>
+        <% } else { %>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="6" rx="8" ry="3"/><path d="M4 6v6c0 1.7 3.6 3 8 3s8-1.3 8-3V6"/><path d="M4 12v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6"/></svg>
+        <% } %>
+      </div>
+      <h3><%= s.name %></h3>
+      <p><%= s.desc %></p>
+      <% if (showFeatures) { %>
+      <ul class="feature-list">
+        <% s.features.forEach(function(feature) { %><li><%= feature %></li><% }) %>
+      </ul>
+      <% } %>
+      <a href="<%= urlFor('/services/' + s.id) %>" class="card-link"><%= t.home.learnMore %></a>
+    </article>
+    <% }) %>
+  </div>

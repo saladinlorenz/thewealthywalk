@@ -1,15 +1,15 @@
 <%- include('partials/header') %>
 
 <section class="container section center">
-  <div class="result-box reveal">
+  <div class="result-box">
     <div class="result-icon">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16.5v.5"/></svg>
     </div>
     <h1><%= t.notFound.title %></h1>
     <p><%= t.notFound.text %></p>
     <div class="hero-actions">
-      <a href="/" class="btn"><%= t.notFound.back %></a>
-      <a href="/contact" class="btn btn-outline"><%= t.notFound.contact %></a>
+      <a href="<%= urlFor('/') %>" class="btn"><%= t.notFound.back %></a>
+      <a href="<%= urlFor('/contact') %>" class="btn btn-outline"><%= t.notFound.contact %></a>
     </div>
   </div>
 </section>

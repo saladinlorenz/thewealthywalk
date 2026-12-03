@@ -1,0 +1,33 @@
+<%- include('partials/header') %>
+<section class="page-hero">
+  <div class="container">
+    <h1><%= t.studio.portfolio %></h1>
+    <p><%= t.studio.portfolioIntro %></p>
+  </div>
+</section>
+
+<section class="container section">
+  <%- include('partials/case-study') %>
+</section>
+
+<section class="container section">
+  <div class="section-head"><h2><%= t.studio.demos %></h2></div>
+  <div class="tool-grid">
+    <article class="service-card">
+      <h3><%= t.audit.title %></h3>
+      <p><%= t.audit.intro %></p>
+      <a class="card-link" href="<%= urlFor('/website-audit') %>"><%= t.audit.link %> →</a>
+    </article>
+    <article class="service-card">
+      <h3><%= t.home.lab.title %></h3>
+      <p><%= t.home.lab.intro %></p>
+      <a class="card-link" href="<%= urlFor('/ai-lab#calculator') %>"><%= t.studio.viewLab %> →</a>
+    </article>
+    <article class="service-card">
+      <h3><%= t.dataDemo.title %></h3>
+      <p><%= t.dataDemo.intro %></p>
+      <a class="card-link" href="<%= urlFor('/ai-lab#data-demo') %>"><%= t.dataDemo.start %> →</a>
+    </article>
+  </div>
+</section>
+<%- include('partials/footer') %>

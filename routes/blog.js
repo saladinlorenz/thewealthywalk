@@ -1,6 +1,12 @@
 const express = require('express');
 const router = express.Router();
 
+const articleServices = {
+  'ai-automation-save-10-hours': 'automation',
+  'short-form-video-strategy': 'video',
+  'website-that-converts': 'web'
+};
+
 // GET /blog — article list
 router.get('/', (req, res) => {
   res.render('blog', {
@@ -17,6 +23,7 @@ router.get('/:slug', (req, res, next) => {
   res.render('blog-post', {
     meta: { title: article.title, description: article.excerpt },
     article,
+    relatedService: req.t.services.list.find(service => service.id === articleServices[article.slug]),
     // Structured data for this article page
     extraJsonLd: {
       '@context': 'https://schema.org',
@@ -26,7 +33,7 @@ router.get('/:slug', (req, res, next) => {
       datePublished: article.date,
       dateModified: article.date,
       inLanguage: req.locale,
-      mainEntityOfPage: res.locals.siteUrl + '/blog/' + article.slug,
+      mainEntityOfPage: res.locals.siteUrl + res.locals.canonicalPath,
       author: { '@type': 'Person', name: 'Benabderrahmane Lahouari' },
       publisher: {
         '@type': 'Organization',

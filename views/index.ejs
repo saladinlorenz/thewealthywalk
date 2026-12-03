@@ -1,50 +1,53 @@
 <%- include('partials/header') %>
 
-<section class="hero">
-  <div class="container">
-    <h1 class="reveal"><%= t.home.titleA %> <span class="accent"><%= t.home.titleAccent %></span></h1>
-    <p class="hero-sub reveal"><%= t.home.sub %></p>
-    <div class="hero-actions reveal">
-      <a href="/contact" class="btn"><%= t.home.ctaPrimary %></a>
-      <a href="#services" class="btn btn-outline"><%= t.home.ctaSecondary %></a>
+<section class="hero studio-hero">
+  <div class="container studio-hero-layout">
+    <div>
+      <p class="studio-slogan"><%= t.home.slogan %></p>
+      <h1><%= t.home.titleA %> <span class="accent"><%= t.home.titleAccent %></span></h1>
+      <p class="hero-sub"><%= t.home.sub %></p>
+      <div class="hero-actions">
+        <a href="<%= urlFor('/contact') %>" class="btn"><%= t.home.ctaPrimary %></a>
+        <a href="<%= urlFor('/portfolio') %>" class="btn btn-outline"><%= t.home.ctaSecondary %></a>
+      </div>
     </div>
+    <img class="studio-art" src="/images/studio-hero-640.webp"
+      srcset="/images/studio-hero-640.webp 640w, /images/studio-hero-960.webp 960w"
+      sizes="(max-width: 850px) 90vw, 42vw" width="640" height="640" alt="" fetchpriority="high">
   </div>
+</section>
+
+<section id="work" class="container section studio-work" aria-labelledby="work-title">
+  <div class="section-head">
+    <h2 id="work-title"><%= t.home.work.heading %></h2>
+  </div>
+  <%- include('partials/case-study') %>
+  <a class="card-link" href="<%= urlFor('/portfolio') %>"><%= t.studio.portfolio %> →</a>
 </section>
 
 <section id="services" class="container section">
-  <div class="section-head reveal">
+  <div class="section-head">
     <h2><%= t.home.section.title %></h2>
     <p><%= t.home.section.sub %></p>
   </div>
-  <div class="services-grid">
-    <% t.services.list.forEach(function(s, i) { %>
-    <div class="service-card reveal">
-      <div class="card-icon">
-        <% if (i === 0) { %>
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M9 9h6v6H9z"/><path d="M9 1v3M15 1v3M9 20v3M15 20v3M1 9h3M1 15h3M20 9h3M20 15h3"/></svg>
-        <% } else if (i === 1) { %>
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M10 9.5v5l4.5-2.5z"/></svg>
-        <% } else if (i === 2) { %>
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 2.5 15.3 0 18M12 3c-2.5 2.7-2.5 15.3 0 18"/></svg>
-        <% } else { %>
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="6" rx="8" ry="3"/><path d="M4 6v6c0 1.7 3.6 3 8 3s8-1.3 8-3V6"/><path d="M4 12v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6"/></svg>
-        <% } %>
-      </div>
-      <h3><%= s.name %></h3>
-      <p><%= s.desc %></p>
-      <a href="/services#<%= s.id %>" class="card-link"><%= t.home.learnMore %></a>
-    </div>
-    <% }) %>
+  <%- include('partials/service-cards', { showFeatures: false }) %>
+</section>
+
+<section class="container section home-lab">
+  <div class="section-head">
+    <h2>AI Lab</h2>
+    <p><%= t.studio.labIntro %></p>
   </div>
+  <a class="btn btn-outline" href="<%= urlFor('/ai-lab') %>"><%= t.studio.viewLab %></a>
 </section>
 
 <section class="container section">
-  <div class="section-head reveal">
+  <div class="section-head">
     <h2><%= t.home.processTitle %></h2>
   </div>
   <ol class="services-grid project-steps">
     <% t.home.process.forEach(function(step) { %>
-    <li class="service-card reveal">
+    <li class="service-card">
       <h3><%= step.title %></h3>
       <p><%= step.text %></p>
     </li>
@@ -53,35 +56,35 @@
 </section>
 
 <section class="container section">
-  <div class="section-head reveal">
+  <div class="section-head">
     <span class="label"><%= t.home.blogCta.label %></span>
     <h2><%= t.home.blogCta.title %></h2>
     <p><%= t.home.blogCta.sub %></p>
   </div>
   <div class="blog-grid">
     <% t.blog.articles.forEach(function(a) { %>
-    <article class="blog-card reveal">
+    <article class="blog-card">
       <div class="blog-card-meta">
         <span class="blog-tag"><%= a.category %></span>
         <time datetime="<%= a.date %>"><%= a.date %></time>
         <span><%= a.readTime %> <%= t.blog.minRead %></span>
       </div>
-      <h3><a href="/blog/<%= a.slug %>"><%= a.title %></a></h3>
+      <h3><a href="<%= urlFor('/blog/' + a.slug) %>"><%= a.title %></a></h3>
       <p><%= a.excerpt %></p>
-      <a href="/blog/<%= a.slug %>" class="card-link"><%= t.blog.readArticle %></a>
+      <a href="<%= urlFor('/blog/' + a.slug) %>" class="card-link"><%= t.blog.readArticle %></a>
     </article>
     <% }) %>
   </div>
-  <div class="center reveal" style="margin-top: 2.5rem;">
-    <a href="/blog" class="btn btn-outline"><%= t.home.blogCta.btn %></a>
+  <div class="center resource-more">
+    <a href="<%= urlFor('/blog') %>" class="btn btn-outline"><%= t.home.blogCta.btn %></a>
   </div>
 </section>
 
-<section class="cta-band reveal">
+<section class="cta-band">
   <div class="container">
     <h2><%= t.home.cta.title %></h2>
     <p><%= t.home.cta.sub %></p>
-    <a href="/contact" class="btn"><%= t.home.cta.btn %></a>
+    <a href="<%= urlFor('/contact') %>" class="btn"><%= t.home.cta.btn %></a>
   </div>
 </section>
 

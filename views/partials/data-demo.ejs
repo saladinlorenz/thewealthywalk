@@ -1,0 +1,45 @@
+<section id="data-demo" class="container section" aria-labelledby="data-demo-title">
+  <div class="section-head">
+    <h2 id="data-demo-title"><%= t.dataDemo.title %></h2>
+    <p><%= t.dataDemo.intro %></p>
+  </div>
+  <div class="studio-calc" data-quality-demo>
+    <div role="region" aria-labelledby="data-demo-title" tabindex="0" class="data-table-wrap">
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th scope="col"><%= t.dataDemo.row %></th>
+            <th scope="col"><%= t.dataDemo.name %></th>
+            <th scope="col"><%= t.dataDemo.email %></th>
+            <th scope="col"><%= t.dataDemo.status %></th>
+          </tr>
+        </thead>
+        <tbody>
+          <% [
+            ['Samira', 'samira@example.test'],
+            ['Morgan', ''],
+            ['Samira', ' SAMIRA@example.test '],
+            ['Alex', 'alex@example'],
+            ['Jules', 'jules@example.test']
+          ].forEach(function(row, index) { %>
+          <tr data-sample-email="<%= row[1] %>">
+            <th scope="row"><%= index + 1 %></th>
+            <td><%= row[0] %></td>
+            <td><%= row[1] || '—' %></td>
+            <td data-status><%= t.dataDemo.pending %></td>
+          </tr>
+          <% }) %>
+        </tbody>
+      </table>
+    </div>
+    <div class="demo-controls" hidden>
+      <button class="btn" type="button" data-run><%= t.dataDemo.start %></button>
+      <button class="btn btn-outline" type="button" data-reset hidden><%= t.dataDemo.reset %></button>
+      <label hidden><input type="checkbox" data-filter> <%= t.dataDemo.issues %></label>
+    </div>
+    <p role="status" data-note data-result="<%= t.dataDemo.result %>"></p>
+    <span hidden data-demo-labels data-pending="<%= t.dataDemo.pending %>" data-valid="<%= t.dataDemo.valid %>" data-missing="<%= t.dataDemo.missing %>" data-duplicate="<%= t.dataDemo.duplicate %>" data-invalid="<%= t.dataDemo.invalid %>"></span>
+  </div>
+  <a class="card-link" href="<%= urlFor('/contact?service=data&offer=data-0') %>"><%= t.dataDemo.contact %> →</a>
+</section>
+<script src="/js/data-quality-demo.js" defer></script>

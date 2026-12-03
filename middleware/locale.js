@@ -1,39 +1,44 @@
-const en = require("../locales/en");
-const fr = require("../locales/fr");
+const en = require('../locales/en');
+const fr = require('../locales/fr');
 
-const LOCALES = { en, fr };
-const DEFAULT = "en";
-const SITE_URL = (process.env.SITE_URL || "http://localhost:3000").replace(/\/+$/, "");
+const SITE_URL = (process.env.SITE_URL || 'http://localhost:3000').replace(/\/+$/, '');
 
-// Resolve language: cookie -> Accept-Language -> default.
-// ?lang=xx switches language for the current page (sets cookie, redirects).
+function localizedPath(path, locale) {
+  return locale === 'fr' ? '/fr' + (path === '/' ? '' : path) : path;
+}
+
 function localeMiddleware(req, res, next) {
-  const requested = req.query.lang;
-  if (requested && LOCALES[requested]) {
-    res.cookie("lang", requested, { maxAge: 365 * 24 * 60 * 60 * 1000, httpOnly: true, sameSite: "lax" });
-    const cleanUrl = req.originalUrl.replace(/([?&])lang=[^&]*&?/, "$1").replace(/[?&]$/, "");
-    return res.redirect(cleanUrl || "/");
+  const french = req.path === '/fr' || req.path.startsWith('/fr/');
+  const path = french ? req.path.slice(3) || '/' : req.path;
+  const locale = french ? 'fr' : 'en';
+  const query = new URLSearchParams(req.url.slice(req.path.length));
+  const requested = query.get('lang');
+
+  if (req.method === 'GET' && (requested === 'fr' || requested === 'en') && /^\/(?![\\/])/.test(path)) {
+    query.delete('lang');
+    const search = query.toString();
+    return res.redirect(301, localizedPath(path, requested) + (search ? '?' + search : ''));
   }
 
-  let code = req.cookies && req.cookies.lang;
-  if (!code || !LOCALES[code]) {
-    const accept = (req.headers["accept-language"] || "").toLowerCase();
-    code = accept.startsWith("fr") ? "fr" : DEFAULT;
-  }
-
-  const t = LOCALES[code];
-  req.locale = code;
+  const t = french ? fr : en;
+  const search = query.toString();
+  const alternate = french ? 'en' : 'fr';
+  Object.assign(res.locals, {
+    t,
+    locale,
+    pagePath: path,
+    siteUrl: SITE_URL,
+    canonicalPath: localizedPath(path, locale),
+    englishPath: localizedPath(path, 'en'),
+    frenchPath: localizedPath(path, 'fr'),
+    switchPath: localizedPath(path, alternate) + (search ? '?' + search : ''),
+    urlFor: target => localizedPath(target, locale),
+    gaId: process.env.GA_ID || ''
+  });
   req.t = t;
-  res.locals.locale = code;
-  res.locals.t = t;
-  res.locals.siteUrl = SITE_URL;
-  // Canonical path (no trailing slash) for canonical/og:url/hreflang
-  let p = req.path;
-  if (p !== "/" && p.endsWith("/")) p = p.replace(/\/+$/, "");
-  res.locals.canonicalPath = p;
-  // Analytics (GA4) — only loaded when GA_ID is set in the environment
-  res.locals.gaId = process.env.GA_ID || "";
+  req.locale = locale;
+  if (french) req.url = path + req.url.slice(req.path.length);
   next();
 }
 
-module.exports = localeMiddleware;
+module.exports = { localeMiddleware, localizedPath };

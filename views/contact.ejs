@@ -2,20 +2,28 @@
 
 <section class="page-hero">
   <div class="container">
-    <nav class="breadcrumbs" aria-label="Breadcrumb">
-      <a href="/"><%= t.nav.home %></a> <span>›</span> <span aria-current="page"><%= t.nav.contact %></span>
+    <nav class="breadcrumbs" aria-label="<%= t.studio.breadcrumb %>">
+      <a href="<%= urlFor('/') %>"><%= t.nav.home %></a> <span>›</span> <span aria-current="page"><%= t.nav.contact %></span>
     </nav>
-    <span class="eyebrow reveal"><%= t.contact.eyebrow %></span>
-    <h1 class="reveal"><%= t.contact.title %></h1>
-    <p class="reveal"><%= t.contact.sub %></p>
+    <span class="eyebrow"><%= t.contact.eyebrow %></span>
+    <h1><%= t.contact.title %></h1>
+    <p><%= t.contact.sub %></p>
   </div>
 </section>
 
 <section class="container section contact-layout">
   <% if (formEnabled) { %>
-  <form action="/contact" method="POST" class="contact-form reveal">
+  <form action="<%= urlFor('/contact') %>" method="POST" class="contact-form">
     <% if (typeof error !== 'undefined' && error) { %>
     <div class="form-error" role="alert"><%= error %></div>
+    <% } %>
+    <% if (offer) { %>
+    <p class="contact-context" data-quote-option><strong><%= t.studio.offerLabel %></strong> · <%= offer.name %></p>
+    <input type="hidden" name="offer" value="<%= values.offer %>" data-offer-service="<%= values.service %>">
+    <% } %>
+    <% if (stageLabel) { %>
+    <p class="contact-context"><strong><%= t.studio.stage %></strong> · <%= stageLabel %></p>
+    <input type="hidden" name="stage" value="<%= values.stage %>">
     <% } %>
     <div class="form-group">
       <label for="name"><%= t.contact.form.name %></label>
@@ -42,24 +50,29 @@
       <label for="message"><%= t.contact.form.message %></label>
       <textarea id="message" name="message" rows="5" required placeholder="<%= t.contact.form.messagePh %>" minlength="5" maxlength="5000"><%= values.message %></textarea>
     </div>
+    <p class="contact-note"><%= t.studio.privacyNote %> <a href="<%= urlFor('/privacy') %>"><%= t.privacy.title %></a></p>
     <button type="submit" class="btn btn-block"><%= t.contact.form.submit %></button>
   </form>
   <% } else { %>
-  <div class="contact-form reveal">
+  <div class="contact-form">
     <% if (error) { %><p class="form-error" role="alert"><%= error %></p><% } %>
     <p><%= t.contact.form.unavailable %></p>
-    <a class="card-link" href="mailto:<%= contactEmail %>"><%= t.contact.form.emailDirect %> <%= contactEmail %></a>
+    <a class="card-link" href="mailto:<%= contactEmail %><%= mailtoContext ? '?body=' + encodeURIComponent(mailtoContext + '\n\n') : '' %>"><%= t.contact.form.emailDirect %> <%= contactEmail %></a>
   </div>
   <% } %>
 
   <aside class="contact-info">
+    <div class="info-card">
+      <h2><%= t.studio.nextSteps %></h2>
+      <p><%= t.studio.nextStepsText %></p>
+    </div>
     <% if (formEnabled) { %>
-    <div class="info-card reveal">
-      <a class="card-link" href="mailto:<%= contactEmail %>"><%= t.contact.form.emailDirect %> <%= contactEmail %></a>
+    <div class="info-card">
+      <a class="card-link" href="mailto:<%= contactEmail %><%= mailtoContext ? '?body=' + encodeURIComponent(mailtoContext + '\n\n') : '' %>"><%= t.contact.form.emailDirect %> <%= contactEmail %></a>
     </div>
     <% } %>
     <% t.contact.info.forEach(function(i) { %>
-    <div class="info-card reveal">
+    <div class="info-card">
       <h3><%= i.h %></h3>
       <p><%= i.p %></p>
     </div>

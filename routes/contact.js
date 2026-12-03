@@ -14,29 +14,49 @@ const mailer = SMTP_HOST && SMTP_USER && SMTP_PASS && nodemailer.createTransport
   socketTimeout: 20000
 });
 
+function getStage(stage, req) {
+  return typeof stage === 'string' && /^[0-2]$/.test(stage) ? req.t.studio.stages[Number(stage)] : '';
+}
+
+function getOffer(req, service, offer) {
+  if (!service) return undefined;
+  return req.t.offers[service.id].find((_, index) => offer === service.id + '-' + index);
+}
+
 function renderContact(req, res, values, status = 200, error) {
+  const stageLabel = getStage(values.stage, req);
+  const service = req.t.services.list.find(item => item.id === values.service);
+  const offer = getOffer(req, service, values.offer);
+  const mailtoContext = [
+    service && req.t.contact.form.service + ': ' + service.name,
+    offer && req.t.studio.offerLabel + ': ' + offer.name,
+    stageLabel && req.t.studio.stage + ': ' + stageLabel
+  ].filter(Boolean).join('\n');
+
   return res.status(status).render('contact', {
     meta: req.t.meta.contact,
     contactEmail,
     formEnabled: Boolean(mailer),
     values,
+    stageLabel,
+    offer,
+    mailtoContext,
     error
   });
 }
 
 router.get('/', (req, res) => {
-  const service = req.t.services.list.find(item => item.id === req.query.service);
-  return renderContact(req, res, { service: service?.id });
+  return renderContact(req, res, { service: req.query.service, stage: req.query.stage, offer: req.query.offer });
 });
 
 router.post('/', async (req, res) => {
   const f = req.t.contact.form;
   const values = {};
-  for (const field of ['name', 'email', 'subject', 'message', 'service']) {
+  for (const field of ['name', 'email', 'subject', 'message', 'service', 'stage', 'offer']) {
     values[field] = typeof req.body?.[field] === 'string' ? req.body[field].trim() : '';
   }
 
-  const { name, email, subject, message, service } = values;
+  const { name, email, subject, message, service, stage } = values;
   if (!mailer) return renderContact(req, res, values, 503, f.errSend);
   if (name.length < 2 || name.length > 120 || subject.length > 160 || message.length < 5 || message.length > 5000) {
     return renderContact(req, res, values, 400, f.errRequired);
@@ -46,6 +66,8 @@ router.post('/', async (req, res) => {
   }
 
   const selected = req.t.services.list.find(item => item.id === service);
+  const stageLabel = getStage(stage, req);
+  const offer = getOffer(req, selected, values.offer);
   try {
     await mailer.sendMail({
       from: SMTP_USER,
@@ -56,6 +78,8 @@ router.post('/', async (req, res) => {
         f.name.replace(' *', '') + ': ' + name,
         f.email.replace(' *', '') + ': ' + email,
         f.service + ': ' + (selected?.name || f.serviceOptional),
+        ...(offer ? [req.t.studio.offerLabel + ': ' + offer.name] : []),
+        ...(stageLabel ? [req.t.studio.stage + ': ' + stageLabel] : []),
         f.subject + ': ' + subject,
         '',
         message
@@ -67,7 +91,7 @@ router.post('/', async (req, res) => {
   }
 
   return res.render('sent', {
-    meta: { title: req.t.sent.title, description: req.t.sent.text.replace('{comma}', '') },
+    meta: { title: req.t.sent.title, description: req.t.sent.text.replace('{comma}', ''), noindex: true },
     name
   });
 });

@@ -1,0 +1,17 @@
+  <article class="studio-case">
+    <div>
+      <p class="case-type"><%= t.studio.internal %></p>
+      <h3><%= t.home.work.title %></h3>
+      <p><%= t.home.work.desc %></p>
+      <a class="card-link" href="<%= urlFor('/contact?service=web') %>"><%= t.home.work.demo %> →</a>
+    </div>
+    <details>
+      <summary><%= t.home.work.details %></summary>
+      <dl>
+        <dt><%= t.home.work.before %></dt>
+        <dd><%= t.home.work.beforeText %></dd>
+        <dt><%= t.home.work.after %></dt>
+        <dd><%= t.home.work.afterText %></dd>
+      </dl>
+    </details>
+  </article>

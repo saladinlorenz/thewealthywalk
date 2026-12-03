@@ -11,7 +11,8 @@ const app = express();
 const PORT = process.env.PORT || 3000;
 const SITE_URL = (process.env.SITE_URL || 'http://localhost:3000').replace(/\/+$/, '');
 const SITE_HOST = (() => { try { return new URL(SITE_URL).host.toLowerCase(); } catch { return 'localhost'; } })();
-const localeMiddleware = require('./middleware/locale');
+const { localeMiddleware, localizedPath } = require('./middleware/locale');
+const serviceIds = require('./locales/en').services.list.map(service => service.id);
 const { blogSlugs, blogDates } = require('./lib/blogMeta');
 
 // 📊 Database Connection (optional — site works without it)
@@ -27,8 +28,6 @@ if (MONGODB_URI) {
 // 🔒 Security & Middleware
 app.use(helmet({ contentSecurityPolicy: false }));
 app.use(cors());
-app.use(express.json());
-app.use(express.urlencoded({ extended: true }));
 app.use(cookieParser());
 app.use(morgan('dev'));
 
@@ -52,9 +51,11 @@ app.use((req, res, next) => {
 });
 
 app.use(localeMiddleware);
+app.use(express.static(path.join(__dirname, 'public'), { redirect: false }));
+app.use(express.json());
+app.use(express.urlencoded({ extended: true }));
 app.set('view engine', 'ejs');
 app.set('views', path.join(__dirname, 'views'));
-app.use(express.static(path.join(__dirname, 'public')));
 
 // 📍 App routes
 app.use('/', require('./routes/index'));
@@ -65,7 +66,7 @@ app.use('/blog', require('./routes/blog'));
 app.use('/', require('./routes/legal'));
 
 // 🤖 SEO
-const PAGES = ['/', '/about', '/services', '/contact', '/blog', '/legal', '/privacy'];
+const PAGES = ['/', '/about', '/services', '/contact', '/website-audit', '/ai-lab', '/portfolio', '/project-brief', '/blog', '/legal', '/privacy'];
 
 app.get('/robots.txt', (req, res) => {
   res.type('text/plain').send(
@@ -74,24 +75,31 @@ app.get('/robots.txt', (req, res) => {
 });
 
 app.get('/sitemap.xml', (req, res) => {
-  const today = new Date().toISOString().slice(0, 10);
   const entries = [];
+  function addPage(page, lastmod) {
+    const english = SITE_URL + localizedPath(page, 'en');
+    const french = SITE_URL + localizedPath(page, 'fr');
 
-  const addUrl = (locPath, lastmod, priority, alternates) => {
-    let entry = `  <url>\n    <loc>${SITE_URL}${locPath}</loc>\n`;
-    if (alternates) {
-      entry += `    <xhtml:link rel="alternate" hreflang="en" href="${SITE_URL}${locPath}"/>\n`;
-      entry += `    <xhtml:link rel="alternate" hreflang="fr" href="${SITE_URL}${locPath}?lang=fr"/>\n`;
-      entry += `    <xhtml:link rel="alternate" hreflang="x-default" href="${SITE_URL}${locPath}"/>\n`;
+    for (const url of [english, french]) {
+      entries.push(
+        `  <url>
+    <loc>${url}</loc>
+` +
+        `    <xhtml:link rel="alternate" hreflang="en" href="${english}" />
+` +
+        `    <xhtml:link rel="alternate" hreflang="fr" href="${french}" />
+` +
+        `    <xhtml:link rel="alternate" hreflang="x-default" href="${english}" />
+` +
+        (lastmod ? `    <lastmod>${lastmod}</lastmod>
+` : '') +
+        '  </url>'
+      );
     }
-    entry += `    <lastmod>${lastmod}</lastmod>\n`;
-    entry += `    <changefreq>${locPath === '/' ? 'weekly' : 'monthly'}</changefreq>\n`;
-    entry += `    <priority>${priority}</priority>\n  </url>`;
-    entries.push(entry);
-  };
-
-  PAGES.forEach(p => addUrl(p, today, p === '/' ? '1.0' : '0.8', true));
-  blogSlugs.forEach(slug => addUrl(`/blog/${slug}`, blogDates[slug] || today, '0.7', true));
+  }
+  PAGES.forEach(page => addPage(page));
+  serviceIds.forEach(id => addPage('/services/' + id));
+  blogSlugs.forEach(slug => addPage('/blog/' + slug, blogDates[slug]));
 
   res.type('application/xml').send(
     `<?xml version="1.0" encoding="UTF-8"?>\n` +
@@ -104,9 +112,6 @@ app.get('/api/health', (req, res) => {
   res.json({ status: 'ok', uptime: Math.round(process.uptime()), db: mongoose.connection.readyState === 1 });
 });
 
-// Browsers request /favicon.ico by default — serve the SVG instead of a 404
-app.get('/favicon.ico', (req, res) => res.redirect(301, '/favicon.svg'));
-
 // 🧹 Legacy WordPress URLs (old indexed pages) -> 301 home
 const LEGACY = /^\/(wp-.*|wp\/.*|feed\/?|feed\/rss\/?|category\/.*|tag\/.*|author\/.*|comments\/.*|index\.php.*|xmlrpc\.php|sitemap.*|elementor\/.*|oembed\/.*)/i;
 app.use((req, res, next) => {
@@ -116,13 +121,13 @@ app.use((req, res, next) => {
 
 // 🚫 404
 app.use((req, res) => {
-  res.status(404).render('404', { meta: req.t.meta.notFound });
+  res.status(404).render('404', { meta: { ...req.t.meta.notFound, noindex: true } });
 });
 
 // ⚠️ Error Handler
 app.use((err, req, res, next) => {
   console.error(err.stack);
-  res.status(500).render('404', { meta: req.t.meta.notFound });
+  res.status(err.status || 500).render('404', { meta: { ...req.t.meta.notFound, noindex: true } });
 });
 
 // 🚀 Start Server

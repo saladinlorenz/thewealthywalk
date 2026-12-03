@@ -1,0 +1,52 @@
+<%- include('partials/header') %>
+<section class="page-hero">
+  <div class="container">
+    <nav class="breadcrumbs" aria-label="<%= t.studio.menu %>">
+      <a href="<%= urlFor('/services') %>"><%= t.nav.services %></a> <span>›</span> <span aria-current="page"><%= service.name %></span>
+    </nav>
+    <h1><%= service.name %></h1>
+    <p><%= service.desc %></p>
+    <a class="btn" href="<%= urlFor('/project-brief?service=' + service.id) %>"><%= t.studio.briefTitle %></a>
+  </div>
+</section>
+
+<section class="container section" aria-labelledby="project-options-title">
+  <div class="section-head">
+    <h2 id="project-options-title"><%= t.studio.offerHeading %></h2>
+  </div>
+  <div class="tool-grid offer-grid">
+    <% t.offers[service.id].forEach(function(offer, index) { %>
+    <article class="service-card offer-card">
+      <h3><%= offer.name %></h3>
+      <p><%= offer.description %></p>
+      <dl>
+        <dt><%= t.studio.offerInput %></dt>
+        <dd><%= offer.input %></dd>
+        <dt><%= t.studio.offerOutput %></dt>
+        <dd><%= offer.output %></dd>
+      </dl>
+      <a class="btn btn-outline" href="<%= urlFor('/contact?service=' + service.id + '&offer=' + service.id + '-' + index) %>"><%= t.services.quote %></a>
+    </article>
+    <% }) %>
+  </div>
+</section>
+
+<section class="container section tool-grid">
+  <div class="service-card">
+    <h2><%= t.studio.deliverables %></h2>
+    <ul class="feature-list">
+      <% service.features.forEach(function(feature) { %><li><%= feature %></li><% }) %>
+    </ul>
+  </div>
+  <div class="service-card">
+    <h2><%= t.studio.examples %></h2>
+    <ul class="feature-list">
+      <% examples.forEach(function(example) { %><li><%= example %></li><% }) %>
+    </ul>
+  </div>
+</section>
+<section class="container section service-resource">
+  <h2><%= t.studio.related %></h2>
+  <a class="card-link" href="<%= urlFor(related.url) %>"><%= related.title %> →</a>
+</section>
+<%- include('partials/footer') %>

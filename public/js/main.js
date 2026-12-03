@@ -1,63 +1,27 @@
 // Scroll reveal animations + analytics consent banner
 (function () {
-  // ---------- Scroll reveal ----------
-  var els = Array.prototype.slice.call(document.querySelectorAll(".reveal"));
-  if (els.length) {
-    function show(el) {
-      el.classList.add("is-visible");
-    }
-
-    if (!("IntersectionObserver" in window)) {
-      els.forEach(show);
-    } else {
-      var io = new IntersectionObserver(
-        function (entries) {
-          entries.forEach(function (entry) {
-            if (entry.isIntersecting) {
-              show(entry.target);
-              io.unobserve(entry.target);
-            }
-          });
-        },
-        { threshold: 0.12, rootMargin: "0px 0px -40px 0px" }
-      );
-
-      els.forEach(function (el, i) {
-        el.style.transitionDelay = Math.min(i % 4, 3) * 80 + "ms";
-        io.observe(el);
-      });
-
-      // Safety net: reveal anything the observer missed (instant jumps via
-      // scrollbar / End key can skip frames and never trigger the callback).
-      var ticking = false;
-      function revealPassed() {
-        ticking = false;
-        for (var i = els.length - 1; i >= 0; i--) {
-          var el = els[i];
-          if (el.classList.contains("is-visible")) {
-            els.splice(i, 1);
-            continue;
-          }
-          if (el.getBoundingClientRect().top < window.innerHeight) {
-            show(el);
-            io.unobserve(el);
-            els.splice(i, 1);
-          }
-        }
-        if (!els.length) {
-          window.removeEventListener("scroll", onScroll);
-        }
+  var menu = document.querySelector('.nav-toggle');
+  if (menu) {
+    document.querySelector('.nav').classList.add('nav-ready');
+    menu.addEventListener('click', function () {
+      menu.setAttribute('aria-expanded', menu.getAttribute('aria-expanded') === 'true' ? 'false' : 'true');
+    });
+    document.querySelector('.nav').addEventListener('keydown', function (event) {
+      if (event.key === 'Escape' && menu.getAttribute('aria-expanded') === 'true') {
+        menu.setAttribute('aria-expanded', 'false');
+        menu.focus();
       }
-      function onScroll() {
-        if (!ticking) {
-          ticking = true;
-          window.requestAnimationFrame(revealPassed);
-        }
-      }
-      window.addEventListener("scroll", onScroll, { passive: true });
-      window.addEventListener("resize", onScroll, { passive: true });
-      revealPassed();
-    }
+    });
+  }
+
+  var offer = document.querySelector('[data-offer-service]');
+  if (offer) {
+    var serviceSelect = offer.form.elements.service;
+    var choice = offer.form.querySelector('[data-quote-option]');
+    serviceSelect.addEventListener('change', function () {
+      offer.disabled = serviceSelect.value !== offer.dataset.offerService;
+      choice.hidden = offer.disabled;
+    });
   }
 
   // ---------- Analytics consent (Google Analytics 4 + Consent Mode v2) ----------

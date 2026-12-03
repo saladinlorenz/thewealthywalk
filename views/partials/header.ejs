@@ -4,9 +4,11 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title><%= meta.title %> | The Wealthy Walk</title>
+  <% if (meta.noindex) { %><meta name="robots" content="noindex"><% } %>
   <meta name="description" content="<%= meta.description %>">
   <link rel="canonical" href="<%= siteUrl %><%= canonicalPath %>">
-  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 
   <!-- Open Graph -->
   <meta property="og:type" content="<%= (typeof extraJsonLd !== 'undefined' && extraJsonLd && extraJsonLd['@type'] === 'BlogPosting') ? 'article' : 'website' %>">
@@ -24,59 +26,54 @@
   <meta name="twitter:image" content="<%= siteUrl %>/og-image.png">
 
   <!-- Alternate language -->
-  <link rel="alternate" hreflang="en" href="<%= siteUrl %><%= canonicalPath %>">
-  <link rel="alternate" hreflang="fr" href="<%= siteUrl %><%= canonicalPath %>?lang=fr">
-  <link rel="alternate" hreflang="x-default" href="<%= siteUrl %><%= canonicalPath %>">
+  <link rel="alternate" hreflang="en" href="<%= siteUrl %><%= englishPath %>">
+  <link rel="alternate" hreflang="fr" href="<%= siteUrl %><%= frenchPath %>">
+  <link rel="alternate" hreflang="x-default" href="<%= siteUrl %><%= englishPath %>">
 
   <link rel="stylesheet" href="/css/fonts.css">
-  <link rel="stylesheet" href="/css/style.css?v=202612033">
+  <link rel="stylesheet" href="/css/style.css?v=202612039">
 
   <%
     // ---- Structured data (JSON-LD), differentiated per page ----
     var jsonld = [];
     var breadcrumbs = [];
-    var path = canonicalPath || '/';
+    var path = pagePath;
     var articleTitle = (typeof extraJsonLd !== 'undefined' && extraJsonLd && extraJsonLd.headline) || null;
 
     if (path === '/') {
-      breadcrumbs.push({ name: 'The Wealthy Walk', item: siteUrl + '/' });
+      breadcrumbs.push({ name: 'The Wealthy Walk', item: siteUrl + urlFor('/') });
       jsonld.push({
         '@context': 'https://schema.org', '@type': 'WebSite',
         name: 'The Wealthy Walk', url: siteUrl + '/',
-        inLanguage: ['en', 'fr'],
-        potentialAction: {
-          '@type': 'SearchAction',
-          target: siteUrl + '/blog?q={search_term_string}',
-          'query-input': 'required name=search_term_string'
-        }
+        inLanguage: ['en', 'fr']
       });
       jsonld.push({
         '@context': 'https://schema.org', '@type': 'Organization',
-        name: 'The Wealthy Walk', url: siteUrl + '/', logo: siteUrl + '/favicon.svg',
+        name: 'The Wealthy Walk', url: siteUrl + '/', logo: siteUrl + '/images/brand-icon.png',
         email: 'hello@thewealthywalk.com',
         founder: { '@type': 'Person', name: 'Benabderrahmane Lahouari' }
       });
     } else if (path.indexOf('/blog/') === 0) {
-      breadcrumbs.push({ name: t.nav.home, item: siteUrl + '/' });
-      breadcrumbs.push({ name: t.nav.blog, item: siteUrl + '/blog' });
-      if (articleTitle) breadcrumbs.push({ name: articleTitle, item: siteUrl + path });
+      breadcrumbs.push({ name: t.nav.home, item: siteUrl + urlFor('/') });
+      breadcrumbs.push({ name: t.nav.blog, item: siteUrl + urlFor('/blog') });
+      if (articleTitle) breadcrumbs.push({ name: articleTitle, item: siteUrl + canonicalPath });
     } else {
-      breadcrumbs.push({ name: t.nav.home, item: siteUrl + '/' });
+      breadcrumbs.push({ name: t.nav.home, item: siteUrl + urlFor('/') });
       var label = path === '/about' ? t.nav.about
         : path === '/services' ? t.nav.services
         : path === '/contact' ? t.nav.contact
         : path === '/blog' ? t.nav.blog
         : path === '/legal' ? t.legal.title
         : path === '/privacy' ? t.privacy.title : null;
-      if (label) breadcrumbs.push({ name: label, item: siteUrl + path });
+      if (label) breadcrumbs.push({ name: label, item: siteUrl + canonicalPath });
     }
 
     if (path === '/about') {
-      jsonld.push({ '@context': 'https://schema.org', '@type': 'AboutPage', name: meta.title, description: meta.description, url: siteUrl + path, isPartOf: { '@type': 'WebSite', url: siteUrl + '/' } });
+      jsonld.push({ '@context': 'https://schema.org', '@type': 'AboutPage', name: meta.title, description: meta.description, url: siteUrl + canonicalPath, isPartOf: { '@type': 'WebSite', url: siteUrl + '/' } });
     } else if (path === '/services') {
       jsonld.push({
         '@context': 'https://schema.org', '@type': 'CollectionPage',
-        name: meta.title, description: meta.description, url: siteUrl + path,
+        name: meta.title, description: meta.description, url: siteUrl + canonicalPath,
         mainEntity: {
           '@type': 'ItemList',
           itemListElement: (t.services.list || []).map(function (s, i) {
@@ -87,13 +84,13 @@
     } else if (path === '/contact') {
       jsonld.push({
         '@context': 'https://schema.org', '@type': 'ContactPage',
-        name: meta.title, description: meta.description, url: siteUrl + path,
+        name: meta.title, description: meta.description, url: siteUrl + canonicalPath,
         mainEntity: { '@type': 'Organization', name: 'The Wealthy Walk', email: 'hello@thewealthywalk.com', url: siteUrl + '/' }
       });
     } else if (path === '/blog') {
-      jsonld.push({ '@context': 'https://schema.org', '@type': 'Blog', name: meta.title, description: meta.description, url: siteUrl + path, inLanguage: ['en', 'fr'] });
+      jsonld.push({ '@context': 'https://schema.org', '@type': 'Blog', name: meta.title, description: meta.description, url: siteUrl + canonicalPath, inLanguage: ['en', 'fr'] });
     } else {
-      jsonld.push({ '@context': 'https://schema.org', '@type': 'WebPage', name: meta.title, description: meta.description, url: siteUrl + path, isPartOf: { '@type': 'WebSite', url: siteUrl + '/' } });
+      jsonld.push({ '@context': 'https://schema.org', '@type': 'WebPage', name: meta.title, description: meta.description, url: siteUrl + canonicalPath, isPartOf: { '@type': 'WebSite', url: siteUrl + '/' } });
     }
 
     jsonld.push({
@@ -107,7 +104,7 @@
   %>
 
   <% jsonld.forEach(function (obj) { %>
-  <script type="application/ld+json"><%- JSON.stringify(obj) %></script>
+  <script type="application/ld+json"><%- JSON.stringify(obj).replace(/</g, '\\u003c') %></script>
   <% }) %>
 
   <% if (gaId) { %>
@@ -123,30 +120,33 @@
       if (twConsent) gtag('consent', 'update', { analytics_storage: twConsent });
     } catch (e) {}
     gtag('js', new Date());
-    gtag('config', '<%- gaId %>', { anonymize_ip: true });
+    gtag('config', '<%= gaId %>', { anonymize_ip: true });
   </script>
-  <script async src="https://www.googletagmanager.com/gtag/js?id=<%- gaId %>"></script>
+  <script async src="https://www.googletagmanager.com/gtag/js?id=<%= gaId %>"></script>
   <% } %>
 </head>
 <body>
+  <a class="skip-link" href="#main-content"><%= t.studio.skip %></a>
   <header class="site-header">
     <div class="container nav">
-      <a href="/" class="logo">
-        <span class="logo-mark">TW</span>
+      <a href="<%= urlFor('/') %>" class="logo">
+        <img class="logo-mark" src="/images/brand-icon.png" width="32" height="32" alt="">
         The Wealthy Walk
       </a>
-      <input type="checkbox" id="nav-toggle" class="nav-toggle">
-      <label for="nav-toggle" class="nav-toggle-label" aria-label="Menu">
-        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
-      </label>
-      <nav class="nav-links">
-        <a href="/"><%= t.nav.home %></a>
-        <a href="/about"><%= t.nav.about %></a>
-        <a href="/services"><%= t.nav.services %></a>
-        <a href="/blog"><%= t.nav.blog %></a>
-        <a href="/?lang=<%= t.switchTo %>" class="lang-switch" title="Switch language"><%= t.switchLabel %></a>
-        <a href="/contact" class="btn"><%= t.nav.contact %></a>
+      <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="navigation"><%= t.studio.menu %></button>
+      <nav id="navigation" class="nav-links" aria-label="<%= t.studio.menu %>">
+        <% [
+          { path: '/services', title: t.nav.services },
+          { path: '/portfolio', title: t.studio.portfolio },
+          { path: '/ai-lab', title: 'AI Lab' },
+          { path: '/blog', title: t.studio.insights },
+          { path: '/about', title: t.nav.about }
+        ].forEach(function(item) { %>
+        <a href="<%= urlFor(item.path) %>"<% if (pagePath === item.path || pagePath.startsWith(item.path + '/')) { %> aria-current="<%= pagePath === item.path ? 'page' : 'true' %>"<% } %>><%= item.title %></a>
+        <% }) %>
+        <a href="<%= switchPath %>" class="lang-switch" lang="<%= t.switchTo %>" hreflang="<%= t.switchTo %>"><%= t.switchLabel %></a>
+        <a href="<%= urlFor('/contact') %>" class="btn"><%= t.nav.contact %></a>
       </nav>
     </div>
   </header>
-  <main>
+  <main id="main-content" tabindex="-1">

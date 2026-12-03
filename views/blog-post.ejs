@@ -1,13 +1,13 @@
 <%- include('partials/header') %>
 
 <article class="container section article">
-  <nav class="breadcrumbs" aria-label="Breadcrumb">
-    <a href="/"><%= t.nav.home %></a> <span>›</span>
-    <a href="/blog"><%= t.nav.blog %></a> <span>›</span>
+  <nav class="breadcrumbs" aria-label="<%= t.studio.breadcrumb %>">
+    <a href="<%= urlFor('/') %>"><%= t.nav.home %></a> <span>›</span>
+    <a href="<%= urlFor('/blog') %>"><%= t.nav.blog %></a> <span>›</span>
     <span aria-current="page"><%= article.title %></span>
   </nav>
 
-  <header class="article-header reveal">
+  <header class="article-header">
     <div class="blog-card-meta">
       <span class="blog-tag"><%= article.category %></span>
       <time datetime="<%= article.date %>"><%= article.date %></time>
@@ -17,7 +17,7 @@
     <p class="article-excerpt"><%= article.excerpt %></p>
   </header>
 
-  <div class="article-body reveal">
+  <div class="article-body">
     <% article.body.forEach(function(block) { %>
       <% if (block.h) { %>
       <h2><%= block.h %></h2>
@@ -26,9 +26,11 @@
     <% }) %>
   </div>
 
-  <footer class="article-footer reveal">
-    <a href="/blog" class="btn btn-outline"><%= t.blog.backToBlog %></a>
-    <a href="/contact" class="btn"><%= t.home.cta.btn %></a>
+  <footer class="article-footer">
+    <a href="<%= urlFor('/blog') %>" class="btn btn-outline"><%= t.blog.backToBlog %></a>
+    <% if (relatedService) { %>
+    <a href="<%= urlFor('/services/' + relatedService.id) %>" class="btn"><%= relatedService.name %> →</a>
+    <% } %>
   </footer>
 </article>
 

@@ -11,7 +11,7 @@ module.exports = {
     about: {
       title: "About",
       description:
-        "The Wealthy Walk is a senior digital services studio combining AI leverage with human craft. Outcome-driven, transparent, fast."
+        "Meet The Wealthy Walk and see how we approach automation, content, web development and data projects."
     },
     services: {
       title: "Services",
@@ -21,7 +21,7 @@ module.exports = {
     contact: {
       title: "Contact",
       description:
-        "Start a project with The Wealthy Walk. Send a message and get a clear reply within 24 hours."
+        "Tell The Wealthy Walk about your website, content, data or automation project."
     },
     blog: {
       title: "Blog",
@@ -49,7 +49,7 @@ module.exports = {
   },
   blog: {
     eyebrow: "Blog",
-    title: "Insights that move the needle.",
+    title: "Insights on automation, content and the web.",
     sub: "Practical guides on AI, video, web and data — written by the people doing the work.",
     readArticle: "Read article →",
     backToBlog: "← Back to blog",
@@ -111,12 +111,202 @@ module.exports = {
       }
     ]
   },
+  studio: {
+    "menu": "Menu",
+    "breadcrumb": "Breadcrumb",
+    "skip": "Skip to content",
+    "portfolio": "Work",
+    "insights": "Insights",
+    "portfolioIntro": "Explore a studio project and try the tools we have built.",
+    "internal": "Studio project",
+    "demos": "Interactive demos",
+    "labIntro": "Review your website, estimate automation time savings and try a data quality check.",
+    "viewLab": "Explore the tools",
+    "briefTitle": "Prepare your project",
+    "briefIntro": "Choose a service and tell us where you are in the process to add that context to your quote request.",
+    "stage": "Project stage",
+    "chooseStage": "Choose a stage",
+    "stages": [
+      "I’m exploring my options",
+      "I have a defined project",
+      "I want to improve an existing setup"
+    ],
+    "continueText": "Continue to enquiry",
+    "deliverables": "What we can deliver",
+    "examples": "Example projects",
+    "related": "Related tools and resources",
+    "nextSteps": "After you send your enquiry",
+    "nextStepsText": "We review your goal, existing materials and deadline. We get back to you to clarify the scope and prepare a proposal.",
+    "privacyNote": "We use your contact details to respond to your enquiry.",
+    "pricing": "How we price projects",
+    "pricingText": "Pricing depends on volume, integrations and deliverables. We outline the scope, timeline and price in a written proposal.",
+    "offerHeading": "Project options",
+    "offerInput": "What to prepare",
+    "offerOutput": "Deliverables",
+    "offerLabel": "Selected option",
+    "serviceExamples": [
+      [
+        "Follow-up for incoming enquiries",
+        "Internal assistant connected to your tools",
+        "Automated handling of recurring tasks"
+      ],
+      [
+        "A short-form video series for a launch",
+        "Ad variants for several platforms",
+        "Editing from your existing footage"
+      ],
+      [
+        "A business website with an enquiry form",
+        "A redesigned conversion journey",
+        "A dashboard or custom business application"
+      ],
+      [
+        "Data extraction from documents",
+        "Text or image annotation",
+        "Dataset quality review"
+      ]
+    ]
+  },
+  offers: {
+    "automation": [
+      {
+        "name": "Automate a recurring task",
+        "description": "Cover one workflow from its trigger to the result in your existing tool.",
+        "input": "A task example, how often it runs and the tools involved.",
+        "output": "A documented workflow, test runs and recovery instructions."
+      },
+      {
+        "name": "Internal assistant",
+        "description": "Help your team retrieve information or draft a response.",
+        "input": "Sample questions and the documents your team can access.",
+        "output": "A prototype, a set of test cases and handover instructions."
+      }
+    ],
+    "video": [
+      {
+        "name": "Short-form video series",
+        "description": "A series of videos for a campaign or recurring editorial format.",
+        "input": "Your offer, audience, existing media and tone references.",
+        "output": "Scripts, captioned edits and ready-to-publish files in the agreed formats."
+      },
+      {
+        "name": "Ad variants",
+        "description": "Versions of one message for testing different hooks or formats.",
+        "input": "Your campaign message, available footage and target platforms.",
+        "output": "Variants organised by angle and format so you can compare them."
+      }
+    ],
+    "web": [
+      {
+        "name": "Business website and enquiry form",
+        "description": "Present your services and guide visitors to a quote request.",
+        "input": "Your offers, existing material and the address that receives enquiries.",
+        "output": "A responsive site, a tested form and the agreed search settings."
+      },
+      {
+        "name": "Existing website redesign",
+        "description": "Improve a page or journey on a live site.",
+        "input": "The site URL and a problem to address, such as a form visitors rarely use.",
+        "output": "A revised journey, mobile checks and a summary of completed changes."
+      }
+    ],
+    "data": [
+      {
+        "name": "Dataset quality review",
+        "description": "Find incomplete rows, duplicates and inconsistent formats.",
+        "input": "An anonymised sample, required fields and an example of the expected format.",
+        "output": "A processed dataset, an issue report and the rules applied."
+      },
+      {
+        "name": "Document extraction",
+        "description": "Turn documents or notes into structured data.",
+        "input": "Anonymised samples and a list of the fields to extract.",
+        "output": "A structured table with uncertain values marked for review."
+      }
+    ]
+  },
+  dataDemo: {
+    "title": "Data quality demo",
+    "intro": "Run checks on a fictional dataset to find missing emails, duplicates and invalid formats.",
+    "start": "Check the rows",
+    "reset": "Reset",
+    "issues": "Show issues only",
+    "row": "Row",
+    "name": "Name",
+    "email": "Email",
+    "status": "Status",
+    "pending": "Unchecked",
+    "valid": "Valid",
+    "missing": "Missing email",
+    "duplicate": "Duplicate",
+    "invalid": "Invalid format",
+    "result": "{issues} of {total} rows need review.",
+    "contact": "Request a data quality review"
+  },
+  audit: {
+    "incomplete": "Answer every question to see your priorities.",
+    "title": "Website self-assessment",
+    "intro": "Review how easily a visitor can understand your offer and get in touch. Answer based on what you can verify on your site.",
+    "yes": "Yes",
+    "no": "No",
+    "unknown": "Not sure",
+    "submit": "See my priorities",
+    "score": "Checks confirmed",
+    "fix": "Start with these changes",
+    "verify": "Verify these points",
+    "complete": "You confirmed every check in this assessment.",
+    "contact": "Get help improving my site",
+    "link": "Audit my website",
+    "checks": [
+      {
+        "question": "Is your offer clear on the first screen?",
+        "advice": "Say what you do, who it is for and what the customer gets in one sentence."
+      },
+      {
+        "question": "Can visitors find a clear contact or quote button?",
+        "advice": "Put one primary action on your home and service pages."
+      },
+      {
+        "question": "Have you confirmed that a test enquiry reaches your inbox?",
+        "advice": "Submit a test from a different address and check receipt and reply."
+      },
+      {
+        "question": "Can you use the navigation and form on a phone?",
+        "advice": "Open the site on a phone and complete the journey from the home page to the form."
+      },
+      {
+        "question": "Do you show a relevant example of your work?",
+        "advice": "Add a project example with a brief, a deliverable and a result you can verify."
+      }
+    ]
+  },
   home: {
-    titleA: "Turn more visits into",
-    titleAccent: "project enquiries.",
-    sub: "The Wealthy Walk builds websites to capture leads, short-form videos to promote your offer, and automations to simplify follow-up.",
+    slogan: "Where technology meets ambition",
+    titleA: "Automate repetitive work.",
+    titleAccent: "Get your offer seen.",
+    sub: "A digital studio for small businesses and marketing teams. We build AI automations, short-form videos and websites that make it easier for prospects to get in touch.",
     ctaPrimary: "Tell us about your project",
-    ctaSecondary: "Explore services",
+    ctaSecondary: "See our work",
+    work: {
+      heading: "Selected work",
+      title: "The Wealthy Walk",
+      desc: "A redesign of the enquiry flow on our own bilingual website.",
+      details: "Explore the changes",
+      before: "Before",
+      beforeText: "Every service card led to the same page, and the form asked prospects to explain which service they needed.",
+      after: "After",
+      afterText: "Each offer leads to a form with the service already selected. Prospects can describe their project with that choice already filled in.",
+      demo: "Try the enquiry flow"
+    },
+    lab: {
+      title: "How much time could you save?",
+      intro: "Estimate how much time you could recover each month by automating a repetitive task.",
+      hours: "Hours spent on the task per week",
+      share: "Estimated share that can be automated (%)",
+      result: "Hours saved per month",
+      method: "Estimates use 52 weeks per year. Allow for implementation and maintenance time.",
+      action: "Discuss an automation project"
+    },
     section: {
       title: "What would you like to improve?",
       sub: "Choose the service that fits your goal and see what we can deliver."
@@ -136,38 +326,40 @@ module.exports = {
     },
     cta: {
       title: "Ready to move faster?",
-      sub: "Tell us about the project. We reply within 24 hours with a clear scope and timeline.",
+      sub: "Tell us about the project. We’ll discuss the scope and timeline with you.",
       btn: "Start a project"
     }
   },
   about: {
-    eyebrow: "About",
-    title: "Build smarter. Work better. Grow faster.",
-    sub: "A senior team combining AI leverage with human craft — no fluff, no agency bloat.",
-    copyTitle: "Who we are",
+    groupAlt: "Group portrait outside a modern building",
+    groupCaption: "Group portrait · Illustrative image",
+    portraitAlt: "Portrait of Benabderrahmane Lahouari",
+    founderRole: "Founder of The Wealthy Walk",
+    eyebrow: "The studio",
+    title: "The studio behind your next digital project.",
+    sub: "The Wealthy Walk helps small businesses and marketing teams with automation, content production, web development and data operations.",
+    copyTitle: "How we work",
     paragraphs: [
-      "The Wealthy Walk is a digital services studio built for founders, creators and agencies who need senior execution without the overhead of a traditional agency.",
-      "We work across four disciplines — AI automation, creative production, web and data — with one shared standard: measurable outcomes, transparent pricing and fast delivery.",
-      "Every engagement starts with a clear goal and ends with something you can measure. No vanity deliverables."
+      "The Wealthy Walk is Benabderrahmane Lahouari’s studio. We start by understanding your goal and what you already have in place.",
+      "For each project, we identify useful deliverables, the tools to keep and the milestones where you can review the work."
     ],
     values: [
-      { t: "Outcome-driven", d: "Every project starts with a metric, not a mood board." },
-      { t: "Senior execution", d: "Work directly with the people doing the work." },
-      { t: "Transparent by default", d: "Fixed scopes, clear timelines, no surprise invoices." },
-      { t: "Fast turnaround", d: "First delivery in days, not quarters." }
+      { t: "A shared goal", d: "We agree on the outcome before choosing a solution." },
+      { t: "A written scope", d: "Our proposal sets out deliverables, timing and price." },
+      { t: "A handover that fits your tools", d: "We prepare the handover so you can use and build on the work." }
     ],
-    cta: { title: "Let's build together", sub: "Bring the goal — we'll bring the system to reach it.", btn: "Contact us" }
+    cta: { title: "Let’s talk about your project", sub: "Tell us what you want to achieve and where you need support.", btn: "Contact us" }
   },
   services: {
     eyebrow: "Services",
-    title: "Everything you need to launch and scale.",
-    sub: "Four disciplines, one senior team, one standard of quality.",
+    title: "Digital services for your next project.",
+    sub: "Explore deliverables and example projects across our four services.",
     quote: "Request a quote →",
     faqLabel: "FAQ",
     faqTitle: "Frequently asked questions.",
     cta: {
       title: "Not sure what you need?",
-      sub: "Book a free 15-minute discovery call. We'll tell you honestly if we're a fit.",
+      sub: "Tell us what you want to improve and we’ll help identify the right service.",
       btn: "Talk to us"
     },
     list: [
@@ -197,7 +389,7 @@ module.exports = {
       }
     ],
     faq: [
-      { q: "How fast can we start?", a: "Most projects start within 48 hours of an approved scope. Discovery calls are free and take 15 minutes." },
+      { q: "How fast can we start?", a: "We agree on a start date after defining the deliverables and approving the quote." },
       { q: "How is pricing structured?", a: "Fixed scope for defined projects, monthly retainer for ongoing work. You get a written quote before anything starts — no surprise invoices." },
       { q: "Do you work with our existing tools?", a: "Yes. We integrate with the stack you already use (Slack, Notion, HubSpot, Google Workspace, custom APIs) instead of forcing a migration." },
       { q: "What if the project is small?", a: "Small is fine. We tell you honestly on the first call if the project is too small for us and point you in a better direction when that is the case." }
@@ -226,14 +418,13 @@ module.exports = {
       errEmail: "Please enter a valid email address."
     },
     info: [
-      { h: "Response time", p: "Within 24 hours, Monday to Friday." },
       { h: "Engagements", p: "Project-based, retainer or embedded team — whatever fits the goal." },
       { h: "Location", p: "Remote-first — working with clients worldwide." }
     ]
   },
   sent: {
     title: "Message sent",
-    text: "Thanks{comma} — we received your message and will reply within 24 hours.",
+    text: "Thanks{comma} — we received your message and will get back to you.",
     back: "Back to home",
     services: "View services"
   },

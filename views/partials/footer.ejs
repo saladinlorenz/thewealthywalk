@@ -2,33 +2,34 @@
   <footer class="site-footer">
     <div class="container footer-grid">
       <div class="footer-brand">
-        <a href="/" class="logo">
-          <span class="logo-mark">TW</span>
+        <a href="<%= urlFor('/') %>" class="logo">
+          <img class="logo-mark" src="/images/brand-icon.png" width="32" height="32" alt="">
           The Wealthy Walk
         </a>
-        <p><%= t.footer.text %></p>
+        <p><%= t.home.slogan %></p>
+        <a href="mailto:hello@thewealthywalk.com">hello@thewealthywalk.com</a>
       </div>
       <div>
         <h4><%= t.footer.company %></h4>
-        <a href="/"><%= t.nav.home %></a>
-        <a href="/about"><%= t.nav.about %></a>
-        <a href="/services"><%= t.nav.services %></a>
-        <a href="/blog"><%= t.nav.blog %></a>
-        <a href="/contact"><%= t.nav.contact %></a>
+        <a href="<%= urlFor('/about') %>"><%= t.nav.about %></a>
+        <a href="<%= urlFor('/services') %>"><%= t.nav.services %></a>
+        <a href="<%= urlFor('/portfolio') %>"><%= t.studio.portfolio %></a>
+        <a href="<%= urlFor('/ai-lab') %>">AI Lab</a>
+        <a href="<%= urlFor('/blog') %>"><%= t.studio.insights %></a>
+        <a href="<%= urlFor('/contact') %>"><%= t.nav.contact %></a>
       </div>
       <div>
         <h4><%= t.footer.services %></h4>
-        <a href="/services"><%= t.services.list[0].name %></a>
-        <a href="/services"><%= t.services.list[1].name %></a>
-        <a href="/services"><%= t.services.list[2].name %></a>
-        <a href="/services"><%= t.services.list[3].name %></a>
+        <% t.services.list.forEach(function(service) { %>
+        <a href="<%= urlFor('/services/' + service.id) %>"><%= service.name %></a>
+        <% }) %>
       </div>
     </div>
     <div class="footer-bottom">
       <div class="container">
         © <%= new Date().getFullYear() %> The Wealthy Walk. <%= t.footer.rights %>
-        · <a href="/legal"><%= t.legal.title %></a>
-        · <a href="/privacy"><%= t.privacy.title %></a>
+        · <a href="<%= urlFor('/legal') %>"><%= t.legal.title %></a>
+        · <a href="<%= urlFor('/privacy') %>"><%= t.privacy.title %></a>
       </div>
     </div>
   </footer>
@@ -38,10 +39,10 @@
     <div class="consent-actions">
       <button type="button" class="btn" id="consent-accept"><%= t.consent.accept %></button>
       <button type="button" class="btn btn-outline" id="consent-decline"><%= t.consent.decline %></button>
-      <a href="/privacy"><%= t.consent.more %></a>
+      <a href="<%= urlFor('/privacy') %>"><%= t.consent.more %></a>
     </div>
   </div>
   <% } %>
-  <script src="/js/main.js?v=202612032" defer></script>
+  <script src="/js/main.js?v=202612037" defer></script>
 </body>
 </html>
