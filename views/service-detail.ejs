@@ -1,12 +1,35 @@
 <%- include('partials/header') %>
-<section class="page-hero">
+<section class="page-hero<% if (video) { %> studio-service-hero<% } %>">
   <div class="container">
-    <nav class="breadcrumbs" aria-label="<%= t.studio.menu %>">
+    <nav class="breadcrumbs" aria-label="<%= t.studio.breadcrumb %>">
       <a href="<%= urlFor('/services') %>"><%= t.nav.services %></a> <span>›</span> <span aria-current="page"><%= service.name %></span>
     </nav>
-    <h1><%= service.name %></h1>
-    <p><%= service.desc %></p>
-    <a class="btn" href="<%= urlFor('/project-brief?service=' + service.id) %>"><%= t.studio.briefTitle %></a>
+    <div<% if (video) { %> class="video-page-hero"<% } %>>
+      <div>
+        <h1><%= meta.title %></h1>
+        <p><%= video ? video.intro : service.desc %></p>
+        <% if (video) { %>
+        <a class="btn" href="<%= urlFor('/contact?service=video') %>"><%= video.quote %></a>
+        <% } else { %>
+        <a class="btn" href="<%= urlFor('/project-brief?service=' + service.id) %>"><%= t.studio.briefTitle %></a>
+        <% } %>
+      </div>
+      <% if (video) { %>
+      <%- include('partials/video-production-image', { eager: true }) %>
+      <% } %>
+    </div>
+  </div>
+</section>
+
+<% if (video) { %>
+<%- include('partials/video-marketing') %>
+<% } else { %>
+<section class="container section" aria-labelledby="scope-title">
+  <div class="service-scope">
+    <h2 id="scope-title"><%= t.studio.serviceIntroTitle %></h2>
+    <div>
+      <% t.studio.details[service.id].forEach(function(paragraph) { %><p><%= paragraph %></p><% }) %>
+    </div>
   </div>
 </section>
 
@@ -15,7 +38,7 @@
     <h2 id="project-options-title"><%= t.studio.offerHeading %></h2>
   </div>
   <div class="tool-grid offer-grid">
-    <% t.offers[service.id].forEach(function(offer, index) { %>
+    <% offers.forEach(function(offer, index) { %>
     <article class="service-card offer-card">
       <h3><%= offer.name %></h3>
       <p><%= offer.description %></p>
@@ -45,8 +68,14 @@
     </ul>
   </div>
 </section>
+<% } %>
 <section class="container section service-resource">
-  <h2><%= t.studio.related %></h2>
-  <a class="card-link" href="<%= urlFor(related.url) %>"><%= related.title %> →</a>
+  <h2><%= video ? video.resources : t.studio.related %></h2>
+  <ul class="service-related-links">
+    <% if (video) { %>
+    <li><a class="card-link" href="<%= urlFor('/blog/how-to-plan-batch-short-videos') %>"><%= t.blog.articles.find(article => article.slug === 'how-to-plan-batch-short-videos').title %> →</a></li>
+    <% } %>
+    <li><a class="card-link" href="<%= urlFor(related.url) %>"><%= related.title %> →</a></li>
+  </ul>
 </section>
 <%- include('partials/footer') %>

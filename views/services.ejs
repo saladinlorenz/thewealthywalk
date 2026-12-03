@@ -1,18 +1,29 @@
 <%- include('partials/header') %>
 
-<section class="page-hero">
+<section class="page-hero studio-service-hero">
   <div class="container">
     <nav class="breadcrumbs" aria-label="<%= t.studio.breadcrumb %>">
       <a href="<%= urlFor('/') %>"><%= t.nav.home %></a> <span>›</span> <span aria-current="page"><%= t.nav.services %></span>
     </nav>
-    <h1><%= t.services.title %></h1>
-    <p><%= t.services.sub %></p>
-    <a class="btn" href="<%= urlFor('/project-brief') %>"><%= t.studio.briefTitle %></a>
+    <div class="video-page-hero">
+      <div>
+        <h1><%= t.services.title %></h1>
+        <p><%= t.videoMarketing.homeIntro %> <%= t.services.otherIntro %></p>
+        <div class="hero-actions">
+          <a class="btn" href="<%= urlFor('/services/video') %>"><%= t.videoMarketing.homeAction %></a>
+          <a class="btn btn-outline" href="<%= urlFor('/project-brief') %>"><%= t.studio.briefTitle %></a>
+        </div>
+      </div>
+      <%- include('partials/video-production-image', { eager: true }) %>
+    </div>
   </div>
 </section>
 
-<section class="container section">
-  <%- include('partials/service-cards', { showFeatures: true }) %>
+<section class="container section" aria-labelledby="other-services-title">
+  <div class="section-head">
+    <h2 id="other-services-title"><%= t.studio.servicesOther %></h2>
+  </div>
+  <%- include('partials/service-cards', { showFeatures: true, excludeVideo: true }) %>
 </section>
 
 <section class="container price-panel">

@@ -1,5 +1,6 @@
-  <div class="services-grid">
+  <div class="services-grid<%= showFeatures ? ' services-directory' : '' %>">
     <% t.services.list.forEach(function(s, i) { %>
+    <% if (typeof excludeVideo !== 'undefined' && excludeVideo && s.id === 'video') return; %>
     <article class="service-card" id="<%= s.id %>">
       <div class="card-icon" aria-hidden="true">
         <% if (i === 0) { %>

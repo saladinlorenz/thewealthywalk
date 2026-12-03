@@ -4,6 +4,7 @@ const router = express.Router();
 const articleServices = {
   'ai-automation-save-10-hours': 'automation',
   'short-form-video-strategy': 'video',
+  'how-to-plan-batch-short-videos': 'video',
   'website-that-converts': 'web'
 };
 

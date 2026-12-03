@@ -4,9 +4,9 @@ module.exports = {
   switchTo: "fr",
   meta: {
     home: {
-      title: "AI, Creative, Web & Data Services",
+      title: "Short-Form Video, AI Automation and Web",
       description:
-        "Premium digital services studio: AI automation, short-form video, high-converting websites and data operations for ambitious teams."
+        "Bulk Shorts, TikTok and Reels production, AI automation, websites and data services for small businesses and marketing teams."
     },
     about: {
       title: "About",
@@ -16,7 +16,7 @@ module.exports = {
     services: {
       title: "Services",
       description:
-        "AI & automation, creative production, web solutions and data operations — four disciplines, one standard of quality."
+        "Explore our services in high-volume short-form video, AI automation, web development and data processing."
     },
     contact: {
       title: "Contact",
@@ -61,6 +61,40 @@ module.exports = {
       cta: "View all articles"
     },
     articles: [
+      {
+        "slug": "how-to-plan-batch-short-videos",
+        "date": "2026-12-03",
+        "readTime": "3",
+        "title": "How to organise short-form video production in batches",
+        "category": "Short-form video production",
+        "excerpt": "Plan a publishing calendar for Shorts, TikTok and Reels, prepare source material and review the initial edits before starting full production.",
+        "body": [
+          {
+            "h": "Start with your publishing schedule",
+            "p": "Start with the period you need to cover and your intended publishing cadence. Identify which videos need to be original and which ones can be reused across channels. Flag separate edits when one platform needs a different opening, duration or call to action."
+          },
+          {
+            "h": "Plan your topics before editing starts",
+            "p": "For a product brand, group topics into customer questions, demonstrations, usage tips and announcements. If your audience is still learning what the product does, make room for examples that show it in use. Give each video its own row in the brief with its goal, topic and source material."
+          },
+          {
+            "h": "Put the source files in one place",
+            "p": "Gather brand guidelines, tone references and the original media. For a podcast or webinar, add timestamps for promising sections. Confirm usage rights for any footage, music or images you supply."
+          },
+          {
+            "h": "Review a few representative clips first",
+            "p": "Approve one example per format before editing the rest. Review each on a phone to see if its point is clear at the start, captions stay readable and important elements sit clear of platform controls."
+          },
+          {
+            "h": "Document deliverables and variants",
+            "p": "Specify the number of original edits, any separate cuts, file formats and who will approve the work. Use consistent file names such as product-format-topic-v01 so reviewers can identify the right version without opening every clip."
+          },
+          {
+            "h": "Use the first results to refine the next batch",
+            "p": "After the first releases, compare videos with the same goal. Look at watch-through, clicks or enquiries as appropriate. Test one change at a time, such as a different opening, so you can make sense of the results."
+          }
+        ]
+      },
       {
         slug: "ai-automation-save-10-hours",
         title: "AI automation: how to save 10+ hours every week",
@@ -144,6 +178,22 @@ module.exports = {
     "offerInput": "What to prepare",
     "offerOutput": "Deliverables",
     "offerLabel": "Selected option",
+    "servicesOther": "Other studio services",
+    "serviceIntroTitle": "How we scope your project",
+    "details": {
+      "automation": [
+        "We start by mapping one recurring task: what triggers it, which information it uses and what outcome it produces. The scope lists the tools to connect and where a person still needs to approve a result.",
+        "Before rollout, we check representative cases, common errors and access permissions. The handover covers the workflow and what to do if a run fails."
+      ],
+      "web": [
+        "We start with what visitors need to do: understand your offer, find relevant work or request a quote. Together, we define pages, content and the actions that need to work on mobile.",
+        "Before launch, we check links, layouts and the enquiry journey. The quote also covers any content migration, search settings and maintenance in scope."
+      ],
+      "data": [
+        "We define the fields to extract, validation rules and output format using an anonymised sample. Ambiguous cases are flagged for review.",
+        "Once the rules are agreed, we process the data in the chosen format. Delivery can include rows to check and an issue report to support review."
+      ]
+    },
     "serviceExamples": [
       [
         "Follow-up for incoming enquiries",
@@ -224,6 +274,86 @@ module.exports = {
         "output": "A structured table with uncertain values marked for review."
       }
     ]
+  },
+  videoMarketing: {
+    "meta": {
+      "title": "High-volume short-form video production",
+      "description": "Batch production for TikTok, YouTube Shorts and Instagram Reels. Scripts, vertical edits, captions and staged delivery scoped to your project."
+    },
+    "intro": "We produce short-form videos at volume for TikTok, YouTube Shorts and Instagram Reels. Whether you are filling a content calendar, creating campaign variants or repurposing a library of footage, we scope the formats and deliver in batches.",
+    "homeTitle": "Batch production for Shorts, TikTok and Reels",
+    "homeIntro": "Outsource recurring production of your vertical videos. Together, we define the series, which source material to use and how frequently to deliver.",
+    "homeAction": "Explore video production",
+    "quote": "Discuss your video project",
+    "deliverablesTitle": "What production can include",
+    "deliverablesIntro": "Your quote sets out what the studio will handle, the level of editing and the deliverables for each channel.",
+    "deliverables": [
+      {
+        "title": "Topics, scripts and hooks",
+        "text": "We organise topics into series based on your brief. Each video focuses on one question, demonstration or message. The script sets out the opening, development and next action."
+      },
+      {
+        "title": "Vertical editing and captions",
+        "text": "We select the strongest material, shape the pacing and prepare on-screen text. Framing and captions are checked at mobile size with room for platform controls."
+      },
+      {
+        "title": "Exports and version tracking",
+        "text": "Files are organised by series, campaign or channel. Delivery can include a shared master and variations, with names that make the right version easy to find."
+      }
+    ],
+    "useTitle": "Content that works in batches",
+    "uses": [
+      {
+        "title": "Product demonstrations",
+        "text": "Turn one walkthrough into clips that each answer a customer question, show a feature or explain a use case. Multiple clips can be sourced from the same shoot."
+      },
+      {
+        "title": "Podcast and interview clips",
+        "text": "We find moments that stand alone. An on-screen introduction, vertical reframing and readable captions help each clip work outside the original episode."
+      },
+      {
+        "title": "Faceless videos and campaigns",
+        "text": "Build a series from screen recordings, visuals you can use, animated text or voice-over scoped to the project. Campaign variants can test different hooks around the same proposition."
+      }
+    ],
+    "processTitle": "How we run a high-volume project",
+    "processIntro": "Agreeing on a reference early makes it easier to apply the same standards across batches and keep revisions manageable.",
+    "process": [
+      {
+        "title": "Scope the brief",
+        "text": "Share your goal, audience, platforms and publishing cadence. We review a sample of your source material, usage rights and the available brand assets."
+      },
+      {
+        "title": "Approve an initial batch",
+        "text": "On a representative set, we agree on tone, framing, captions and where feedback should go. That approved reference guides the remaining edits."
+      },
+      {
+        "title": "Produce and deliver in batches",
+        "text": "We work through the agreed production priorities, gather feedback per delivery and check legibility, audio and exports before handover."
+      }
+    ],
+    "faqTitle": "Questions about high-volume video production",
+    "faq": [
+      {
+        "q": "What determines the price and timeline?",
+        "a": "Your quote takes into account the volume, source quality, scripting, any voice-over, editing complexity and channel variations. We agree on dates and review rounds before work starts."
+      },
+      {
+        "q": "Can I use existing podcasts, webinars or footage?",
+        "a": "Yes, if you hold the relevant usage rights. Share a representative sample or moments you have already identified so we can assess the formats available."
+      },
+      {
+        "q": "Can you adapt videos for TikTok, Shorts and Reels?",
+        "a": "We agree on the platforms and prepare vertical exports and caption placement accordingly. Separate openings, durations or calls to action belong in the agreed scope."
+      },
+      {
+        "q": "Who publishes the videos?",
+        "a": "Production covers the files listed in your quote. You can publish them from your own accounts. Flag scheduling or publishing needs in the brief if you want to discuss them separately."
+      }
+    ],
+    "resources": "Short-form video guides",
+    "closingTitle": "Let’s plan your video series",
+    "closingText": "Tell us what kind of content you need, your target platforms and publishing cadence. Share a link to a sample if you already have footage."
   },
   dataDemo: {
     "title": "Data quality demo",
@@ -352,8 +482,8 @@ module.exports = {
   },
   services: {
     eyebrow: "Services",
-    title: "Digital services for your next project.",
-    sub: "Explore deliverables and example projects across our four services.",
+    title: "Video, automation, web and data services",
+    otherIntro: "The studio also handles automation, web development and data processing projects.",
     quote: "Request a quote →",
     faqLabel: "FAQ",
     faqTitle: "Frequently asked questions.",
@@ -371,8 +501,8 @@ module.exports = {
       },
       {
         id: "video",
-        name: "Creative Production",
-        desc: "Short-form video engineered for retention: TikTok, Reels and YouTube Shorts with hooks that hold.",
+        name: "Short-form video production",
+        desc: "Batch production for TikTok, YouTube Shorts and Instagram Reels. Scripting, vertical edits, captions and staged delivery scoped to your needs.",
         features: ["Scriptwriting", "Editing & motion", "Hooks & captions", "Multi-platform formats"]
       },
       {

@@ -29,11 +29,26 @@ router.get('/:id', (req, res, next) => {
   if (index === -1) return next();
   const service = req.t.services.list[index];
   const related = relatedPages[service.id];
+  const video = service.id === 'video' ? req.t.videoMarketing : null;
+  const offers = req.t.offers[service.id];
+  const meta = video ? video.meta : { title: service.name, description: service.desc };
+  const pageUrl = res.locals.siteUrl + res.locals.canonicalPath;
+
   return res.render('service-detail', {
-    meta: { title: service.name, description: service.desc },
+    meta,
     service,
+    offers,
     examples: req.t.studio.serviceExamples[index],
-    related: { url: related.url, title: related.title(req.t) }
+    video,
+    related: { url: related.url, title: related.title(req.t) },
+    extraJsonLd: video ? {
+      '@context': 'https://schema.org',
+      '@type': 'Service',
+      name: meta.title,
+      description: meta.description,
+      url: pageUrl,
+      provider: { '@type': 'Organization', name: 'The Wealthy Walk', url: res.locals.siteUrl + '/' }
+    } : undefined
   });
 });
 

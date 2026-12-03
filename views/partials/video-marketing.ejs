@@ -1,0 +1,61 @@
+<section class="container section" aria-labelledby="video-deliverables-title">
+  <div class="section-head">
+    <h2 id="video-deliverables-title"><%= video.deliverablesTitle %></h2>
+    <p><%= video.deliverablesIntro %></p>
+  </div>
+  <div class="video-detail-grid">
+    <% video.deliverables.forEach(function(item) { %>
+    <article class="service-card">
+      <h3><%= item.title %></h3>
+      <p><%= item.text %></p>
+    </article>
+    <% }) %>
+  </div>
+</section>
+
+<section class="container section" aria-labelledby="video-uses-title">
+  <div class="section-head"><h2 id="video-uses-title"><%= video.useTitle %></h2></div>
+  <div class="video-detail-grid">
+    <% video.uses.forEach(function(use) { %>
+    <article class="service-card">
+      <h3><%= use.title %></h3>
+      <p><%= use.text %></p>
+    </article>
+    <% }) %>
+  </div>
+</section>
+
+<section class="container section" aria-labelledby="video-process-title">
+  <div class="section-head">
+    <h2 id="video-process-title"><%= video.processTitle %></h2>
+    <p><%= video.processIntro %></p>
+  </div>
+  <ol class="video-detail-grid project-steps">
+    <% video.process.forEach(function(step) { %>
+    <li class="service-card">
+      <h3><%= step.title %></h3>
+      <p><%= step.text %></p>
+    </li>
+    <% }) %>
+  </ol>
+</section>
+
+<section class="container section" aria-labelledby="video-faq-title">
+  <div class="section-head"><h2 id="video-faq-title"><%= video.faqTitle %></h2></div>
+  <div class="faq-list">
+    <% video.faq.forEach(function(item) { %>
+    <details class="faq-item">
+      <summary><%= item.q %></summary>
+      <p><%= item.a %></p>
+    </details>
+    <% }) %>
+  </div>
+</section>
+
+<section class="cta-band">
+  <div class="container">
+    <h2><%= video.closingTitle %></h2>
+    <p><%= video.closingText %></p>
+    <a class="btn" href="<%= urlFor('/contact?service=video') %>"><%= video.quote %></a>
+  </div>
+</section>

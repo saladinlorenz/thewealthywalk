@@ -4,9 +4,9 @@ module.exports = {
   switchTo: "en",
   meta: {
     home: {
-      title: "Services IA, Créa, Web & Data",
+      title: "Vidéos courtes, automatisation IA et web",
       description:
-        "Studio de services numériques premium : automatisation IA, vidéo courte, sites web performants et opérations data pour équipes ambitieuses."
+        "Production de Shorts, TikToks et Reels en volume, automatisation IA, sites web et services data pour PME et équipes marketing."
     },
     about: {
       title: "À propos",
@@ -16,7 +16,7 @@ module.exports = {
     services: {
       title: "Services",
       description:
-        "IA & automatisation, production créative, solutions web et opérations data — quatre disciplines, un seul standard de qualité."
+        "Production de vidéos courtes en volume, automatisation IA, création de sites web et traitement de données. Découvrez les prestations du studio."
     },
     contact: {
       title: "Contact",
@@ -61,6 +61,40 @@ module.exports = {
       cta: "Voir tous les articles"
     },
     articles: [
+      {
+        "slug": "how-to-plan-batch-short-videos",
+        "date": "2026-12-03",
+        "readTime": "3",
+        "title": "Comment organiser la production de vidéos courtes en série",
+        "category": "Production de vidéos courtes",
+        "excerpt": "Une méthode pour structurer un calendrier de Shorts, TikToks et Reels, préparer les sources et valider les premières vidéos avant la production en série.",
+        "body": [
+          {
+            "h": "Commencez par le rythme de publication",
+            "p": "Partez de la période que vous souhaitez couvrir et de votre cadence de publication. Définissez quels contenus doivent être originaux et lesquels peuvent être réutilisés sur plusieurs canaux. Notez les cas où une accroche, une durée ou un appel à l’action propre à une plateforme justifie une version séparée."
+          },
+          {
+            "h": "Répartissez les sujets avant de lancer le montage",
+            "p": "Pour une marque qui présente un produit, répartissez les sujets entre questions fréquentes, démonstrations, conseils d’utilisation et annonces. Plus votre public découvre le produit, plus les exemples d’usage peuvent aider à comprendre ce qu’il apporte. Gardez une ligne par vidéo dans le brief, avec son objectif, son sujet et le média source."
+          },
+          {
+            "h": "Préparez un dossier de production",
+            "p": "Rassemblez la charte, les références de ton et les fichiers sources. Pour un podcast ou un webinaire, indiquez les passages intéressants avec leurs repères temporels. Précisez les droits d’utilisation des images, de la musique et des séquences fournies."
+          },
+          {
+            "h": "Faites valider quelques clips représentatifs",
+            "p": "Avant de lancer le reste, testez un exemple par format. Vérifiez sur un téléphone que le sujet est compris dès l’ouverture, que les sous-titres restent lisibles et que les éléments importants laissent de la place à l’interface de la plateforme."
+          },
+          {
+            "h": "Consignez les livrables et les variantes",
+            "p": "Dans le brief, indiquez le nombre de vidéos originales, les déclinaisons attendues, les formats de fichiers et la personne qui valide. Donnez des noms cohérents aux fichiers, par exemple produit-format-sujet-v01, pour retrouver la bonne version sans ouvrir chaque vidéo."
+          },
+          {
+            "h": "Utilisez les premiers retours pour affiner la suite",
+            "p": "Une fois les premiers clips publiés, comparez des vidéos qui poursuivent le même objectif. Selon le cas, observez la part regardée, les clics ou les demandes reçues. Testez une modification à la fois, comme une nouvelle accroche, pour interpréter plus facilement les résultats."
+          }
+        ]
+      },
       {
         slug: "ai-automation-save-10-hours",
         title: "Automatisation IA : comment gagner plus de 10 h chaque semaine",
@@ -144,6 +178,22 @@ module.exports = {
     "offerInput": "À préparer",
     "offerOutput": "Livrables",
     "offerLabel": "Format choisi",
+    "servicesOther": "Les autres prestations du studio",
+    "serviceIntroTitle": "Comment cadrer votre projet",
+    "details": {
+      "automation": [
+        "Nous commençons par cartographier une tâche récurrente : son déclenchement, les informations qu’elle utilise et le résultat attendu. Le périmètre indique les outils à connecter et les cas où une validation humaine reste nécessaire.",
+        "Pour la mise en service, nous testons des exemples représentatifs, les erreurs fréquentes et les droits d’accès. La remise comprend les étapes du workflow et les consignes pour intervenir si un traitement échoue."
+      ],
+      "web": [
+        "Nous partons des tâches que vos visiteurs doivent accomplir : comprendre vos offres, consulter une référence ou demander un devis. Nous définissons les pages, les contenus à préparer et les actions à rendre accessibles sur mobile.",
+        "Avant la mise en ligne, nous vérifions les liens, le rendu et le parcours du formulaire. Le devis précise aussi la reprise de l’existant, les réglages de référencement et le périmètre de maintenance si nécessaire."
+      ],
+      "data": [
+        "Nous définissons les champs à extraire, les règles de validation et le format attendu à partir d’un échantillon anonymisé. Les cas ambigus sont signalés pour examen.",
+        "Une fois les règles validées, nous traitons les données dans le format convenu. La livraison peut inclure les lignes à vérifier et un relevé des anomalies pour faciliter la relecture."
+      ]
+    },
     "serviceExamples": [
       [
         "Relance des demandes entrantes",
@@ -224,6 +274,86 @@ module.exports = {
         "output": "Un tableau structuré avec les valeurs incertaines signalées pour vérification."
       }
     ]
+  },
+  videoMarketing: {
+    "meta": {
+      "title": "Production de vidéos courtes en volume",
+      "description": "Production en série de vidéos verticales pour TikTok, YouTube Shorts et Instagram Reels. Scripts, montage, sous-titres et livraisons par lots sur devis."
+    },
+    "intro": "Nous produisons vos vidéos courtes en volume pour TikTok, YouTube Shorts et Instagram Reels. Qu’il s’agisse d’alimenter un calendrier éditorial, de décliner des campagnes ou d’exploiter une bibliothèque de contenus, nous cadrons les formats et livrons par lots.",
+    "homeTitle": "Production en série de Shorts, TikToks et Reels",
+    "homeIntro": "Confiez au studio la production récurrente de vos vidéos verticales. Nous définissons avec vous les séries à produire, les sources à exploiter et le rythme de livraison.",
+    "homeAction": "Découvrir la production vidéo",
+    "quote": "Parler de votre projet vidéo",
+    "deliverablesTitle": "Ce que comprend la production",
+    "deliverablesIntro": "Le devis précise les étapes confiées au studio, le niveau de montage et les formats à livrer pour chaque canal.",
+    "deliverables": [
+      {
+        "title": "Sujets, scripts et accroches",
+        "text": "À partir du brief, nous répartissons les sujets par série. Chaque vidéo se concentre sur une question, une démonstration ou un message. Le script indique l’accroche, la progression et l’action attendue."
+      },
+      {
+        "title": "Montage vertical et sous-titres",
+        "text": "Nous sélectionnons les passages utiles, travaillons le rythme et préparons les textes à l’écran. Le cadrage et les sous-titres sont vérifiés en lecture mobile, avec des marges pour les interfaces des plateformes."
+      },
+      {
+        "title": "Exports et suivi des versions",
+        "text": "Les fichiers sont organisés par série, campagne ou canal. La livraison peut comprendre une version commune et des déclinaisons, avec des noms qui permettent d’identifier la bonne version rapidement."
+      }
+    ],
+    "useTitle": "Des contenus qui se prêtent à la production en série",
+    "uses": [
+      {
+        "title": "Démonstrations produit",
+        "text": "Transformez une présentation complète en clips qui répondent chacun à une question client, montrent une fonctionnalité ou expliquent un usage. Idéal quand plusieurs sujets utilisent le même tournage."
+      },
+      {
+        "title": "Extraits de podcasts et d’interviews",
+        "text": "Nous sélectionnons des passages qui se comprennent seuls. Une introduction à l’écran, le recadrage et les sous-titres permettent de publier chaque extrait hors du contexte de l’épisode."
+      },
+      {
+        "title": "Vidéos sans visage et campagnes",
+        "text": "Construisez une série avec des captures d’écran, des images que vous pouvez utiliser, du texte animé ou une voix off selon le projet. Pour une campagne, les variantes peuvent tester plusieurs accroches sur la même proposition."
+      }
+    ],
+    "processTitle": "Comment nous organisons un projet en volume",
+    "processIntro": "Une validation en amont permet de réutiliser les mêmes standards tout au long de la production et de limiter les reprises.",
+    "process": [
+      {
+        "title": "Cadrer le brief",
+        "text": "Indiquez l’objectif, le public, les plateformes et le rythme de publication souhaité. Nous examinons un échantillon de vos sources, les droits d’utilisation et les éléments de marque disponibles."
+      },
+      {
+        "title": "Valider les premières vidéos",
+        "text": "Sur un lot représentatif, nous convenons avec vous du ton, du cadrage, du traitement des sous-titres et du circuit de retours. Cette référence guide le reste du montage."
+      },
+      {
+        "title": "Produire puis livrer par lots",
+        "text": "Les vidéos sont produites selon les priorités convenues. Nous regroupons les retours par livraison et vérifions notamment la lisibilité, l’audio et le bon export avant la remise."
+      }
+    ],
+    "faqTitle": "Questions sur la production de vidéos en volume",
+    "faq": [
+      {
+        "q": "Qu’est-ce qui détermine le prix et le calendrier ?",
+        "a": "Le devis prend en compte le volume, l’état des sources, l’écriture, la voix off éventuelle, la complexité du montage et les versions par canal. Nous convenons des dates et du nombre de validations avant le lancement."
+      },
+      {
+        "q": "Puis-je utiliser mes podcasts, webinaires ou vidéos existantes ?",
+        "a": "Oui, si vous disposez des droits d’utilisation nécessaires. Partagez un échantillon représentatif ou des extraits déjà repérés pour que nous puissions évaluer les formats à produire."
+      },
+      {
+        "q": "Les contenus sont-ils adaptés à TikTok, Shorts et Reels ?",
+        "a": "Nous convenons des canaux à servir et préparons l’export vertical et le placement des sous-titres en conséquence. Les variantes d’accroche, de durée ou d’appel à l’action entrent dans le périmètre convenu."
+      },
+      {
+        "q": "Qui publie les vidéos ?",
+        "a": "La prestation couvre la production des fichiers définis au devis. Vous pouvez les publier depuis vos comptes. Mentionnez les besoins de planification ou de publication dans le brief pour en discuter séparément."
+      }
+    ],
+    "resources": "Guides sur la création de vidéos courtes",
+    "closingTitle": "Préparons votre série de vidéos",
+    "closingText": "Envoyez le type de contenu, les plateformes visées et le rythme souhaité. Si vous avez déjà des vidéos sources, joignez un lien vers un exemple."
   },
   dataDemo: {
     "title": "Contrôle qualité de données",
@@ -352,8 +482,8 @@ module.exports = {
   },
   services: {
     eyebrow: "Services",
-    title: "Des services pour vos projets numériques.",
-    sub: "Découvrez les livrables et les exemples de projets pour chacun de nos quatre services.",
+    title: "Vidéo, automatisation, web et données",
+    otherIntro: "Le studio accompagne aussi vos projets d’automatisation, de développement web et de traitement de données.",
     quote: "Demander un devis →",
     faqLabel: "FAQ",
     faqTitle: "Questions fréquentes.",
@@ -366,13 +496,13 @@ module.exports = {
       {
         id: "automation",
         name: "IA & Automatisation",
-        desc: "Agents sur mesure, orchestration de workflows et intégrations qui suppressent le travail répétitif de vos opérations.",
+        desc: "Connectez vos outils et automatisez vos tâches récurrentes, de la collecte des informations à leur transmission à la bonne personne.",
         features: ["Agents IA sur mesure", "Automatisation de workflows", "Intégrations API", "Audit de process"]
       },
       {
         id: "video",
-        name: "Production Créative",
-        desc: "Vidéo courte pensée pour la rétention : TikTok, Reels et YouTube Shorts avec des hooks qui tiennent.",
+        name: "Production de vidéos courtes",
+        desc: "Production en série de TikToks, YouTube Shorts et Instagram Reels. Scripts, montage vertical, sous-titres et livraisons par lots selon votre besoin.",
         features: ["Écriture de scripts", "Montage & motion", "Hooks & sous-titres", "Formats multi-plateformes"]
       },
       {
@@ -383,14 +513,14 @@ module.exports = {
       },
       {
         id: "data",
-        name: "Opérations Data",
+        name: "Traitement de données",
         desc: "Annotation, classification et transcription à l'échelle — des données propres pour de meilleurs modèles.",
         features: ["Annotation image/vidéo", "Classification de texte", "Transcription", "Contrôle qualité"]
       }
     ],
     faq: [
       { q: "En combien de temps peut-on démarrer ?", a: "Nous convenons d’une date de démarrage après avoir défini les livrables et validé le devis." },
-      { q: "Comment sont structurés les tarifs ?", a: "Forfait pour les projets définis, retainer mensuel pour le travail en continu. Vous recevez un devis écrit avant tout démarrage — aucune facture surprise." },
+      { q: "Comment sont structurés les tarifs ?", a: "Nous préparons un devis au forfait lorsque les livrables sont définis, et une proposition de suivi pour les besoins récurrents. Les livrables et les conditions figurent dans la proposition avant le démarrage." },
       { q: "Travaillez-vous avec nos outils existants ?", a: "Oui. Nous nous intégrons à la stack que vous utilisez déjà (Slack, Notion, HubSpot, Google Workspace, API maison) au lieu de forcer une migration." },
       { q: "Et si le projet est petit ?", a: "Petit, très bien. Nous vous disons honnêtement au premier appel si le projet est trop petit pour nous et vous orientons vers mieux quand c'est le cas." }
     ]

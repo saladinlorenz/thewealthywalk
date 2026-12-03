@@ -8,7 +8,7 @@
       <p class="hero-sub"><%= t.home.sub %></p>
       <div class="hero-actions">
         <a href="<%= urlFor('/contact') %>" class="btn"><%= t.home.ctaPrimary %></a>
-        <a href="<%= urlFor('/portfolio') %>" class="btn btn-outline"><%= t.home.ctaSecondary %></a>
+        <a href="<%= urlFor('/services/video') %>" class="btn btn-outline"><%= t.videoMarketing.homeAction %></a>
       </div>
     </div>
     <img class="studio-art" src="/images/studio-hero-640.webp"
@@ -16,6 +16,8 @@
       sizes="(max-width: 850px) 90vw, 42vw" width="640" height="640" alt="" fetchpriority="high">
   </div>
 </section>
+
+<%- include('partials/video-feature') %>
 
 <section id="work" class="container section studio-work" aria-labelledby="work-title">
   <div class="section-head">

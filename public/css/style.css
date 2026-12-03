@@ -985,3 +985,63 @@ a { color: inherit; }
   .about-grid + .about-values { grid-template-columns: 1fr; }
 }
 .about-group { margin-top: 1.25rem; }
+
+.video-feature-panel,
+.video-page-hero,
+.service-scope {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: clamp(1.25rem, 4vw, 3rem);
+}
+
+.video-feature-panel,
+.video-page-hero { align-items: center; }
+
+.video-feature-panel {
+  padding: clamp(1.25rem, 4vw, 3rem);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  background: linear-gradient(130deg, var(--surface), var(--bg));
+}
+
+.video-feature-panel h2 { font-size: clamp(1.6rem, 4vw, 2.45rem); line-height: 1.15; text-wrap: balance; }
+.video-feature-panel p { margin: .85rem 0 1.3rem; color: var(--muted); }
+.video-production-image {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+.studio-service-hero { text-align: left; padding-block: clamp(2.5rem, 6vw, 5rem); }
+.studio-service-hero .breadcrumbs { margin-bottom: 1.5rem; }
+.studio-service-hero .hero-actions { justify-content: flex-start; margin-top: 1.5rem; }
+.studio-service-hero .hero-actions .btn { margin-top: 0; }
+.video-page-hero h1 { max-width: 19ch; }
+.video-page-hero p { margin-inline: 0; }
+.video-page-hero p { margin-bottom: .4rem; }
+
+.video-detail-grid,
+.services-directory {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+}
+.video-detail-grid .service-card { padding: clamp(1.15rem, 3vw, 1.8rem); }
+.video-detail-grid .service-card h3 { line-height: 1.25; }
+.video-detail-grid .service-card p { line-height: 1.7; }
+.service-scope { grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); }
+.service-scope h2 { font-size: clamp(1.5rem, 3vw, 2rem); line-height: 1.2; }
+.service-scope p { color: var(--muted); }
+.service-scope p + p { margin-top: .8rem; }
+.service-related-links { list-style: none; }
+
+@media (max-width: 768px) {
+  .video-feature-panel,
+  .video-page-hero,
+  .video-detail-grid,
+  .services-directory,
+  .service-scope { grid-template-columns: 1fr; }
+}

@@ -1,0 +1,10 @@
+<section class="container section video-feature" aria-labelledby="video-feature-title">
+  <div class="video-feature-panel">
+    <div>
+      <h2 id="video-feature-title"><%= t.videoMarketing.homeTitle %></h2>
+      <p><%= t.videoMarketing.homeIntro %></p>
+      <a class="btn btn-outline" href="<%= urlFor('/services/video') %>"><%= t.videoMarketing.homeAction %> →</a>
+    </div>
+    <%- include('video-production-image', { eager: false }) %>
+  </div>
+</section>
