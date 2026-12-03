@@ -12,30 +12,52 @@
 </section>
 
 <section class="container section contact-layout">
+  <% if (formEnabled) { %>
   <form action="/contact" method="POST" class="contact-form reveal">
     <% if (typeof error !== 'undefined' && error) { %>
     <div class="form-error" role="alert"><%= error %></div>
     <% } %>
     <div class="form-group">
       <label for="name"><%= t.contact.form.name %></label>
-      <input id="name" name="name" type="text" required placeholder="<%= t.contact.form.namePh %>" minlength="2">
+      <input id="name" name="name" type="text" required placeholder="<%= t.contact.form.namePh %>" minlength="2" maxlength="120" autocomplete="name" value="<%= values.name %>">
     </div>
     <div class="form-group">
       <label for="email"><%= t.contact.form.email %></label>
-      <input id="email" name="email" type="email" required placeholder="<%= t.contact.form.emailPh %>">
+      <input id="email" name="email" type="email" required placeholder="<%= t.contact.form.emailPh %>" maxlength="254" autocomplete="email" value="<%= values.email %>">
+    </div>
+    <div class="form-group">
+      <label for="service"><%= t.contact.form.service %></label>
+      <select id="service" name="service">
+        <option value=""><%= t.contact.form.serviceOptional %></option>
+        <% t.services.list.forEach(function(service) { %>
+        <option value="<%= service.id %>"<% if (values.service === service.id) { %> selected<% } %>><%= service.name %></option>
+        <% }) %>
+      </select>
     </div>
     <div class="form-group">
       <label for="subject"><%= t.contact.form.subject %></label>
-      <input id="subject" name="subject" type="text" placeholder="<%= t.contact.form.subjectPh %>">
+      <input id="subject" name="subject" type="text" placeholder="<%= t.contact.form.subjectPh %>" maxlength="160" value="<%= values.subject %>">
     </div>
     <div class="form-group">
       <label for="message"><%= t.contact.form.message %></label>
-      <textarea id="message" name="message" rows="5" required placeholder="<%= t.contact.form.messagePh %>" minlength="5"></textarea>
+      <textarea id="message" name="message" rows="5" required placeholder="<%= t.contact.form.messagePh %>" minlength="5" maxlength="5000"><%= values.message %></textarea>
     </div>
     <button type="submit" class="btn btn-block"><%= t.contact.form.submit %></button>
   </form>
+  <% } else { %>
+  <div class="contact-form reveal">
+    <% if (error) { %><p class="form-error" role="alert"><%= error %></p><% } %>
+    <p><%= t.contact.form.unavailable %></p>
+    <a class="card-link" href="mailto:<%= contactEmail %>"><%= t.contact.form.emailDirect %> <%= contactEmail %></a>
+  </div>
+  <% } %>
 
   <aside class="contact-info">
+    <% if (formEnabled) { %>
+    <div class="info-card reveal">
+      <a class="card-link" href="mailto:<%= contactEmail %>"><%= t.contact.form.emailDirect %> <%= contactEmail %></a>
+    </div>
+    <% } %>
     <% t.contact.info.forEach(function(i) { %>
     <div class="info-card reveal">
       <h3><%= i.h %></h3>

@@ -112,26 +112,22 @@ module.exports = {
     ]
   },
   home: {
-    eyebrow: "IA · Créa · Web · Data",
-    titleA: "Avancez plus vite avec des systèmes",
-    titleAccent: "intelligents",
-    titleB: "et un contenu de niveau mondial.",
-    sub:
-      "The Wealthy Walk est un studio de services numériques pour équipes ambitieuses — le levier de l'IA allié au savoir-faire humain pour livrer des résultats qui performment.",
-    ctaPrimary: "Voir les services",
-    ctaSecondary: "Démarrer un projet",
-    stats: [
-      { v: "40+", l: "Projets livrés" },
-      { v: "12h", l: "Délai de réponse moyen" },
-      { v: "98%", l: "Fidélité client" },
-      { v: "24/7", l: "Systèmes automatisés" }
-    ],
+    titleA: "Transformez vos visites en",
+    titleAccent: "demandes de devis.",
+    sub: "The Wealthy Walk crée des sites web pour capter des prospects, des vidéos courtes pour faire connaître votre offre et des automatisations pour simplifier leur suivi.",
+    ctaPrimary: "Parler de votre projet",
+    ctaSecondary: "Explorer les services",
     section: {
-      label: "Notre métier",
-      title: "Quatre disciplines, un seul standard de qualité.",
-      sub: "De l'automatisation intelligente à la vidéo qui arrête le défilement — tout pour lancer et scaler."
+      title: "Que souhaitez-vous améliorer ?",
+      sub: "Choisissez le service qui répond à votre besoin et découvrez ce que nous pouvons réaliser."
     },
-    learnMore: "En savoir plus →",
+    learnMore: "Voir le service →",
+    processTitle: "Comment se déroule un projet ?",
+    process: [
+      { title: "Décrivez votre objectif", text: "Indiquez ce que vous voulez améliorer et le délai que vous visez." },
+      { title: "Examinons votre besoin", text: "Nous échangeons sur vos priorités et les outils que vous utilisez déjà." },
+      { title: "Recevez une proposition", text: "Si le projet correspond à nos services, nous vous proposons un périmètre, un calendrier et un devis." }
+    ],
     blogCta: {
       label: "Regards",
       title: "Depuis le blog.",
@@ -176,21 +172,25 @@ module.exports = {
     },
     list: [
       {
+        id: "automation",
         name: "IA & Automatisation",
         desc: "Agents sur mesure, orchestration de workflows et intégrations qui suppressent le travail répétitif de vos opérations.",
         features: ["Agents IA sur mesure", "Automatisation de workflows", "Intégrations API", "Audit de process"]
       },
       {
+        id: "video",
         name: "Production Créative",
         desc: "Vidéo courte pensée pour la rétention : TikTok, Reels et YouTube Shorts avec des hooks qui tiennent.",
         features: ["Écriture de scripts", "Montage & motion", "Hooks & sous-titres", "Formats multi-plateformes"]
       },
       {
+        id: "web",
         name: "Solutions Web",
         desc: "Sites web rapides et orientés conversion — design, développement, SEO et maintenance au même endroit.",
         features: ["Design & développement", "Optimisation de vitesse", "Configuration SEO", "Maintenance mensuelle"]
       },
       {
+        id: "data",
         name: "Opérations Data",
         desc: "Annotation, classification et transcription à l'échelle — des données propres pour de meilleurs modèles.",
         features: ["Annotation image/vidéo", "Classification de texte", "Transcription", "Contrôle qualité"]
@@ -206,8 +206,13 @@ module.exports = {
   contact: {
     eyebrow: "Contact",
     title: "Parlez-nous du projet.",
-    sub: "Envoyez un message — vous obtenez une réponse claire sous 24 heures, du lundi au vendredi.",
+    sub: "Décrivez votre objectif, le résultat attendu et votre échéance si vous en avez une.",
     form: {
+      service: "Service souhaité",
+      serviceOptional: "À déterminer",
+      emailDirect: "Écrire à",
+      unavailable: "Pour discuter de votre projet, envoyez-nous un e-mail.",
+      errSend: "Le message n’a pas pu être envoyé. Réessayez ou écrivez-nous par e-mail.",
       name: "Nom *",
       namePh: "Votre nom",
       email: "Email *",
@@ -221,7 +226,6 @@ module.exports = {
       errEmail: "Merci de saisir une adresse email valide."
     },
     info: [
-      { h: "Email", p: "hello@thewealthywalk.com" },
       { h: "Délai de réponse", p: "Sous 24 heures, du lundi au vendredi." },
       { h: "Types de mission", p: "Forfait projet, retainer ou équipe dédiée — ce qui correspond à l'objectif." },
       { h: "Localisation", p: "Remote-first — avec des clients dans le monde entier." }

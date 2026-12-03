@@ -112,26 +112,22 @@ module.exports = {
     ]
   },
   home: {
-    eyebrow: "AI · Creative · Web · Data",
-    titleA: "Build faster with",
-    titleAccent: "intelligent",
-    titleB: "systems and world-class content.",
-    sub:
-      "The Wealthy Walk is a digital services studio for ambitious teams — combining AI leverage with human craft to ship work that performs.",
-    ctaPrimary: "Explore services",
-    ctaSecondary: "Start a project",
-    stats: [
-      { v: "40+", l: "Projects delivered" },
-      { v: "12h", l: "Average response" },
-      { v: "98%", l: "Client retention" },
-      { v: "24/7", l: "Automated systems" }
-    ],
+    titleA: "Turn more visits into",
+    titleAccent: "project enquiries.",
+    sub: "The Wealthy Walk builds websites to capture leads, short-form videos to promote your offer, and automations to simplify follow-up.",
+    ctaPrimary: "Tell us about your project",
+    ctaSecondary: "Explore services",
     section: {
-      label: "What we do",
-      title: "Four disciplines, one standard of quality.",
-      sub: "From intelligent automation to scroll-stopping creative — everything you need to launch and scale."
+      title: "What would you like to improve?",
+      sub: "Choose the service that fits your goal and see what we can deliver."
     },
-    learnMore: "Learn more →",
+    learnMore: "View service →",
+    processTitle: "How a project starts",
+    process: [
+      { title: "Share your goal", text: "Tell us what you want to improve and when you need it." },
+      { title: "Discuss your needs", text: "We talk through your priorities and the tools you already use." },
+      { title: "Review a proposal", text: "If the project fits our services, we outline the scope, schedule and price." }
+    ],
     blogCta: {
       label: "Insights",
       title: "From the blog.",
@@ -176,21 +172,25 @@ module.exports = {
     },
     list: [
       {
+        id: "automation",
         name: "AI & Automation",
         desc: "Custom agents, workflow orchestration and integrations that remove repetitive work from your operations.",
         features: ["Custom AI agents", "Workflow automation", "API integrations", "Process audit"]
       },
       {
+        id: "video",
         name: "Creative Production",
         desc: "Short-form video engineered for retention: TikTok, Reels and YouTube Shorts with hooks that hold.",
         features: ["Scriptwriting", "Editing & motion", "Hooks & captions", "Multi-platform formats"]
       },
       {
+        id: "web",
         name: "Web Solutions",
         desc: "Fast, conversion-focused websites — design, build, SEO and maintenance under one roof.",
         features: ["Design & development", "Speed optimization", "SEO setup", "Monthly maintenance"]
       },
       {
+        id: "data",
         name: "Data Operations",
         desc: "Annotation, classification and transcription at scale — clean data for better models.",
         features: ["Image/video annotation", "Text classification", "Transcription", "Quality review"]
@@ -206,8 +206,13 @@ module.exports = {
   contact: {
     eyebrow: "Contact",
     title: "Tell us about the project.",
-    sub: "Send a message — you'll get a clear reply within 24 hours, Monday to Friday.",
+    sub: "Tell us what you want to achieve and share any deadlines you have.",
     form: {
+      service: "Service you’re interested in",
+      serviceOptional: "Still deciding",
+      emailDirect: "Email",
+      unavailable: "Email us to discuss your project.",
+      errSend: "Your message couldn’t be sent. Please try again or email us directly.",
       name: "Name *",
       namePh: "Your name",
       email: "Email *",
@@ -221,7 +226,6 @@ module.exports = {
       errEmail: "Please enter a valid email address."
     },
     info: [
-      { h: "Email", p: "hello@thewealthywalk.com" },
       { h: "Response time", p: "Within 24 hours, Monday to Friday." },
       { h: "Engagements", p: "Project-based, retainer or embedded team — whatever fits the goal." },
       { h: "Location", p: "Remote-first — working with clients worldwide." }

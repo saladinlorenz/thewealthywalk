@@ -2,27 +2,17 @@
 
 <section class="hero">
   <div class="container">
-    <span class="eyebrow reveal"><%= t.home.eyebrow %></span>
-    <h1 class="reveal"><%= t.home.titleA %> <span class="accent"><%= t.home.titleAccent %></span> <%= t.home.titleB %></h1>
+    <h1 class="reveal"><%= t.home.titleA %> <span class="accent"><%= t.home.titleAccent %></span></h1>
     <p class="hero-sub reveal"><%= t.home.sub %></p>
     <div class="hero-actions reveal">
-      <a href="/services" class="btn"><%= t.home.ctaPrimary %></a>
-      <a href="/contact" class="btn btn-outline"><%= t.home.ctaSecondary %></a>
-    </div>
-    <div class="stats reveal">
-      <% t.home.stats.forEach(function(s) { %>
-      <div class="stat">
-        <div class="stat-value"><%= s.v %></div>
-        <div class="stat-label"><%= s.l %></div>
-      </div>
-      <% }) %>
+      <a href="/contact" class="btn"><%= t.home.ctaPrimary %></a>
+      <a href="#services" class="btn btn-outline"><%= t.home.ctaSecondary %></a>
     </div>
   </div>
 </section>
 
-<section class="container section">
+<section id="services" class="container section">
   <div class="section-head reveal">
-    <span class="label"><%= t.home.section.label %></span>
     <h2><%= t.home.section.title %></h2>
     <p><%= t.home.section.sub %></p>
   </div>
@@ -42,10 +32,24 @@
       </div>
       <h3><%= s.name %></h3>
       <p><%= s.desc %></p>
-      <a href="/services" class="card-link"><%= t.home.learnMore %></a>
+      <a href="/services#<%= s.id %>" class="card-link"><%= t.home.learnMore %></a>
     </div>
     <% }) %>
   </div>
+</section>
+
+<section class="container section">
+  <div class="section-head reveal">
+    <h2><%= t.home.processTitle %></h2>
+  </div>
+  <ol class="services-grid project-steps">
+    <% t.home.process.forEach(function(step) { %>
+    <li class="service-card reveal">
+      <h3><%= step.title %></h3>
+      <p><%= step.text %></p>
+    </li>
+    <% }) %>
+  </ol>
 </section>
 
 <section class="container section">

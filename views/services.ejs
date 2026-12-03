@@ -14,7 +14,7 @@
 <section class="container section">
   <div class="services-grid">
     <% services.forEach(function(s, i) { %>
-    <div class="service-card reveal">
+    <div id="<%= s.id %>" class="service-card reveal">
       <div class="card-icon">
         <% if (i === 0) { %>
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M9 9h6v6H9z"/><path d="M9 1v3M15 1v3M9 20v3M15 20v3M1 9h3M1 15h3M20 9h3M20 15h3"/></svg>
@@ -33,7 +33,7 @@
         <li><%= f %></li>
         <% }) %>
       </ul>
-      <a href="/contact" class="card-link"><%= t.services.quote %></a>
+      <a href="/contact?service=<%= s.id %>" class="card-link"><%= t.services.quote %></a>
     </div>
     <% }) %>
   </div>
