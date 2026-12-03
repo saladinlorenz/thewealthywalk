@@ -1,0 +1,35 @@
+<%- include('partials/header') %>
+
+<article class="container section article">
+  <nav class="breadcrumbs" aria-label="Breadcrumb">
+    <a href="/"><%= t.nav.home %></a> <span>›</span>
+    <a href="/blog"><%= t.nav.blog %></a> <span>›</span>
+    <span aria-current="page"><%= article.title %></span>
+  </nav>
+
+  <header class="article-header reveal">
+    <div class="blog-card-meta">
+      <span class="blog-tag"><%= article.category %></span>
+      <time datetime="<%= article.date %>"><%= article.date %></time>
+      <span><%= article.readTime %> <%= t.blog.minRead %></span>
+    </div>
+    <h1><%= article.title %></h1>
+    <p class="article-excerpt"><%= article.excerpt %></p>
+  </header>
+
+  <div class="article-body reveal">
+    <% article.body.forEach(function(block) { %>
+      <% if (block.h) { %>
+      <h2><%= block.h %></h2>
+      <% } %>
+      <p><%= block.p %></p>
+    <% }) %>
+  </div>
+
+  <footer class="article-footer reveal">
+    <a href="/blog" class="btn btn-outline"><%= t.blog.backToBlog %></a>
+    <a href="/contact" class="btn"><%= t.home.cta.btn %></a>
+  </footer>
+</article>
+
+<%- include('partials/footer') %>

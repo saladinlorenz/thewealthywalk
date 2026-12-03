@@ -5,40 +5,128 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title><%= meta.title %> | The Wealthy Walk</title>
   <meta name="description" content="<%= meta.description %>">
-  <link rel="canonical" href="https://thealthywalk.com<%= typeof canonicalPath !== 'undefined' ? canonicalPath : '' %>">
+  <link rel="canonical" href="<%= siteUrl %><%= canonicalPath %>">
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 
   <!-- Open Graph -->
-  <meta property="og:type" content="website">
+  <meta property="og:type" content="<%= (typeof extraJsonLd !== 'undefined' && extraJsonLd && extraJsonLd['@type'] === 'BlogPosting') ? 'article' : 'website' %>">
   <meta property="og:site_name" content="The Wealthy Walk">
   <meta property="og:title" content="<%= meta.title %>">
   <meta property="og:description" content="<%= meta.description %>">
-  <meta property="og:url" content="https://thealthywalk.com<%= typeof canonicalPath !== 'undefined' ? canonicalPath : '' %>">
+  <meta property="og:url" content="<%= siteUrl %><%= canonicalPath %>">
+  <meta property="og:image" content="<%= siteUrl %>/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
   <meta property="og:locale" content="<%= locale === 'fr' ? 'fr_FR' : 'en_US' %>">
-  <meta name="twitter:card" content="summary">
+  <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="<%= meta.title %>">
   <meta name="twitter:description" content="<%= meta.description %>">
+  <meta name="twitter:image" content="<%= siteUrl %>/og-image.png">
 
   <!-- Alternate language -->
-  <link rel="alternate" hreflang="<%= locale %>" href="https://thealthywalk.com<%= typeof canonicalPath !== 'undefined' ? canonicalPath : '' %>">
+  <link rel="alternate" hreflang="en" href="<%= siteUrl %><%= canonicalPath %>">
+  <link rel="alternate" hreflang="fr" href="<%= siteUrl %><%= canonicalPath %>?lang=fr">
+  <link rel="alternate" hreflang="x-default" href="<%= siteUrl %><%= canonicalPath %>">
 
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/css/style.css?v=20261203">
+  <link rel="stylesheet" href="/css/fonts.css">
+  <link rel="stylesheet" href="/css/style.css?v=202612032">
 
-  <script type="application/ld+json">
-  <%- JSON.stringify({
-    "@context": "https://schema.org",
-    "@type": "ProfessionalService",
-    "name": "The Wealthy Walk",
-    "url": "https://thealthywalk.com",
-    "email": "hello@thealthywalk.com",
-    "description": meta.description,
-    "areaServed": "Worldwide",
-    "serviceType": ["AI Automation", "Creative Production", "Web Development", "Data Operations"]
-  }) %>
+  <%
+    // ---- Structured data (JSON-LD), differentiated per page ----
+    var jsonld = [];
+    var breadcrumbs = [];
+    var path = canonicalPath || '/';
+    var articleTitle = (typeof extraJsonLd !== 'undefined' && extraJsonLd && extraJsonLd.headline) || null;
+
+    if (path === '/') {
+      breadcrumbs.push({ name: 'The Wealthy Walk', item: siteUrl + '/' });
+      jsonld.push({
+        '@context': 'https://schema.org', '@type': 'WebSite',
+        name: 'The Wealthy Walk', url: siteUrl + '/',
+        inLanguage: ['en', 'fr'],
+        potentialAction: {
+          '@type': 'SearchAction',
+          target: siteUrl + '/blog?q={search_term_string}',
+          'query-input': 'required name=search_term_string'
+        }
+      });
+      jsonld.push({
+        '@context': 'https://schema.org', '@type': 'Organization',
+        name: 'The Wealthy Walk', url: siteUrl + '/', logo: siteUrl + '/favicon.svg',
+        email: 'hello@thewealthywalk.com',
+        founder: { '@type': 'Person', name: 'Benabderrahmane Lahouari' }
+      });
+    } else if (path.indexOf('/blog/') === 0) {
+      breadcrumbs.push({ name: t.nav.home, item: siteUrl + '/' });
+      breadcrumbs.push({ name: t.nav.blog, item: siteUrl + '/blog' });
+      if (articleTitle) breadcrumbs.push({ name: articleTitle, item: siteUrl + path });
+    } else {
+      breadcrumbs.push({ name: t.nav.home, item: siteUrl + '/' });
+      var label = path === '/about' ? t.nav.about
+        : path === '/services' ? t.nav.services
+        : path === '/contact' ? t.nav.contact
+        : path === '/blog' ? t.nav.blog
+        : path === '/legal' ? t.legal.title
+        : path === '/privacy' ? t.privacy.title : null;
+      if (label) breadcrumbs.push({ name: label, item: siteUrl + path });
+    }
+
+    if (path === '/about') {
+      jsonld.push({ '@context': 'https://schema.org', '@type': 'AboutPage', name: meta.title, description: meta.description, url: siteUrl + path, isPartOf: { '@type': 'WebSite', url: siteUrl + '/' } });
+    } else if (path === '/services') {
+      jsonld.push({
+        '@context': 'https://schema.org', '@type': 'CollectionPage',
+        name: meta.title, description: meta.description, url: siteUrl + path,
+        mainEntity: {
+          '@type': 'ItemList',
+          itemListElement: (t.services.list || []).map(function (s, i) {
+            return { '@type': 'ListItem', position: i + 1, item: { '@type': 'Service', name: s.name, description: s.desc, provider: { '@type': 'Organization', name: 'The Wealthy Walk' } } };
+          })
+        }
+      });
+    } else if (path === '/contact') {
+      jsonld.push({
+        '@context': 'https://schema.org', '@type': 'ContactPage',
+        name: meta.title, description: meta.description, url: siteUrl + path,
+        mainEntity: { '@type': 'Organization', name: 'The Wealthy Walk', email: 'hello@thewealthywalk.com', url: siteUrl + '/' }
+      });
+    } else if (path === '/blog') {
+      jsonld.push({ '@context': 'https://schema.org', '@type': 'Blog', name: meta.title, description: meta.description, url: siteUrl + path, inLanguage: ['en', 'fr'] });
+    } else {
+      jsonld.push({ '@context': 'https://schema.org', '@type': 'WebPage', name: meta.title, description: meta.description, url: siteUrl + path, isPartOf: { '@type': 'WebSite', url: siteUrl + '/' } });
+    }
+
+    jsonld.push({
+      '@context': 'https://schema.org', '@type': 'BreadcrumbList',
+      itemListElement: breadcrumbs.map(function (b, i) {
+        return { '@type': 'ListItem', position: i + 1, name: b.name, item: b.item };
+      })
+    });
+
+    if (typeof extraJsonLd !== 'undefined' && extraJsonLd) jsonld.push(extraJsonLd);
+  %>
+
+  <% jsonld.forEach(function (obj) { %>
+  <script type="application/ld+json"><%- JSON.stringify(obj) %></script>
+  <% }) %>
+
+  <% if (gaId) { %>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('consent', 'default', {
+      ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied',
+      analytics_storage: 'denied', wait_for_update: 500
+    });
+    try {
+      var twConsent = localStorage.getItem('tw-consent');
+      if (twConsent) gtag('consent', 'update', { analytics_storage: twConsent });
+    } catch (e) {}
+    gtag('js', new Date());
+    gtag('config', '<%- gaId %>', { anonymize_ip: true });
   </script>
+  <script async src="https://www.googletagmanager.com/gtag/js?id=<%- gaId %>"></script>
+  <% } %>
 </head>
 <body>
   <header class="site-header">
@@ -55,6 +143,7 @@
         <a href="/"><%= t.nav.home %></a>
         <a href="/about"><%= t.nav.about %></a>
         <a href="/services"><%= t.nav.services %></a>
+        <a href="/blog"><%= t.nav.blog %></a>
         <a href="/?lang=<%= t.switchTo %>" class="lang-switch" title="Switch language"><%= t.switchLabel %></a>
         <a href="/contact" class="btn"><%= t.nav.contact %></a>
       </nav>

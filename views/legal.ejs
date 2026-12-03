@@ -2,6 +2,9 @@
 
 <section class="page-hero">
   <div class="container">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <a href="/"><%= t.nav.home %></a> <span>›</span> <span aria-current="page"><%= doc.title %></span>
+    </nav>
     <span class="eyebrow reveal"><%= doc.eyebrow %></span>
     <h1 class="reveal"><%= doc.title %></h1>
     <p class="reveal"><%= doc.lastUpdated %></p>

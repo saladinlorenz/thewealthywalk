@@ -3,6 +3,7 @@ const fr = require("../locales/fr");
 
 const LOCALES = { en, fr };
 const DEFAULT = "en";
+const SITE_URL = (process.env.SITE_URL || "http://localhost:3000").replace(/\/+$/, "");
 
 // Resolve language: cookie -> Accept-Language -> default.
 // ?lang=xx switches language for the current page (sets cookie, redirects).
@@ -25,6 +26,13 @@ function localeMiddleware(req, res, next) {
   req.t = t;
   res.locals.locale = code;
   res.locals.t = t;
+  res.locals.siteUrl = SITE_URL;
+  // Canonical path (no trailing slash) for canonical/og:url/hreflang
+  let p = req.path;
+  if (p !== "/" && p.endsWith("/")) p = p.replace(/\/+$/, "");
+  res.locals.canonicalPath = p;
+  // Analytics (GA4) — only loaded when GA_ID is set in the environment
+  res.locals.gaId = process.env.GA_ID || "";
   next();
 }
 

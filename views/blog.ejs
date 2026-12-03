@@ -1,0 +1,39 @@
+<%- include('partials/header') %>
+
+<section class="page-hero">
+  <div class="container">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <a href="/"><%= t.nav.home %></a> <span>›</span> <span aria-current="page"><%= t.nav.blog %></span>
+    </nav>
+    <span class="eyebrow reveal"><%= t.blog.eyebrow %></span>
+    <h1 class="reveal"><%= t.blog.title %></h1>
+    <p class="reveal"><%= t.blog.sub %></p>
+  </div>
+</section>
+
+<section class="container section">
+  <div class="blog-grid">
+    <% articles.forEach(function(a) { %>
+    <article class="blog-card reveal">
+      <div class="blog-card-meta">
+        <span class="blog-tag"><%= a.category %></span>
+        <time datetime="<%= a.date %>"><%= a.date %></time>
+        <span><%= a.readTime %> <%= t.blog.minRead %></span>
+      </div>
+      <h2><a href="/blog/<%= a.slug %>"><%= a.title %></a></h2>
+      <p><%= a.excerpt %></p>
+      <a href="/blog/<%= a.slug %>" class="card-link"><%= t.blog.readArticle %></a>
+    </article>
+    <% }) %>
+  </div>
+</section>
+
+<section class="cta-band reveal">
+  <div class="container">
+    <h2><%= t.home.cta.title %></h2>
+    <p><%= t.home.cta.sub %></p>
+    <a href="/contact" class="btn"><%= t.home.cta.btn %></a>
+  </div>
+</section>
+
+<%- include('partials/footer') %>

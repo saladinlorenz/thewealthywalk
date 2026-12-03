@@ -48,6 +48,31 @@
   </div>
 </section>
 
+<section class="container section">
+  <div class="section-head reveal">
+    <span class="label"><%= t.home.blogCta.label %></span>
+    <h2><%= t.home.blogCta.title %></h2>
+    <p><%= t.home.blogCta.sub %></p>
+  </div>
+  <div class="blog-grid">
+    <% t.blog.articles.forEach(function(a) { %>
+    <article class="blog-card reveal">
+      <div class="blog-card-meta">
+        <span class="blog-tag"><%= a.category %></span>
+        <time datetime="<%= a.date %>"><%= a.date %></time>
+        <span><%= a.readTime %> <%= t.blog.minRead %></span>
+      </div>
+      <h3><a href="/blog/<%= a.slug %>"><%= a.title %></a></h3>
+      <p><%= a.excerpt %></p>
+      <a href="/blog/<%= a.slug %>" class="card-link"><%= t.blog.readArticle %></a>
+    </article>
+    <% }) %>
+  </div>
+  <div class="center reveal" style="margin-top: 2.5rem;">
+    <a href="/blog" class="btn btn-outline"><%= t.home.blogCta.btn %></a>
+  </div>
+</section>
+
 <section class="cta-band reveal">
   <div class="container">
     <h2><%= t.home.cta.title %></h2>

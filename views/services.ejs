@@ -2,6 +2,9 @@
 
 <section class="page-hero">
   <div class="container">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <a href="/"><%= t.nav.home %></a> <span>›</span> <span aria-current="page"><%= t.nav.services %></span>
+    </nav>
     <span class="eyebrow reveal"><%= t.services.eyebrow %></span>
     <h1 class="reveal"><%= t.services.title %></h1>
     <p class="reveal"><%= t.services.sub %></p>
@@ -32,6 +35,21 @@
       </ul>
       <a href="/contact" class="card-link"><%= t.services.quote %></a>
     </div>
+    <% }) %>
+  </div>
+</section>
+
+<section class="container section">
+  <div class="section-head reveal">
+    <span class="label"><%= t.services.faqLabel %></span>
+    <h2><%= t.services.faqTitle %></h2>
+  </div>
+  <div class="faq-list">
+    <% t.services.faq.forEach(function(item) { %>
+    <details class="faq-item reveal">
+      <summary><%= item.q %></summary>
+      <p><%= item.a %></p>
+    </details>
     <% }) %>
   </div>
 </section>
