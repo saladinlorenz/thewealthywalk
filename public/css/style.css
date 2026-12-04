@@ -1080,3 +1080,20 @@ a { color: inherit; }
   .showreel-steps { grid-template-columns: 1fr; }
   .showreel-hero .studio-reel { margin-inline: 0; }
 }
+
+.video-commercial-panel {
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  padding: clamp(1.25rem, 4vw, 2.75rem);
+}
+.video-commercial-panel h2 { margin-bottom: 1.4rem; line-height: 1.2; }
+.video-commercial-panel h3 { margin-bottom: .5rem; }
+.video-commercial-panel p { color: var(--muted); }
+.contact-video-fields {
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: .9rem 1rem .25rem;
+  margin-block: 1.15rem;
+}
+.contact-video-fields legend { color: var(--accent); padding-inline: .35rem; }

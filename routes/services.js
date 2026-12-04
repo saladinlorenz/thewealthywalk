@@ -1,5 +1,6 @@
 const express = require('express');
 const router = express.Router();
+const { servicePath } = require('../lib/servicePaths');
 
 const relatedPages = {
   automation: { url: '/ai-lab#calculator', title: t => t.home.lab.title },
@@ -8,7 +9,7 @@ const relatedPages = {
   data: { url: '/ai-lab#data-demo', title: t => t.dataDemo.title }
 };
 
-router.get('/', (req, res) => {
+router.get('/services', (req, res) => {
   res.render('services', {
     meta: req.t.meta.services,
     // FAQ structured data for rich results
@@ -24,8 +25,14 @@ router.get('/', (req, res) => {
   });
 });
 
-router.get('/:id', (req, res, next) => {
-  const index = req.t.services.list.findIndex(service => service.id === req.params.id);
+router.get(servicePath('video'), (req, res, next) => renderService(req, res, next, 'video'));
+router.get('/services/video', (req, res) => {
+  return res.redirect(301, res.locals.serviceUrl('video') + req.url.slice(req.path.length));
+});
+router.get('/services/:id', (req, res, next) => renderService(req, res, next, req.params.id));
+
+function renderService(req, res, next, id) {
+  const index = req.t.services.list.findIndex(service => service.id === id);
   if (index === -1) return next();
   const service = req.t.services.list[index];
   const related = relatedPages[service.id];
@@ -50,6 +57,6 @@ router.get('/:id', (req, res, next) => {
       provider: { '@type': 'Organization', name: 'The Wealthy Walk', url: res.locals.siteUrl + '/' }
     } : undefined
   });
-});
+}
 
 module.exports = router;

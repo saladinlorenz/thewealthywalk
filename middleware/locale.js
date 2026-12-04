@@ -1,5 +1,6 @@
 const en = require('../locales/en');
 const fr = require('../locales/fr');
+const { servicePath } = require('../lib/servicePaths');
 
 const SITE_URL = (process.env.SITE_URL || 'http://localhost:3000').replace(/\/+$/, '');
 
@@ -33,6 +34,7 @@ function localeMiddleware(req, res, next) {
     frenchPath: localizedPath(path, 'fr'),
     switchPath: localizedPath(path, alternate) + (search ? '?' + search : ''),
     urlFor: target => localizedPath(target, locale),
+    serviceUrl: id => localizedPath(servicePath(id), locale),
     gaId: process.env.GA_ID || ''
   });
   req.t = t;

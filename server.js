@@ -12,6 +12,7 @@ const PORT = process.env.PORT || 3000;
 const SITE_URL = (process.env.SITE_URL || 'http://localhost:3000').replace(/\/+$/, '');
 const SITE_HOST = (() => { try { return new URL(SITE_URL).host.toLowerCase(); } catch { return 'localhost'; } })();
 const { localeMiddleware, localizedPath } = require('./middleware/locale');
+const { servicePath } = require('./lib/servicePaths');
 const serviceIds = require('./locales/en').services.list.map(service => service.id);
 const { blogSlugs, blogDates } = require('./lib/blogMeta');
 
@@ -60,7 +61,7 @@ app.set('views', path.join(__dirname, 'views'));
 // 📍 App routes
 app.use('/', require('./routes/index'));
 app.use('/about', require('./routes/about'));
-app.use('/services', require('./routes/services'));
+app.use('/', require('./routes/services'));
 app.use('/contact', require('./routes/contact'));
 app.use('/blog', require('./routes/blog'));
 app.use('/', require('./routes/legal'));
@@ -98,7 +99,7 @@ app.get('/sitemap.xml', (req, res) => {
     }
   }
   PAGES.forEach(page => addPage(page));
-  serviceIds.forEach(id => addPage('/services/' + id));
+  serviceIds.forEach(id => addPage(servicePath(id)));
   blogSlugs.forEach(slug => addPage('/blog/' + slug, blogDates[slug]));
 
   res.type('application/xml').send(

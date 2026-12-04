@@ -42,6 +42,35 @@
         <% }) %>
       </select>
     </div>
+    <fieldset class="contact-video-fields" data-video-fields<% if (values.service !== 'video') { %> hidden disabled<% } %>>
+      <legend><%= t.videoMarketing.meta.title %></legend>
+      <div class="form-group">
+        <label for="video-intent"><%= t.videoBrief.request %></label>
+        <select id="video-intent" name="intent">
+          <option value="quote"><%= t.videoBrief.quote %></option>
+          <option value="samples"<% if (values.intent === 'samples') { %> selected<% } %>><%= t.videoBrief.samples %></option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label for="video-format"><%= t.videoBrief.format %></label>
+        <select id="video-format" name="format">
+          <option value=""><%= t.videoBrief.choose %></option>
+          <% t.videoMarketing.uses.forEach(function(item) { %>
+          <option value="<%= item.id %>"<% if (values.format === item.id) { %> selected<% } %>><%= item.title %></option>
+          <% }) %>
+        </select>
+      </div>
+      <div class="form-group">
+        <label for="video-cadence"><%= t.videoBrief.cadence %></label>
+        <select id="video-cadence" name="cadence">
+          <option value=""><%= t.videoBrief.choose %></option>
+          <% Object.entries(t.videoBrief.cadences).forEach(function([id, label]) { %>
+          <option value="<%= id %>"<% if (values.cadence === id) { %> selected<% } %>><%= label %></option>
+          <% }) %>
+        </select>
+      </div>
+      <p class="contact-note"><%= t.videoMarketing.sampleNote %></p>
+    </fieldset>
     <div class="form-group">
       <label for="subject"><%= t.contact.form.subject %></label>
       <input id="subject" name="subject" type="text" placeholder="<%= t.contact.form.subjectPh %>" maxlength="160" value="<%= values.subject %>">

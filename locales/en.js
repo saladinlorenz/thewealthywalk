@@ -289,6 +289,18 @@ module.exports = {
     "finalTitle": "What videos do you want to make?",
     "finalText": "Share your platforms, publishing cadence and a sample of your source material. We’ll discuss the production scope and how to schedule deliveries."
   },
+  videoBrief: {
+    "request": "What you need",
+    "quote": "Discuss a project",
+    "samples": "Receive available examples",
+    "format": "Video format",
+    "cadence": "Production cadence",
+    "choose": "Still deciding",
+    "cadences": {
+      "once": "One-off campaign",
+      "recurring": "Recurring production"
+    }
+  },
   videoMarketing: {
     "meta": {
       "title": "High-volume short-form video production",
@@ -317,16 +329,34 @@ module.exports = {
     "useTitle": "Content that works in batches",
     "uses": [
       {
-        "title": "Product demonstrations",
-        "text": "Turn one walkthrough into clips that each answer a customer question, show a feature or explain a use case. Multiple clips can be sourced from the same shoot."
+        "title": "Product videos",
+        "text": "Show a feature, walkthrough or practical use case in one vertical clip.",
+        "id": "product"
       },
       {
-        "title": "Podcast and interview clips",
-        "text": "We find moments that stand alone. An on-screen introduction, vertical reframing and readable captions help each clip work outside the original episode."
+        "title": "Podcast clips",
+        "text": "Select moments that work on their own and prepare them with vertical reframing and captions.",
+        "id": "podcast"
       },
       {
-        "title": "Faceless videos and campaigns",
-        "text": "Build a series from screen recordings, visuals you can use, animated text or voice-over scoped to the project. Campaign variants can test different hooks around the same proposition."
+        "title": "Faceless videos",
+        "text": "Combine screen recordings, motion text and relevant visuals, with voice-over if agreed in your quote.",
+        "id": "faceless"
+      },
+      {
+        "title": "Animated quote videos",
+        "text": "Animate a line from an interview, an approved testimonial or text you supply.",
+        "id": "quotes"
+      },
+      {
+        "title": "Motivational videos",
+        "text": "Build a short sequence around one idea, story or message.",
+        "id": "motivation"
+      },
+      {
+        "title": "Educational videos",
+        "text": "Explain a step, concept or action through a short visual example.",
+        "id": "education"
       }
     ],
     "processTitle": "How we run a high-volume project",
@@ -366,7 +396,20 @@ module.exports = {
     ],
     "resources": "Short-form video guides",
     "closingTitle": "Let’s plan your video series",
-    "closingText": "Tell us what kind of content you need, your target platforms and publishing cadence. Share a link to a sample if you already have footage."
+    "closingText": "Tell us what kind of content you need, your target platforms and publishing cadence. Share a link to a sample if you already have footage.",
+    "sampleRequest": "Request examples",
+    "sampleNote": "Tell us which format and style you are looking for. We can point you to available examples relevant to your brief.",
+    "productionModesTitle": "Production that fits the way you work",
+    "productionModes": [
+      {
+        "title": "For brands and creators",
+        "text": "Share your publishing rhythm and source material. We can scope a one-off campaign or recurring production, with the cadence and delivery schedule agreed in your quote."
+      },
+      {
+        "title": "For agencies",
+        "text": "Tell us whether work should follow a client’s brand guidelines or be delivered white-label. The quote sets out approvals and handover."
+      }
+    ]
   },
   dataDemo: {
     "title": "Data quality demo",

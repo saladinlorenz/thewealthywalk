@@ -29,7 +29,7 @@
   <footer class="article-footer">
     <a href="<%= urlFor('/blog') %>" class="btn btn-outline"><%= t.blog.backToBlog %></a>
     <% if (relatedService) { %>
-    <a href="<%= urlFor('/services/' + relatedService.id) %>" class="btn"><%= relatedService.name %> →</a>
+    <a href="<%= serviceUrl(relatedService.id) %>" class="btn"><%= relatedService.name %> →</a>
     <% } %>
   </footer>
 </article>

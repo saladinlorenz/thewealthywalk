@@ -8,7 +8,7 @@
       <p class="hero-sub"><%= t.home.sub %></p>
       <div class="hero-actions">
         <a href="<%= urlFor('/contact?service=video') %>" class="btn"><%= t.home.ctaPrimary %></a>
-        <a href="<%= urlFor('/services/video') %>" class="btn btn-outline"><%= t.videoMarketing.homeAction %></a>
+        <a href="<%= serviceUrl('video') %>" class="btn btn-outline"><%= t.videoMarketing.homeAction %></a>
       </div>
     </div>
     <%- include('partials/video-sample') %>

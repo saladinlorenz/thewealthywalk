@@ -21,7 +21,7 @@
       <div>
         <h4><%= t.footer.services %></h4>
         <% t.services.list.forEach(function(service) { %>
-        <a href="<%= urlFor('/services/' + service.id) %>"><%= service.name %></a>
+        <a href="<%= serviceUrl(service.id) %>"><%= service.name %></a>
         <% }) %>
       </div>
     </div>
@@ -43,6 +43,6 @@
     </div>
   </div>
   <% } %>
-  <script src="/js/main.js?v=202612037" defer></script>
+  <script src="/js/main.js?v=202612043" defer></script>
 </body>
 </html>

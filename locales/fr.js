@@ -289,6 +289,18 @@ module.exports = {
     "finalTitle": "Quel type de vidéos voulez-vous produire ?",
     "finalText": "Partagez vos plateformes, la cadence souhaitée et un exemple de vos sources. Nous vous proposerons un périmètre de production et un rythme de livraison."
   },
+  videoBrief: {
+    "request": "Votre demande",
+    "quote": "Discuter d’un projet",
+    "samples": "Recevoir des exemples disponibles",
+    "format": "Format envisagé",
+    "cadence": "Rythme souhaité",
+    "choose": "À définir",
+    "cadences": {
+      "once": "Campagne ponctuelle",
+      "recurring": "Production récurrente"
+    }
+  },
   videoMarketing: {
     "meta": {
       "title": "Production de vidéos courtes en volume",
@@ -317,16 +329,34 @@ module.exports = {
     "useTitle": "Des contenus qui se prêtent à la production en série",
     "uses": [
       {
-        "title": "Démonstrations produit",
-        "text": "Transformez une présentation complète en clips qui répondent chacun à une question client, montrent une fonctionnalité ou expliquent un usage. Idéal quand plusieurs sujets utilisent le même tournage."
+        "title": "Vidéos produit",
+        "text": "Présentez une fonctionnalité, une démonstration ou un usage concret en un clip vertical.",
+        "id": "product"
       },
       {
-        "title": "Extraits de podcasts et d’interviews",
-        "text": "Nous sélectionnons des passages qui se comprennent seuls. Une introduction à l’écran, le recadrage et les sous-titres permettent de publier chaque extrait hors du contexte de l’épisode."
+        "title": "Extraits de podcasts",
+        "text": "Sélectionnez des passages qui se comprennent seuls, avec recadrage vertical et sous-titres.",
+        "id": "podcast"
       },
       {
-        "title": "Vidéos sans visage et campagnes",
-        "text": "Construisez une série avec des captures d’écran, des images que vous pouvez utiliser, du texte animé ou une voix off selon le projet. Pour une campagne, les variantes peuvent tester plusieurs accroches sur la même proposition."
+        "title": "Vidéos sans visage",
+        "text": "Combinez captures d’écran, texte animé et visuels adaptés au sujet, avec une voix off si elle est prévue au devis.",
+        "id": "faceless"
+      },
+      {
+        "title": "Citations animées",
+        "text": "Mettez en mouvement une phrase issue d’une interview, d’un témoignage autorisé ou d’un texte fourni.",
+        "id": "quotes"
+      },
+      {
+        "title": "Contenus motivationnels",
+        "text": "Structurez une courte séquence autour d’une idée, d’un récit ou d’un message à retenir.",
+        "id": "motivation"
+      },
+      {
+        "title": "Vidéos pédagogiques",
+        "text": "Expliquez une étape, un concept ou un geste à l’aide de courts exemples visuels.",
+        "id": "education"
       }
     ],
     "processTitle": "Comment nous organisons un projet en volume",
@@ -366,7 +396,20 @@ module.exports = {
     ],
     "resources": "Guides sur la création de vidéos courtes",
     "closingTitle": "Préparons votre série de vidéos",
-    "closingText": "Envoyez le type de contenu, les plateformes visées et le rythme souhaité. Si vous avez déjà des vidéos sources, joignez un lien vers un exemple."
+    "closingText": "Envoyez le type de contenu, les plateformes visées et le rythme souhaité. Si vous avez déjà des vidéos sources, joignez un lien vers un exemple.",
+    "sampleRequest": "Demander des exemples",
+    "sampleNote": "Indiquez le format et le style recherchés. Nous pourrons vous orienter vers les exemples disponibles qui correspondent à votre brief.",
+    "productionModesTitle": "Une production adaptée à votre organisation",
+    "productionModes": [
+      {
+        "title": "Pour les marques et les créateurs",
+        "text": "Précisez le rythme de publication et vos sources. Nous pouvons cadrer une campagne ponctuelle ou une production régulière, avec la cadence et les livraisons définies au devis."
+      },
+      {
+        "title": "Pour les agences",
+        "text": "Indiquez si vos contenus doivent suivre la charte d’un client ou être remis en marque blanche. Le devis précise les règles de validation et les modalités de remise."
+      }
+    ]
   },
   dataDemo: {
     "title": "Contrôle qualité de données",

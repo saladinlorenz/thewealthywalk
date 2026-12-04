@@ -11,7 +11,8 @@
     <div>
       <h2 id="video-demo-title"><%= t.videoSample.name %></h2>
       <p><%= t.videoSample.intro %></p>
-      <a href="<%= urlFor('/services/video') %>" class="card-link"><%= t.videoMarketing.homeAction %> →</a>
+      <a href="<%= serviceUrl('video') %>" class="card-link"><%= t.videoMarketing.homeAction %> →</a>
+      <div><a href="<%= urlFor('/contact?service=video&intent=samples') %>" class="card-link"><%= t.videoMarketing.sampleRequest %> →</a></div>
     </div>
     <%- include('partials/video-sample') %>
   </div>

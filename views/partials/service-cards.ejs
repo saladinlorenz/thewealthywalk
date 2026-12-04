@@ -20,7 +20,7 @@
         <% s.features.forEach(function(feature) { %><li><%= feature %></li><% }) %>
       </ul>
       <% } %>
-      <a href="<%= urlFor('/services/' + s.id) %>" class="card-link"><%= t.home.learnMore %></a>
+      <a href="<%= serviceUrl(s.id) %>" class="card-link"><%= t.home.learnMore %></a>
     </article>
     <% }) %>
   </div>

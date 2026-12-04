@@ -31,7 +31,7 @@
   <link rel="alternate" hreflang="x-default" href="<%= siteUrl %><%= englishPath %>">
 
   <link rel="stylesheet" href="/css/fonts.css">
-  <link rel="stylesheet" href="/css/style.css?v=202612042">
+  <link rel="stylesheet" href="/css/style.css?v=202612043">
 
   <%
     // ---- Structured data (JSON-LD), differentiated per page ----
@@ -53,7 +53,7 @@
         email: 'hello@thewealthywalk.com',
         founder: { '@type': 'Person', name: 'Benabderrahmane Lahouari' }
       });
-    } else if (path.startsWith('/services/') && !meta.noindex) {
+    } else if ((path.startsWith('/services/') || canonicalPath === serviceUrl('video')) && !meta.noindex) {
       breadcrumbs.push({ name: t.nav.home, item: siteUrl + urlFor('/') });
       breadcrumbs.push({ name: t.nav.services, item: siteUrl + urlFor('/services') });
       breadcrumbs.push({ name: meta.title, item: siteUrl + canonicalPath });
@@ -146,7 +146,7 @@
           { path: '/blog', title: t.studio.insights },
           { path: '/about', title: t.nav.about }
         ].forEach(function(item) { %>
-        <a href="<%= urlFor(item.path) %>"<% if (pagePath === item.path || pagePath.startsWith(item.path + '/')) { %> aria-current="<%= pagePath === item.path ? 'page' : 'true' %>"<% } %>><%= item.title %></a>
+        <a href="<%= urlFor(item.path) %>"<% if (pagePath === item.path || pagePath.startsWith(item.path + '/') || (item.path === '/services' && canonicalPath === serviceUrl('video'))) { %> aria-current="<%= pagePath === item.path ? 'page' : 'true' %>"<% } %>><%= item.title %></a>
         <% }) %>
         <a href="<%= switchPath %>" class="lang-switch" lang="<%= t.switchTo %>" hreflang="<%= t.switchTo %>"><%= t.switchLabel %></a>
         <a href="<%= urlFor('/contact') %>" class="btn"><%= t.nav.contact %></a>

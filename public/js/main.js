@@ -24,6 +24,17 @@
     });
   }
 
+  var videoFields = document.querySelector('[data-video-fields]');
+  if (videoFields) {
+    var videoServiceSelect = videoFields.form.elements.service;
+    function toggleVideoFields() {
+      videoFields.hidden = videoServiceSelect.value !== 'video';
+      videoFields.disabled = videoFields.hidden;
+    }
+    videoServiceSelect.addEventListener('change', toggleVideoFields);
+    toggleVideoFields();
+  }
+
   // ---------- Analytics consent (Google Analytics 4 + Consent Mode v2) ----------
   var banner = document.getElementById("consent-banner");
   if (banner) {

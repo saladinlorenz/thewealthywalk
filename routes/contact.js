@@ -23,6 +23,18 @@ function getOffer(req, service, offer) {
   return req.t.offers[service.id].find((_, index) => offer === service.id + '-' + index);
 }
 
+function videoContext(req, values) {
+  if (values.service !== 'video') return [];
+  const { videoBrief, videoMarketing } = req.t;
+  const format = videoMarketing.uses.find(item => item.id === values.format);
+  const cadence = Object.entries(videoBrief.cadences).find(([id]) => id === values.cadence)?.[1];
+  return [
+    videoBrief.request + ': ' + (values.intent === 'samples' ? videoBrief.samples : videoBrief.quote),
+    ...(format ? [videoBrief.format + ': ' + format.title] : []),
+    ...(cadence ? [videoBrief.cadence + ': ' + cadence] : [])
+  ];
+}
+
 function renderContact(req, res, values, status = 200, error) {
   const stageLabel = getStage(values.stage, req);
   const service = req.t.services.list.find(item => item.id === values.service);
@@ -30,7 +42,8 @@ function renderContact(req, res, values, status = 200, error) {
   const mailtoContext = [
     service && req.t.contact.form.service + ': ' + service.name,
     offer && req.t.studio.offerLabel + ': ' + offer.name,
-    stageLabel && req.t.studio.stage + ': ' + stageLabel
+    stageLabel && req.t.studio.stage + ': ' + stageLabel,
+    ...videoContext(req, values)
   ].filter(Boolean).join('\n');
 
   return res.status(status).render('contact', {
@@ -46,13 +59,14 @@ function renderContact(req, res, values, status = 200, error) {
 }
 
 router.get('/', (req, res) => {
-  return renderContact(req, res, { service: req.query.service, stage: req.query.stage, offer: req.query.offer });
+  const { service, stage, offer, intent, format, cadence } = req.query;
+  return renderContact(req, res, { service, stage, offer, intent, format, cadence });
 });
 
 router.post('/', async (req, res) => {
   const f = req.t.contact.form;
   const values = {};
-  for (const field of ['name', 'email', 'subject', 'message', 'service', 'stage', 'offer']) {
+  for (const field of ['name', 'email', 'subject', 'message', 'service', 'stage', 'offer', 'intent', 'format', 'cadence']) {
     values[field] = typeof req.body?.[field] === 'string' ? req.body[field].trim() : '';
   }
 
@@ -80,6 +94,7 @@ router.post('/', async (req, res) => {
         f.service + ': ' + (selected?.name || f.serviceOptional),
         ...(offer ? [req.t.studio.offerLabel + ': ' + offer.name] : []),
         ...(stageLabel ? [req.t.studio.stage + ': ' + stageLabel] : []),
+        ...videoContext(req, values),
         f.subject + ': ' + subject,
         '',
         message

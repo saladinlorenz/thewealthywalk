@@ -25,6 +25,20 @@
   </div>
 </section>
 
+<section class="container section" aria-labelledby="video-modes-title">
+  <div class="video-commercial-panel">
+    <h2 id="video-modes-title"><%= video.productionModesTitle %></h2>
+    <div class="tool-grid">
+      <% video.productionModes.forEach(function(mode) { %>
+      <div>
+        <h3><%= mode.title %></h3>
+        <p><%= mode.text %></p>
+      </div>
+      <% }) %>
+    </div>
+  </div>
+</section>
+
 <section class="container section" aria-labelledby="video-process-title">
   <div class="section-head">
     <h2 id="video-process-title"><%= video.processTitle %></h2>
@@ -56,6 +70,9 @@
   <div class="container">
     <h2><%= video.closingTitle %></h2>
     <p><%= video.closingText %></p>
-    <a class="btn" href="<%= urlFor('/contact?service=video') %>"><%= video.quote %></a>
+    <div class="hero-actions">
+      <a class="btn" href="<%= urlFor('/contact?service=video') %>"><%= video.quote %></a>
+      <a class="btn btn-outline" href="<%= urlFor('/contact?service=video&intent=samples') %>"><%= video.sampleRequest %></a>
+    </div>
   </div>
 </section>

@@ -11,14 +11,14 @@
         <% if (video) { %>
         <div class="hero-actions">
           <a class="btn" href="<%= urlFor('/contact?service=video') %>"><%= video.quote %></a>
-          <a class="btn btn-outline" href="<%= urlFor('/portfolio#video-demo') %>"><%= t.videoSample.watch %></a>
+          <a class="btn btn-outline" href="<%= urlFor('/contact?service=video&intent=samples') %>"><%= video.sampleRequest %></a>
         </div>
         <% } else { %>
         <a class="btn" href="<%= urlFor('/project-brief?service=' + service.id) %>"><%= t.studio.briefTitle %></a>
         <% } %>
       </div>
       <% if (video) { %>
-      <%- include('partials/video-production-image', { eager: true }) %>
+      <%- include('partials/video-sample') %>
       <% } %>
     </div>
   </div>
