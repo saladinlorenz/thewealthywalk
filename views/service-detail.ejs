@@ -9,7 +9,10 @@
         <h1><%= meta.title %></h1>
         <p><%= video ? video.intro : service.desc %></p>
         <% if (video) { %>
-        <a class="btn" href="<%= urlFor('/contact?service=video') %>"><%= video.quote %></a>
+        <div class="hero-actions">
+          <a class="btn" href="<%= urlFor('/contact?service=video') %>"><%= video.quote %></a>
+          <a class="btn btn-outline" href="<%= urlFor('/portfolio#video-demo') %>"><%= t.videoSample.watch %></a>
+        </div>
         <% } else { %>
         <a class="btn" href="<%= urlFor('/project-brief?service=' + service.id) %>"><%= t.studio.briefTitle %></a>
         <% } %>

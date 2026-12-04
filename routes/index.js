@@ -2,7 +2,10 @@ const express = require('express');
 const router = express.Router();
 
 router.get('/', (req, res) => {
-  res.render('index', { meta: req.t.meta.home });
+  const latestArticles = [...req.t.blog.articles]
+    .sort((a, b) => b.date.localeCompare(a.date))
+    .slice(0, 3);
+  res.render('index', { meta: req.t.meta.home, latestArticles });
 });
 
 router.get('/portfolio', (req, res) => {

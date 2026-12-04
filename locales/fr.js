@@ -275,13 +275,26 @@ module.exports = {
       }
     ]
   },
+  videoSample: {
+    "label": "Démo du studio",
+    "name": "Vidéo produit verticale",
+    "caption": "Exemple fictif · 14 s · sans son",
+    "fallback": "Ouvrir la vidéo",
+    "intro": "Comment montrer en quelques secondes l’intérêt d’un outil de suivi des demandes ? Cette démo créée par le studio montre une accroche, une interface animée et une conclusion lisible sur mobile.",
+    "transcriptLabel": "Lire le contenu de la vidéo",
+    "transcript": "Les demandes se dispersent. Trois demandes arrivent par e-mail, formulaire et message. Elles sont regroupées dans un tableau qui distingue les demandes à traiter, les demandes en cours et celles qui sont terminées. Une carte change de colonne pour montrer la prochaine étape.",
+    "watch": "Voir une démo vidéo",
+    "workText": "Découvrez une vidéo produit fictive et le parcours de devis que nous avons construit pour notre site.",
+    "workLink": "Voir les réalisations",
+    "finalTitle": "Quel type de vidéos voulez-vous produire ?",
+    "finalText": "Partagez vos plateformes, la cadence souhaitée et un exemple de vos sources. Nous vous proposerons un périmètre de production et un rythme de livraison."
+  },
   videoMarketing: {
     "meta": {
       "title": "Production de vidéos courtes en volume",
       "description": "Production en série de vidéos verticales pour TikTok, YouTube Shorts et Instagram Reels. Scripts, montage, sous-titres et livraisons par lots sur devis."
     },
     "intro": "Nous produisons vos vidéos courtes en volume pour TikTok, YouTube Shorts et Instagram Reels. Qu’il s’agisse d’alimenter un calendrier éditorial, de décliner des campagnes ou d’exploiter une bibliothèque de contenus, nous cadrons les formats et livrons par lots.",
-    "homeTitle": "Production en série de Shorts, TikToks et Reels",
     "homeIntro": "Confiez au studio la production récurrente de vos vidéos verticales. Nous définissons avec vous les séries à produire, les sources à exploiter et le rythme de livraison.",
     "homeAction": "Découvrir la production vidéo",
     "quote": "Parler de votre projet vidéo",
@@ -412,10 +425,10 @@ module.exports = {
   },
   home: {
     slogan: "Where technology meets ambition",
-    titleA: "Automatisez vos tâches.",
-    titleAccent: "Faites connaître votre offre.",
-    sub: "Un studio digital pour les PME et les équipes marketing. Nous créons des automatisations IA, des vidéos courtes et des sites web qui facilitent la prise de contact.",
-    ctaPrimary: "Parler de votre projet",
+    titleA: "Des vidéos courtes.",
+    titleAccent: "Produites en série.",
+    sub: "Pour les marques et les équipes marketing qui publient régulièrement sur TikTok, YouTube Shorts et Instagram Reels. Nous préparons les scripts, le montage et les sous-titres, puis livrons les vidéos par lots.",
+    ctaPrimary: "Parler de votre projet vidéo",
     ctaSecondary: "Voir une réalisation",
     work: {
       heading: "Réalisations",
@@ -437,17 +450,7 @@ module.exports = {
       method: "Estimation basée sur 52 semaines par an. Le temps de mise en place et de maintenance reste à prendre en compte.",
       action: "Discuter d’une automatisation"
     },
-    section: {
-      title: "Que souhaitez-vous améliorer ?",
-      sub: "Choisissez le service qui répond à votre besoin et découvrez ce que nous pouvons réaliser."
-    },
     learnMore: "Voir le service →",
-    processTitle: "Comment se déroule un projet ?",
-    process: [
-      { title: "Décrivez votre objectif", text: "Indiquez ce que vous voulez améliorer et le délai que vous visez." },
-      { title: "Examinons votre besoin", text: "Nous échangeons sur vos priorités et les outils que vous utilisez déjà." },
-      { title: "Recevez une proposition", text: "Si le projet correspond à nos services, nous vous proposons un périmètre, un calendrier et un devis." }
-    ],
     blogCta: {
       label: "Regards",
       title: "Depuis le blog.",

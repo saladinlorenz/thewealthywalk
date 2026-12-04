@@ -1,0 +1,16 @@
+<figure class="studio-reel">
+  <video controls playsinline preload="none" width="540" height="960"
+    poster="/media/product-demo-<%= locale %>.webp"
+    aria-label="<%= t.videoSample.name %>">
+    <source src="/media/product-demo-<%= locale %>.mp4" type="video/mp4">
+    <a href="/media/product-demo-<%= locale %>.mp4"><%= t.videoSample.fallback %></a>
+  </video>
+  <figcaption>
+    <strong><%= t.videoSample.label %></strong>
+    <span><%= t.videoSample.caption %></span>
+  </figcaption>
+  <details class="studio-reel-transcript">
+    <summary><%= t.videoSample.transcriptLabel %></summary>
+    <p><%= t.videoSample.transcript %></p>
+  </details>
+</figure>

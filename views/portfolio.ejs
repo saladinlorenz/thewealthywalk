@@ -6,6 +6,17 @@
   </div>
 </section>
 
+<section id="video-demo" class="container section" aria-labelledby="video-demo-title">
+  <div class="studio-lab portfolio-video">
+    <div>
+      <h2 id="video-demo-title"><%= t.videoSample.name %></h2>
+      <p><%= t.videoSample.intro %></p>
+      <a href="<%= urlFor('/services/video') %>" class="card-link"><%= t.videoMarketing.homeAction %> →</a>
+    </div>
+    <%- include('partials/video-sample') %>
+  </div>
+</section>
+
 <section class="container section">
   <%- include('partials/case-study') %>
 </section>

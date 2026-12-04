@@ -1,55 +1,35 @@
 <%- include('partials/header') %>
 
-<section class="hero studio-hero">
+<section class="hero studio-hero showreel-hero">
   <div class="container studio-hero-layout">
     <div>
       <p class="studio-slogan"><%= t.home.slogan %></p>
       <h1><%= t.home.titleA %> <span class="accent"><%= t.home.titleAccent %></span></h1>
       <p class="hero-sub"><%= t.home.sub %></p>
       <div class="hero-actions">
-        <a href="<%= urlFor('/contact') %>" class="btn"><%= t.home.ctaPrimary %></a>
+        <a href="<%= urlFor('/contact?service=video') %>" class="btn"><%= t.home.ctaPrimary %></a>
         <a href="<%= urlFor('/services/video') %>" class="btn btn-outline"><%= t.videoMarketing.homeAction %></a>
       </div>
     </div>
-    <img class="studio-art" src="/images/studio-hero-640.webp"
-      srcset="/images/studio-hero-640.webp 640w, /images/studio-hero-960.webp 960w"
-      sizes="(max-width: 850px) 90vw, 42vw" width="640" height="640" alt="" fetchpriority="high">
+    <%- include('partials/video-sample') %>
   </div>
-</section>
-
-<%- include('partials/video-feature') %>
-
-<section id="work" class="container section studio-work" aria-labelledby="work-title">
-  <div class="section-head">
-    <h2 id="work-title"><%= t.home.work.heading %></h2>
-  </div>
-  <%- include('partials/case-study') %>
-  <a class="card-link" href="<%= urlFor('/portfolio') %>"><%= t.studio.portfolio %> →</a>
 </section>
 
 <section id="services" class="container section">
   <div class="section-head">
-    <h2><%= t.home.section.title %></h2>
-    <p><%= t.home.section.sub %></p>
+    <h2><%= t.studio.servicesOther %></h2>
   </div>
-  <%- include('partials/service-cards', { showFeatures: false }) %>
+  <%- include('partials/service-cards', { showFeatures: false, excludeVideo: true }) %>
 </section>
 
-<section class="container section home-lab">
+<section class="container section video-workflow" aria-labelledby="workflow-title">
   <div class="section-head">
-    <h2>AI Lab</h2>
-    <p><%= t.studio.labIntro %></p>
+    <h2 id="workflow-title"><%= t.videoMarketing.processTitle %></h2>
+    <p><%= t.videoMarketing.processIntro %></p>
   </div>
-  <a class="btn btn-outline" href="<%= urlFor('/ai-lab') %>"><%= t.studio.viewLab %></a>
-</section>
-
-<section class="container section">
-  <div class="section-head">
-    <h2><%= t.home.processTitle %></h2>
-  </div>
-  <ol class="services-grid project-steps">
-    <% t.home.process.forEach(function(step) { %>
-    <li class="service-card">
+  <ol class="showreel-steps">
+    <% t.videoMarketing.process.forEach(function(step) { %>
+    <li>
       <h3><%= step.title %></h3>
       <p><%= step.text %></p>
     </li>
@@ -57,14 +37,28 @@
   </ol>
 </section>
 
+<section id="work" class="container section">
+  <div class="showreel-links tool-grid">
+    <article>
+      <h2><%= t.home.work.heading %></h2>
+      <p><%= t.videoSample.workText %></p>
+      <a href="<%= urlFor('/portfolio#video-demo') %>" class="card-link"><%= t.videoSample.workLink %> →</a>
+    </article>
+    <article>
+      <h2>AI Lab</h2>
+      <p><%= t.studio.labIntro %></p>
+      <a href="<%= urlFor('/ai-lab') %>" class="card-link"><%= t.studio.viewLab %> →</a>
+    </article>
+  </div>
+</section>
+
 <section class="container section">
   <div class="section-head">
-    <span class="label"><%= t.home.blogCta.label %></span>
     <h2><%= t.home.blogCta.title %></h2>
     <p><%= t.home.blogCta.sub %></p>
   </div>
   <div class="blog-grid">
-    <% t.blog.articles.forEach(function(a) { %>
+    <% latestArticles.forEach(function(a) { %>
     <article class="blog-card">
       <div class="blog-card-meta">
         <span class="blog-tag"><%= a.category %></span>
@@ -84,9 +78,9 @@
 
 <section class="cta-band">
   <div class="container">
-    <h2><%= t.home.cta.title %></h2>
-    <p><%= t.home.cta.sub %></p>
-    <a href="<%= urlFor('/contact') %>" class="btn"><%= t.home.cta.btn %></a>
+    <h2><%= t.videoSample.finalTitle %></h2>
+    <p><%= t.videoSample.finalText %></p>
+    <a href="<%= urlFor('/contact?service=video') %>" class="btn"><%= t.home.ctaPrimary %></a>
   </div>
 </section>
 

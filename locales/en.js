@@ -275,13 +275,26 @@ module.exports = {
       }
     ]
   },
+  videoSample: {
+    "label": "Studio demo",
+    "name": "Vertical product video",
+    "caption": "Fictional example · 14 s · silent",
+    "fallback": "Open the video",
+    "intro": "How do you show the value of an enquiry tracker in a few seconds? This studio demo uses an opening hook, an animated interface and a mobile-friendly closing frame.",
+    "transcriptLabel": "Read the video transcript",
+    "transcript": "Enquiries end up everywhere. Three enquiries arrive by email, form and message. A board groups them into To review, In progress and Done. One card moves across the board to illustrate the next step.",
+    "watch": "Watch a video demo",
+    "workText": "See a fictional product video and explore the enquiry journey we built for our own site.",
+    "workLink": "Explore our work",
+    "finalTitle": "What videos do you want to make?",
+    "finalText": "Share your platforms, publishing cadence and a sample of your source material. We’ll discuss the production scope and how to schedule deliveries."
+  },
   videoMarketing: {
     "meta": {
       "title": "High-volume short-form video production",
       "description": "Batch production for TikTok, YouTube Shorts and Instagram Reels. Scripts, vertical edits, captions and staged delivery scoped to your project."
     },
     "intro": "We produce short-form videos at volume for TikTok, YouTube Shorts and Instagram Reels. Whether you are filling a content calendar, creating campaign variants or repurposing a library of footage, we scope the formats and deliver in batches.",
-    "homeTitle": "Batch production for Shorts, TikTok and Reels",
     "homeIntro": "Outsource recurring production of your vertical videos. Together, we define the series, which source material to use and how frequently to deliver.",
     "homeAction": "Explore video production",
     "quote": "Discuss your video project",
@@ -412,10 +425,10 @@ module.exports = {
   },
   home: {
     slogan: "Where technology meets ambition",
-    titleA: "Automate repetitive work.",
-    titleAccent: "Get your offer seen.",
-    sub: "A digital studio for small businesses and marketing teams. We build AI automations, short-form videos and websites that make it easier for prospects to get in touch.",
-    ctaPrimary: "Tell us about your project",
+    titleA: "Short-form video.",
+    titleAccent: "Produced in batches.",
+    sub: "For brands and marketing teams publishing regularly on TikTok, YouTube Shorts and Instagram Reels. We script, edit and caption your videos, then deliver them in batches.",
+    ctaPrimary: "Discuss your video project",
     ctaSecondary: "See our work",
     work: {
       heading: "Selected work",
@@ -437,17 +450,7 @@ module.exports = {
       method: "Estimates use 52 weeks per year. Allow for implementation and maintenance time.",
       action: "Discuss an automation project"
     },
-    section: {
-      title: "What would you like to improve?",
-      sub: "Choose the service that fits your goal and see what we can deliver."
-    },
     learnMore: "View service →",
-    processTitle: "How a project starts",
-    process: [
-      { title: "Share your goal", text: "Tell us what you want to improve and when you need it." },
-      { title: "Discuss your needs", text: "We talk through your priorities and the tools you already use." },
-      { title: "Review a proposal", text: "If the project fits our services, we outline the scope, schedule and price." }
-    ],
     blogCta: {
       label: "Insights",
       title: "From the blog.",
