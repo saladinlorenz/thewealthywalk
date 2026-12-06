@@ -1090,6 +1090,55 @@ a { color: inherit; }
 .video-commercial-panel h2 { margin-bottom: 1.4rem; line-height: 1.2; }
 .video-commercial-panel h3 { margin-bottom: .5rem; }
 .video-commercial-panel p { color: var(--muted); }
+
+/* ---------- Gig showcase (video service reel) ---------- */
+.gig-showcase {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr);
+  gap: clamp(1.25rem, 4vw, 3rem);
+  align-items: center;
+}
+.gig-showcase-frame {
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  background: var(--bg-soft);
+  box-shadow: 0 18px 45px rgb(0 0 0 / 35%);
+}
+.gig-showcase-frame video {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  background: var(--bg);
+}
+.gig-showcase-proof {
+  color: var(--accent);
+  font-size: .8rem;
+  font-weight: 700;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  margin-bottom: .7rem;
+}
+.gig-showcase-copy h2 { font-size: clamp(1.5rem, 3vw, 2rem); line-height: 1.2; margin-bottom: .7rem; }
+.gig-showcase-copy > p { color: var(--muted); }
+.gig-showcase-copy .hero-actions { margin-top: 1.4rem; justify-content: flex-start; }
+.gig-showcase-copy .studio-reel-transcript { margin-top: 1.3rem; }
+.gig-showcase-external {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: .35rem;
+  margin-top: 1.2rem;
+  font-size: .88rem;
+  color: var(--muted);
+}
+.gig-showcase-external a { color: var(--accent); font-weight: 700; }
+.gig-showcase-external a:hover { text-decoration: underline; }
+
+@media (max-width: 850px) {
+  .gig-showcase { grid-template-columns: 1fr; }
+}
 .contact-video-fields {
   border: 1px solid var(--border);
   border-radius: var(--radius);

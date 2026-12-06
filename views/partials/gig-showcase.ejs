@@ -1,0 +1,27 @@
+<section class="container section gig-showcase" aria-labelledby="gig-showcase-title">
+  <div class="gig-showcase-frame">
+    <video controls playsinline preload="none" width="1280" height="720"
+      poster="/media/gig-showcase.webp"
+      aria-label="<%= t.gigShowcase.aria %>">
+      <source src="/media/gig-showcase.mp4" type="video/mp4">
+      <a href="/media/gig-showcase.mp4"><%= t.gigShowcase.fallback %></a>
+    </video>
+  </div>
+  <div class="gig-showcase-copy">
+    <p class="gig-showcase-proof"><%= t.gigShowcase.proof %></p>
+    <h2 id="gig-showcase-title"><%= t.gigShowcase.title %></h2>
+    <p><%= t.gigShowcase.intro %></p>
+    <div class="hero-actions">
+      <a class="btn" href="<%= urlFor('/contact?service=video') %>"><%= t.gigShowcase.cta %></a>
+      <a class="btn btn-outline" href="<%= urlFor('/contact?service=video&intent=samples') %>"><%= t.gigShowcase.samplesCta %></a>
+    </div>
+    <p class="gig-showcase-external">
+      <a href="https://www.fiverr.com/saladinlorenz/create-100-quotes-videos-youtube-shorts-reels-tiktok-with-logo" target="_blank" rel="noopener noreferrer"><%= t.gigShowcase.fiverr %> →</a>
+      <span><%= t.gigShowcase.fiverrNote %></span>
+    </p>
+    <details class="studio-reel-transcript">
+      <summary><%= t.gigShowcase.transcriptLabel %></summary>
+      <p><%= t.gigShowcase.transcript %></p>
+    </details>
+  </div>
+</section>

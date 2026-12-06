@@ -289,6 +289,19 @@ module.exports = {
     "finalTitle": "Quel type de vidéos voulez-vous produire ?",
     "finalText": "Partagez vos plateformes, la cadence souhaitée et un exemple de vos sources. Nous vous proposerons un périmètre de production et un rythme de livraison."
   },
+  gigShowcase: {
+    "title": "Une planche Excel. Des vidéos prêtes à publier.",
+    "intro": "Le showcase de notre service de création de vidéos : vous envoyez un fichier, vous recevez des vidéos verticales finies pour YouTube Shorts, Reels et TikTok — style, musique, logo et filigrane compris.",
+    "proof": "Noté 5,0 sur 5 · 16 avis clients · États-Unis, Allemagne, France",
+    "cta": "Décrire mon projet",
+    "samplesCta": "Demander des exemples",
+    "fiverr": "Aussi disponible sur Fiverr",
+    "fiverrNote": "avis et commandes du service de création de vidéos",
+    "fallback": "Ouvrir la vidéo",
+    "aria": "Showreel du service de création de vidéos · 1 min 4 · sans son · textes en anglais",
+    "transcriptLabel": "Lire le contenu de la vidéo",
+    "transcript": "Vidéo sans piste audio, textes affichés à l’écran en anglais. « One spreadsheet. One row = one finished video. » Un tableau Excel se remplit : chaque ligne devient une vidéo verticale affichée sur un téléphone, prête à publier. « You choose the look. » Huit styles visuels sont proposés — Rose, Cinematic, Modern, Parchment, Twilight, Editorial, Notebook — ainsi qu’un style personnalisé sur demande, avec le choix de votre musique, de vos rushes et de votre logo. « Made for TikTok, Reels & Shorts. » Format vertical 9:16 prêt à publier, texte grand et lisible, logo ou filigrane à la demande. « Viral, unique content for your social media. » Sept jours de vidéos prêtes à publier, puis « You just hit post. » La séquence finale affiche une note de 5,0 sur 16 avis de clients en Allemagne, aux États-Unis et en France, avant un appel à envoyer son fichier au vendeur sur Fiverr."
+  },
   videoBrief: {
     "request": "Votre demande",
     "quote": "Discuter d’un projet",

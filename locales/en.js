@@ -289,6 +289,19 @@ module.exports = {
     "finalTitle": "What videos do you want to make?",
     "finalText": "Share your platforms, publishing cadence and a sample of your source material. We’ll discuss the production scope and how to schedule deliveries."
   },
+  gigShowcase: {
+    "title": "One spreadsheet. Videos ready to post.",
+    "intro": "Showreel of our video creation service: send a file, receive finished vertical videos for YouTube Shorts, Reels and TikTok — style, music, logo and watermark included.",
+    "proof": "Rated 5.0 out of 5 · 16 client reviews · USA, Germany, France",
+    "cta": "Describe my project",
+    "samplesCta": "Request samples",
+    "fiverr": "Also available on Fiverr",
+    "fiverrNote": "reviews and orders for the video creation service",
+    "fallback": "Open the video",
+    "aria": "Video creation service showreel · 1 min 4 · silent · English on-screen text",
+    "transcriptLabel": "Read the video transcript",
+    "transcript": "Silent video with English on-screen text. “One spreadsheet. One row = one finished video.” An Excel sheet fills in: every row becomes a finished vertical video shown on a phone, ready to publish. “You choose the look.” Eight visual styles are offered — Rose, Cinematic, Modern, Parchment, Twilight, Editorial, Notebook — plus a custom style on request, with your choice of music, footage and logo. “Made for TikTok, Reels & Shorts.” Vertical 9:16 format ready to post, large readable text, logo or watermark on request. “Viral, unique content for your social media.” Seven days of ready-to-post videos, then “You just hit post.” The final sequence shows a 5.0 rating from 16 client reviews in Germany, the USA and France, before inviting viewers to send their spreadsheet to the seller on Fiverr."
+  },
   videoBrief: {
     "request": "What you need",
     "quote": "Discuss a project",
