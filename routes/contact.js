@@ -1,18 +1,8 @@
 const express = require('express');
-const nodemailer = require('nodemailer');
+const { mailer, contactEmail } = require('../lib/mailer');
 
 const router = express.Router();
-const contactEmail = 'hello@thewealthywalk.com';
-const { SMTP_HOST, SMTP_PORT, SMTP_USER, SMTP_PASS } = process.env;
-const port = Number(SMTP_PORT || 465);
-const mailer = SMTP_HOST && SMTP_USER && SMTP_PASS && nodemailer.createTransport({
-  host: SMTP_HOST,
-  port,
-  secure: port === 465,
-  requireTLS: port !== 465,
-  connectionTimeout: 10000,
-  socketTimeout: 20000
-});
+const { SMTP_USER } = process.env;
 
 function getStage(stage, req) {
   return typeof stage === 'string' && /^[0-2]$/.test(stage) ? req.t.studio.stages[Number(stage)] : '';

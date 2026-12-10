@@ -1,0 +1,29 @@
+{
+  "name": "The Wealthy Walk",
+  "version": "1.0.0",
+  "endpoint": "https://thealthywalk.com/api/mcp",
+  "capabilities": {
+    "contact": {
+      "description": "Send a contact message to The Wealthy Walk",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "name": { "type": "string", "description": "Your name" },
+          "email": { "type": "string", "format": "email", "description": "Your email" },
+          "subject": { "type": "string", "description": "Subject" },
+          "message": { "type": "string", "description": "Your message" }
+        },
+        "required": ["name", "email", "message"]
+      }
+    },
+    "services": {
+      "description": "List of services offered by The Wealthy Walk",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "category": { "type": "string", "description": "Service category" }
+        }
+      }
+    }
+  }
+}

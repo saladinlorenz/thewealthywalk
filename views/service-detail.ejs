@@ -25,8 +25,110 @@
 </section>
 
 <% if (video) { %>
-<%- include('partials/gig-showcase') %>
-<%- include('partials/video-marketing') %>
+<!-- Video offer purchasable offer page -->
+<section class="container section video-offer">
+  <div class="section-head">
+    <h2><%= meta.title %></h2>
+  </div>
+  <div class="video-offer-content">
+    <!-- What the client sends -->
+    <div class="what-sends">
+      <h3><%= t.videoPage.whatClientSends %></h3>
+      <ul>
+        <% t.videoPage.clientSends.forEach(function(item) { %>
+        <li><%= item %></li>
+        <% }) %>
+      </ul>
+    </div>
+    <!-- What the client receives -->
+    <div class="what-receives">
+      <h3><%= t.videoPage.whatReceives %></h3>
+      <ul>
+        <% t.videoPage.clientReceives.forEach(function(item) { %>
+        <li><%= item %></li>
+        <% }) %>
+      </ul>
+    </div>
+    <!-- How it works -->
+    <div class="how-works">
+      <h3><%= t.videoPage.howItWorks %></h3>
+      <ol>
+        <% t.videoPage.howItWorksSteps.forEach(function(step) { %>
+        <li>
+          <h4><%= step.title %></h4>
+          <p><%= step.text %></p>
+        </li>
+        <% }) %>
+      </ol>
+    </div>
+    <!-- Start options -->
+    <div class="start-options">
+      <h3><%= t.videoPage.startOptions.title %></h3>
+      <div class="tool-grid">
+        <% t.videoPage.startOptions.testLot.title ? [] : [] %>
+        <% if (t.videoPage.startOptions.testLot.title) { %>
+        <article class="service-card">
+          <h4><%= t.videoPage.startOptions.testLot.title %></h4>
+          <p><%= t.videoPage.startOptions.testLot.text %></p>
+        </article>
+        <% } %>
+        <% if (t.videoPage.startOptions.campaignLot.title) { %>
+        <article class="service-card">
+          <h4><%= t.videoPage.startOptions.campaignLot.title %></h4>
+          <p><%= t.videoPage.startOptions.campaignLot.text %></p>
+        </article>
+        <% } %>
+        <% if (t.videoPage.startOptions.monthlyProduction.title) { %>
+        <article class="service-card">
+          <h4><%= t.videoPage.startOptions.monthlyProduction.title %></h4>
+          <p><%= t.videoPage.startOptions.monthlyProduction.text %></p>
+        </article>
+        <% } %>
+      </div>
+    </div>
+    <!-- Show results -->
+    <div class="show-results">
+      <h3><%= t.videoPage.results.title %></h3>
+      <div class="tool-grid">
+        <!-- Simple quote-video examples -->
+        <div class="quote-examples">
+          <h4><%= t.videoPage.results.simpleQuoteVideoExamples %></h4>
+          <!-- 3 Shorts would be shown here -->
+          <p>Three short video examples matched to spreadsheet rows.</p>
+        </div>
+        <!-- Style board -->
+        <div class="style-board">
+          <h4><%= t.videoPage.results.styleBoard %></h4>
+          <p>Four styles of the same citation.</p>
+        </div>
+        <!-- Delivery capture -->
+        <div class="delivery-capture">
+          <h4><%= t.videoPage.results.deliveryCaption %></h4>
+          <p>Example: 023 → 023_boundaries.mp4</p>
+        </div>
+      </div>
+    </div>
+    <!-- Objections -->
+    <div class="objections">
+      <h3><%= t.videoPage.objections.title %></h3>
+      <ul>
+        <% t.videoPage.objections.forEach(function(obj) { %>
+        <li><%= obj %></li>
+        <% }) %>
+      </ul>
+    </div>
+    <!-- Case study -->
+    <div class="case-study">
+      <h3><%= t.videoPage.caseStudyTitle %></h3>
+      <p><%= t.videoPage.caseStudyIntro %></p>
+      <p><strong><%= t.videoPage.caseStudyWhatClientProvided %></strong>: what the client provided.</p>
+      <p><strong><%= t.videoPage.caseStudyStyleValidation %></strong>: style validation.</p>
+      <p><strong><%= t.videoPage.caseStudyExportOrganization %></strong>: export organization.</p>
+      <p><strong><%= t.videoPage.caseStudyWhatWasDelivered %></strong>: what was delivered.</p>
+      <p><%= t.videoPage.caseStudyResult %></p>
+    </div>
+  </div>
+</section>
 <% } else { %>
 <section class="container section" aria-labelledby="scope-title">
   <div class="service-scope">

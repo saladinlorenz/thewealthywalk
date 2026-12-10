@@ -6,7 +6,7 @@ const relatedPages = {
   automation: { url: '/ai-lab#calculator', title: t => t.home.lab.title },
   video: { url: '/blog/short-form-video-strategy', title: t => t.blog.articles.find(article => article.slug === 'short-form-video-strategy').title },
   web: { url: '/website-audit', title: t => t.audit.title },
-  data: { url: '/ai-lab#data-demo', title: t => t.dataDemo.title }
+  data: { url: '/data-annotation', title: t => t.dataAnnotation.navLabel }
 };
 
 router.get('/services', (req, res) => {

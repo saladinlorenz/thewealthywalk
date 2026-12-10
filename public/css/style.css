@@ -1146,3 +1146,51 @@ a { color: inherit; }
   margin-block: 1.15rem;
 }
 .contact-video-fields legend { color: var(--accent); padding-inline: .35rem; }
+
+/* ---------- Data annotation page ---------- */
+.annotation-hero p { margin-inline: 0; max-width: 64ch; }
+.annotation-hero .eyebrow { display: inline-block; margin-bottom: .9rem; }
+
+.annotation-quality .service-card h2,
+.annotation-requirements .service-card h2 {
+  font-size: clamp(1.35rem, 2.6vw, 1.7rem);
+  line-height: 1.25;
+  margin-bottom: .4rem;
+}
+.card-lead { color: var(--muted); font-size: .95rem; margin-bottom: 1.35rem; }
+
+.annotation-steps { list-style: none; display: grid; gap: 1.15rem; }
+.annotation-steps h3 { font-size: .98rem; font-weight: 600; margin-bottom: .3rem; }
+.annotation-steps p { color: var(--muted); font-size: .92rem; }
+
+.annotation-forms { align-items: start; }
+.annotation-form { scroll-margin-top: 5.5rem; }
+.annotation-form h3 { font-size: 1.25rem; font-weight: 600; letter-spacing: -0.02em; }
+.form-lead { color: var(--muted); font-size: .94rem; margin: .5rem 0 1.4rem; }
+.form-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 1rem; }
+
+.form-success {
+  background: rgba(52, 211, 153, 0.1);
+  border: 1px solid rgba(52, 211, 153, 0.35);
+  color: #6ee7b7;
+  padding: 0.75rem 1rem;
+  border-radius: 10px;
+  margin-bottom: 1.3rem;
+  font-size: 0.88rem;
+  font-weight: 500;
+}
+
+.form-honeypot {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
+.annotation-requirements .feature-list { margin-top: 1.15rem; }
+.annotation-form .btn-block { margin-top: .25rem; }
+
+@media (max-width: 768px) {
+  .form-row { grid-template-columns: 1fr; }
+}

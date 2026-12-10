@@ -31,7 +31,7 @@
   <link rel="alternate" hreflang="x-default" href="<%= siteUrl %><%= englishPath %>">
 
   <link rel="stylesheet" href="/css/fonts.css">
-  <link rel="stylesheet" href="/css/style.css?v=202612062">
+  <link rel="stylesheet" href="/css/style.css?v=202612081">
 
   <%
     // ---- Structured data (JSON-LD), differentiated per page ----
@@ -67,6 +67,7 @@
         : path === '/services' ? t.nav.services
         : path === '/contact' ? t.nav.contact
         : path === '/blog' ? t.nav.blog
+        : path === '/data-annotation' && t.dataAnnotation ? t.dataAnnotation.navLabel
         : path === '/legal' ? t.legal.title
         : path === '/privacy' ? t.privacy.title : null;
       if (label) breadcrumbs.push({ name: label, item: siteUrl + canonicalPath });
@@ -143,6 +144,7 @@
           { path: '/services', title: t.nav.services },
           { path: '/portfolio', title: t.studio.portfolio },
           { path: '/ai-lab', title: 'AI Lab' },
+          { path: '/data-annotation', title: t.dataAnnotation ? t.dataAnnotation.navLabel : t.nav.services },
           { path: '/blog', title: t.studio.insights },
           { path: '/about', title: t.nav.about }
         ].forEach(function(item) { %>

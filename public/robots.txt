@@ -1,0 +1,20 @@
+User-agent: *
+Allow: /
+
+# AI crawlers — authorise l'exploration pour indexation et référence
+User-agent: GPTBot
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+# Content-Signal directive — indique how content may be used
+Content-Signal: search=yes, ai-train=no
+
+Sitemap: https://thewealthywalk.com/sitemap.xml

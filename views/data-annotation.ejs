@@ -1,0 +1,297 @@
+<%- include('partials/header') %>
+
+<section class="page-hero studio-service-hero">
+  <div class="container">
+    <nav class="breadcrumbs" aria-label="<%= t.studio.breadcrumb %>">
+      <a href="<%= urlFor('/') %>"><%= t.nav.home %></a> <span>›</span> <span aria-current="page"><%= t.dataAnnotation.navLabel %></span>
+    </nav>
+    <div class="annotation-hero">
+      <span class="eyebrow"><%= t.dataAnnotation.eyebrow %></span>
+      <h1><%= t.dataAnnotation.title %></h1>
+      <p><%= t.dataAnnotation.intro %></p>
+      <div class="hero-actions">
+        <a class="btn" href="#form-client"><%= t.dataAnnotation.ctaClient %></a>
+        <a class="btn btn-outline" href="#form-annotator"><%= t.dataAnnotation.ctaAnnotator %></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="container section" aria-labelledby="tasks-title">
+  <div class="section-head">
+    <span class="label"><%= t.dataAnnotation.eyebrow %></span>
+    <h2 id="tasks-title"><%= t.dataAnnotation.tasksTitle %></h2>
+    <p><%= t.dataAnnotation.tasksIntro %></p>
+  </div>
+  <div class="services-grid">
+    <% t.dataAnnotation.tasks.forEach(function(task) { %>
+    <article class="service-card">
+      <h3><%= task.title %></h3>
+      <p><%= task.text %></p>
+    </article>
+    <% }) %>
+  </div>
+</section>
+
+<section class="container section annotation-quality" aria-labelledby="process-title">
+  <div class="tool-grid">
+    <div class="service-card">
+      <h2 id="process-title"><%= t.dataAnnotation.processTitle %></h2>
+      <p class="card-lead"><%= t.dataAnnotation.processIntro %></p>
+      <ol class="annotation-steps">
+        <% t.dataAnnotation.process.forEach(function(step) { %>
+        <li>
+          <h3><%= step.title %></h3>
+          <p><%= step.text %></p>
+        </li>
+        <% }) %>
+      </ol>
+    </div>
+    <div class="service-card">
+      <h2 id="quality-title"><%= t.dataAnnotation.qualityTitle %></h2>
+      <ul class="feature-list">
+        <% t.dataAnnotation.quality.forEach(function(item) { %><li><%= item %></li><% }) %>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="container section annotation-demo" aria-labelledby="demo-title">
+  <div class="tool-grid">
+    <div class="service-card">
+      <h2 id="demo-title"><%= t.dataAnnotation.demoTitle %></h2>
+      <p class="card-lead"><%= t.dataAnnotation.demoSubtitle %></p>
+      <div class="demo-content">
+        <audio controls>
+          <source src="/media/darija-french-demo.mp3" type="audio/mpeg">
+          Your browser does not support the audio element.
+        </audio>
+        <div class="before-after">
+          <h3><%= t.dataAnnotation.beforeAfterLabel %></h3>
+          <p>Before: original audio</p>
+          <p>After: cleaned and segmented</p>
+        </div>
+      </div>
+      <div class="output-format">
+        <h3><%= t.dataAnnotation.outputFormatLabel %></h3>
+        <p>Example <code>CSV</code> or <code>JSONL</code> with <code>segment_id</code>, <code>start_ms</code>, <code>end_ms</code>, <code>speaker</code>, <code>language</code>, <code>transcript</code>, <code>qa_status</code>.</p>
+        <pre><code>
+{ segment_id: "001", start_ms: 0, end_ms: 5000, speaker: "S1", language: "fr", transcript: "Bonjour, comment allez-vous ?", qa_status: "validated" }
+{ segment_id: "002", start_ms: 5000, end_ms: 10000, speaker: "S1", language: "dz", transcript: "Salem, ça va bien, et toi ?", qa_status: "ambiguous" }
+</code></pre>
+        <p><strong><%= t.dataAnnotation.exampleCase %></strong></p>
+      </div>
+    </div>
+    <div class="service-card">
+      <h2><%= t.dataAnnotation.agreementsBeforeTitle %></h2>
+      <ul>
+        <% t.dataAnnotation.agreementsItems.forEach(function(item) { %><li><%= item %></li><% }) %>
+      </ul>
+      <p><%= t.dataAnnotation.noCertification %></p>
+    </div>
+  </div>
+</section>
+
+<section class="container section" id="start" aria-labelledby="forms-title">
+  <div class="section-head">
+    <h2 id="forms-title"><%= t.dataAnnotation.formsTitle %></h2>
+    <p><%= t.dataAnnotation.formsIntro %></p>
+  </div>
+
+  <div class="tool-grid annotation-forms">
+    <!-- ---------- Form 1: clients looking for transcription pilot ---------- -->
+    <% if (formEnabled) { %>
+    <form id="form-client" class="contact-form annotation-form" action="<%= urlFor('/data-annotation') %>" method="POST">
+      <input type="hidden" name="form" value="client">
+      <div class="form-honeypot" aria-hidden="true">
+        <label for="c-website">Website</label>
+        <input id="c-website" name="website" type="text" tabindex="-1" autocomplete="off">
+      </div>
+      <% if (success === 'client') { %>
+      <div class="form-success" role="status"><%= t.dataAnnotation.clients.success %></div>
+      <% } %>
+      <% if (error && form === 'client') { %>
+      <div class="form-error" role="alert"><%= error %></div>
+      <% } %>
+      <h3><%= t.dataAnnotation.clients.title %></h3>
+      <p class="form-lead"><%= t.dataAnnotation.clients.intro %></p>
+
+      <div class="form-group">
+        <label for="c-task"><%= t.dataAnnotation.clients.tasksLabel %></label>
+        <select id="c-task" name="task" required>
+          <option value=""><%= t.dataAnnotation.clients.tasksPh %></option>
+          <% t.dataAnnotation.clients.taskTypes.forEach(function(item) { %>
+          <option value="<%= item.id %>"<% if (values.task === item.id) { %> selected<% } %>><%= item.label %></option>
+          <% }) %>
+        </select>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label for="c-name"><%= t.dataAnnotation.clients.name %></label>
+          <input id="c-name" name="name" type="text" required minlength="2" maxlength="120" autocomplete="name" placeholder="<%= t.dataAnnotation.clients.namePh %>" value="<%= values.name %>">
+        </div>
+        <div class="form-group">
+          <label for="c-email"><%= t.dataAnnotation.clients.email %></label>
+          <input id="c-email" name="email" type="email" required maxlength="254" autocomplete="email" placeholder="<%= t.dataAnnotation.clients.emailPh %>" value="<%= values.email %>">
+        </div>
+      </div>
+      <div class="form-group">
+        <label for="c-company"><%= t.dataAnnotation.clients.company %></label>
+        <input id="c-company" name="company" type="text" maxlength="120" autocomplete="organization" placeholder="<%= t.dataAnnotation.clients.companyPh %>" value="<%= values.company %>">
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label for="c-volume"><%= t.dataAnnotation.clients.volume %></label>
+          <input id="c-volume" name="volume" type="text" maxlength="120" placeholder="<%= t.dataAnnotation.clients.volumePh %>" value="<%= values.volume %>">
+        </div>
+        <div class="form-group">
+          <label for="c-deadline"><%= t.dataAnnotation.clients.deadline %></label>
+          <select id="c-deadline" name="deadline">
+            <option value=""><%= t.dataAnnotation.clients.deadlinePh %></option>
+            <% t.dataAnnotation.clients.deadlines.forEach(function(item) { %>
+            <option value="<%= item.id %>"<% if (values.deadline === item.id) { %> selected<% } %>><%= item.label %></option>
+            <% }) %>
+          </select>
+        </div>
+      </div>
+      <div class="form-group">
+        <label for="c-message"><%= t.dataAnnotation.clients.message %></label>
+        <textarea id="c-message" name="message" rows="5" required minlength="5" maxlength="5000" placeholder="<%= t.dataAnnotation.clients.messagePh %>"><%= values.message %></textarea>
+      </div>
+      <p class="contact-note"><%= t.dataAnnotation.privacyNote %> <a href="<%= urlFor('/privacy') %>"><%= t.privacy.title %></a></p>
+      <button type="submit" class="btn btn-block"><%= t.dataAnnotation.clients.submit %></button>
+    </form>
+    <% } else { %>
+    <div id="form-client" class="contact-form annotation-form">
+      <h3><%= t.dataAnnotation.clients.title %></h3>
+      <p class="form-lead"><%= t.dataAnnotation.clients.intro %></p>
+      <% if (error && form === 'client') { %><div class="form-error" role="alert"><%= error %></div><% } %>
+      <p><%= t.contact.form.unavailable %></p>
+      <a class="card-link" href="mailto:<%= contactEmail %><%= mailtoClient ? '?body=' + encodeURIComponent(mailtoClient + '\n\n') : '' %>"><%= t.contact.form.emailDirect %> <%= contactEmail %></a>
+    </div>
+    <% } %>
+
+    <!-- ---------- Form 2: people who want to work as annotators ---------- -->
+    <% if (formEnabled) { %>
+    <form id="form-annotator" class="contact-form annotation-form" action="<%= urlFor('/data-annotation') %>" method="POST">
+      <input type="hidden" name="form" value="annotator">
+      <div class="form-honeypot" aria-hidden="true">
+        <label for="a-website">Website</label>
+        <input id="a-website" name="website" type="text" tabindex="-1" autocomplete="off">
+      </div>
+      <% if (success === 'annotator') { %>
+      <div class="form-success" role="status"><%= t.dataAnnotation.annotators.success %></div>
+      <% } %>
+      <% if (error && form === 'annotator') { %>
+      <div class="form-error" role="alert"><%= error %></div>
+      <% } %>
+      <h3><%= t.dataAnnotation.annotators.title %></h3>
+      <p class="form-lead"><%= t.dataAnnotation.annotators.intro %></p>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label for="a-name"><%= t.dataAnnotation.annotators.name %></label>
+          <input id="a-name" name="name" type="text" required minlength="2" maxlength="120" autocomplete="name" placeholder="<%= t.dataAnnotation.annotators.namePh %>" value="<%= values.name %>">
+        </div>
+        <div class="form-group">
+          <label for="a-email"><%= t.dataAnnotation.annotators.email %></label>
+          <input id="a-email" name="email" type="email" required maxlength="254" autocomplete="email" placeholder="<%= t.dataAnnotation.annotators.emailPh %>" value="<%= values.email %>">
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label for="a-country"><%= t.dataAnnotation.annotators.country %></label>
+          <input id="a-country" name="country" type="text" maxlength="120" placeholder="<%= t.dataAnnotation.annotators.countryPh %>" value="<%= values.country %>">
+        </div>
+        <div class="form-group">
+          <label for="a-languages"><%= t.dataAnnotation.annotators.languages %></label>
+          <input id="a-languages" name="languages" type="text" required minlength="2" maxlength="300" placeholder="<%= t.dataAnnotation.annotators.languagesPh %>" value="<%= values.languages %>">
+        </div>
+      </div>
+      <div class="form-group">
+        <label for="a-experience"><%= t.dataAnnotation.annotators.experience %></label>
+        <select id="a-experience" name="experience" required>
+          <option value=""><%= t.dataAnnotation.annotators.experiencePh %></option>
+          <% t.dataAnnotation.annotators.experienceLevels.forEach(function(item) { %>
+          <option value="<%= item.id %>"<% if (values.experience === item.id) { %> selected<% } %>><%= item.label %></option>
+          <% }) %>
+        </select>
+      </div>
+      <div class="form-group">
+        <label for="a-availability"><%= t.dataAnnotation.annotators.availability %></label>
+        <select id="a-availability" name="availability" required>
+          <option value=""><%= t.dataAnnotation.annotators.availabilityPh %></option>
+          <% t.dataAnnotation.annotators.availabilityOptions.forEach(function(item) { %>
+          <option value="<%= item.id %>"<% if (values.availability === item.id) { %> selected<% } %>><%= item.label %></option>
+          <% }) %>
+        </select>
+      </div>
+      <div class="form-group">
+        <label for="a-portfolio"><%= t.dataAnnotation.annotators.portfolio %></label>
+        <input id="a-portfolio" name="portfolio" type="text" maxlength="300" placeholder="<%= t.dataAnnotation.annotators.portfolioPh %>" value="<%= values.portfolio %>">
+      </div>
+      <div class="form-group">
+        <label for="a-message"><%= t.dataAnnotation.annotators.message %></label>
+        <textarea id="a-message" name="message" rows="5" required minlength="5" maxlength="5000" placeholder="<%= t.dataAnnotation.annotators.messagePh %>"><%= values.message %></textarea>
+      </div>
+      <p class="contact-note"><%= t.dataAnnotation.privacyNote %> <a href="<%= urlFor('/privacy') %>"><%= t.privacy.title %></a></p>
+      <button type="submit" class="btn btn-block"><%= t.dataAnnotation.annotators.submit %></button>
+    </form>
+    <% } else { %>
+    <div id="form-annotator" class="contact-form annotation-form">
+      <h3><%= t.dataAnnotation.annotators.title %></h3>
+      <p class="form-lead"><%= t.dataAnnotation.annotators.intro %></p>
+      <% if (error && form === 'annotator') { %><div class="form-error" role="alert"><%= error %></div><% } %>
+      <p><%= t.contact.form.unavailable %></p>
+      <a class="card-link" href="mailto:<%= contactEmail %><%= mailtoAnnotator ? '?body=' + encodeURIComponent(mailtoAnnotator + '\n\n') : '' %>"><%= t.contact.form.emailDirect %> <%= contactEmail %></a>
+    </div>
+    <% } %>
+  </div>
+</section>
+
+<section class="container section annotation-requirements" aria-labelledby="requirements-title">
+  <div class="tool-grid">
+    <div class="service-card">
+      <h2 id="requirements-title"><%= t.dataAnnotation.annotators.requirementsTitle %></h2>
+      <ul class="feature-list">
+        <% t.dataAnnotation.annotators.requirements.forEach(function(item) { %><li><%= item %></li><% }) %>
+      </ul>
+    </div>
+    <div class="service-card">
+      <h2><%= t.dataAnnotation.annotators.poolTitle %></h2>
+      <ol class="annotation-steps">
+        <% t.dataAnnotation.annotators.poolSteps.forEach(function(step) { %>
+        <li>
+          <h3><%= step.title %></h3>
+          <p><%= step.text %></p>
+        </li>
+        <% }) %>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section class="container section" aria-labelledby="faq-title">
+  <div class="section-head">
+    <span class="label"><%= t.dataAnnotation.eyebrow %></span>
+    <h2 id="faq-title"><%= t.dataAnnotation.faqTitle %></h2>
+  </div>
+  <div class="faq-list">
+    <% t.dataAnnotation.faq.forEach(function(item) {
+    <details class="faq-item">
+      <summary><%= item.q %></summary>
+      <p><%= item.a %></p>
+    </details>
+    }) %>
+  </div>
+</section>
+
+<section class="cta-band">
+  <div class="container">
+    <h2><%= t.dataAnnotation.cta.title %></h2>
+    <p><%= t.dataAnnotation.cta.sub %></p>
+    <a href="#form-client" class="btn"><%= t.dataAnnotation.cta.btn %></a>
+  </div>
+</section>
+
+<%- include('partials/footer') %>

@@ -32,6 +32,11 @@ app.use(cors());
 app.use(cookieParser());
 app.use(morgan('dev'));
 
+// Resolve the real client IP when running behind a local reverse proxy
+// (nginx/apache on loopback or private ranges) — used by the rate limiter.
+// Direct exposure is unaffected: peers are public, so req.ip stays the client.
+app.set('trust proxy', ['loopback', 'linklocal', 'uniquelocal']);
+
 // 🌐 Host & URL normalization (SEO: one canonical URL per page)
 // 1) www -> apex (301)
 app.use((req, res, next) => {
@@ -63,15 +68,16 @@ app.use('/', require('./routes/index'));
 app.use('/about', require('./routes/about'));
 app.use('/', require('./routes/services'));
 app.use('/contact', require('./routes/contact'));
+app.use('/', require('./routes/data-annotation'));
 app.use('/blog', require('./routes/blog'));
 app.use('/', require('./routes/legal'));
 
 // 🤖 SEO
-const PAGES = ['/', '/about', '/services', '/contact', '/website-audit', '/ai-lab', '/portfolio', '/project-brief', '/blog', '/legal', '/privacy'];
+const PAGES = ['/', '/about', '/services', '/contact', '/website-audit', '/ai-lab', '/portfolio', '/project-brief', '/blog', '/legal', '/privacy', '/data-annotation'];
 
 app.get('/robots.txt', (req, res) => {
   res.type('text/plain').send(
-    'User-agent: *\nAllow: /\nDisallow: /api/\n\nSitemap: ' + SITE_URL + '/sitemap.xml\n'
+    'User-agent: *\nAllow: /\n\nContent-Signal: search=yes, ai-train=no\n\nSitemap: ' + SITE_URL + '/sitemap.xml\n'
   );
 });
 
@@ -111,6 +117,20 @@ app.get('/sitemap.xml', (req, res) => {
 
 app.get('/api/health', (req, res) => {
   res.json({ status: 'ok', uptime: Math.round(process.uptime()), db: mongoose.connection.readyState === 1 });
+});
+
+// MCP Server Card (SEP-1649)
+app.get('/api/mcp', (req, res) => {
+  res.type('application/json').send(require('fs').readFileSync('/.well-known/mcp/server-card.json', 'utf8'));
+});
+
+app.get('/markdown', (req, res) => {
+  const markdown = '# The Wealthy Walk\n\nPremium digital services studio: AI automation, short-form video, high-converting websites and data operations.\n\n## Services\n- AI Automation\n- Creative Production\n- Web Development\n- Data Operations\n\n## Contact\nEmail: hello@thewealthywalk.com\n';
+  if (req.accepts('text/markdown')) {
+    res.type('text/markdown').send(markdown);
+  } else {
+    res.type('text/html').send('<h1>The Wealthy Walk</h1><p>Premium digital services studio</p>');
+  }
 });
 
 // 🧹 Legacy WordPress URLs (old indexed pages) -> 301 home

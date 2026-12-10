@@ -1,10 +1,10 @@
 <%- include('partials/header') %>
-
+ 
 <section class="hero studio-hero showreel-hero">
   <div class="container studio-hero-layout">
     <div>
       <p class="studio-slogan"><%= t.home.slogan %></p>
-      <h1><%= t.home.titleA %> <span class="accent"><%= t.home.titleAccent %></span></h1>
+      <h1><%= t.home.titleA %></h1>
       <p class="hero-sub"><%= t.home.sub %></p>
       <div class="hero-actions">
         <a href="<%= urlFor('/contact?service=video') %>" class="btn"><%= t.home.ctaPrimary %></a>
@@ -14,16 +14,54 @@
     <%- include('partials/video-sample') %>
   </div>
 </section>
-
-<%- include('partials/gig-showcase') %>
-
+ 
+<!-- Proof section: 150 videos delivered to Fiverr client -->
+<section class="container section proof-section">
+  <div class="section-head">
+    <h2><%= t.videoDemo.proofTitle %></h2>
+  </div>
+  <div class="tool-grid">
+    <ul class="proof-list">
+      <% t.videoDemo.proofBullets.forEach(function( bullet, i ) { %>
+      <li>
+        <% if (i === t.videoDemo.proofBullets.length - 1) { %>
+        <a href="<%= urlFor('/contact?service=video') %>" class="proof-link"><%= bullet %></a>
+        <% } else { %>
+        <%= bullet %>
+        <% } %>
+      </li>
+      <% }) %>
+    </ul>
+    <p class="proof-note"><%= t.videoDemo.noViralityClaims %></p>
+  </div>
+</section>
+ 
+<section class="container section data-annotation-hero">
+  <div class="section-head">
+    <h2><%= t.home.dataAnnotationTitle %></h2>
+    <p><%= t.home.dataAnnotationSub %></p>
+  </div>
+  <div class="tool-grid">
+    <div class="service-card">
+      <h3><%= t.dataAnnotation.ctaClient %></h3>
+      <p><%= t.dataAnnotation.clients.intro %></p>
+      <a href="#form-client" class="btn btn-block"><%= t.dataAnnotation.ctaClient %></a>
+    </div>
+    <div class="service-card">
+      <h3><%= t.dataAnnotation.ctaAnnotator %></h3>
+      <p><%= t.dataAnnotation.annotators.intro %></p>
+      <a href="#form-annotator" class="btn btn-block"><%= t.dataAnnotation.ctaAnnotator %></a>
+    </div>
+  </div>
+</section>
+ 
 <section id="services" class="container section">
   <div class="section-head">
     <h2><%= t.studio.servicesOther %></h2>
   </div>
   <%- include('partials/service-cards', { showFeatures: false, excludeVideo: true }) %>
 </section>
-
+ 
 <section class="container section video-workflow" aria-labelledby="workflow-title">
   <div class="section-head">
     <h2 id="workflow-title"><%= t.videoMarketing.processTitle %></h2>
@@ -38,7 +76,7 @@
     <% }) %>
   </ol>
 </section>
-
+ 
 <section id="work" class="container section">
   <div class="showreel-links tool-grid">
     <article>
@@ -53,7 +91,7 @@
     </article>
   </div>
 </section>
-
+ 
 <section class="container section">
   <div class="section-head">
     <h2><%= t.home.blogCta.title %></h2>
@@ -77,7 +115,7 @@
     <a href="<%= urlFor('/blog') %>" class="btn btn-outline"><%= t.home.blogCta.btn %></a>
   </div>
 </section>
-
+ 
 <section class="cta-band">
   <div class="container">
     <h2><%= t.videoSample.finalTitle %></h2>
@@ -85,5 +123,5 @@
     <a href="<%= urlFor('/contact?service=video') %>" class="btn"><%= t.home.ctaPrimary %></a>
   </div>
 </section>
-
-<%- include('partials/footer') %>
+ 
+<%- include('partials/footer') %>
