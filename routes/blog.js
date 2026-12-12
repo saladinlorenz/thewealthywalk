@@ -5,7 +5,11 @@ const articleServices = {
   'ai-automation-save-10-hours': 'automation',
   'short-form-video-strategy': 'video',
   'how-to-plan-batch-short-videos': 'video',
-  'website-that-converts': 'web'
+  'website-that-converts': 'web',
+  'darija-french-transcription-sample': 'data',
+  'darija-french-code-switching': 'data',
+  'scope-paid-transcription-pilot': 'data',
+  'transcription-qa-checklist': 'data'
 };
 
 // GET /blog — article list
@@ -17,6 +21,7 @@ router.get('/', (req, res) => {
 });
 
 // GET /blog/:slug — single article
+router.get('/150-video-quote-batch', (req, res) => res.redirect(301, res.locals.serviceUrl('video')));
 router.get('/:slug', (req, res, next) => {
   const article = req.t.blog.articles.find(a => a.slug === req.params.slug);
   if (!article) return next();

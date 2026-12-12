@@ -24,15 +24,18 @@
     });
   }
 
-  var videoFields = document.querySelector('[data-video-fields]');
-  if (videoFields) {
-    var videoServiceSelect = videoFields.form.elements.service;
-    function toggleVideoFields() {
-      videoFields.hidden = videoServiceSelect.value !== 'video';
-      videoFields.disabled = videoFields.hidden;
+  var projectGroups = document.querySelectorAll('[data-service-fields]');
+  if (projectGroups.length) {
+    var projectServiceSelect = projectGroups[0].form.elements.service;
+    function toggleProjectFields() {
+      projectGroups.forEach(function (group) {
+        group.hidden = projectServiceSelect.value !== group.dataset.serviceFields;
+        group.disabled = group.hidden;
+      });
     }
-    videoServiceSelect.addEventListener('change', toggleVideoFields);
-    toggleVideoFields();
+    projectServiceSelect.addEventListener('change', toggleProjectFields);
+    window.addEventListener('pageshow', toggleProjectFields);
+    toggleProjectFields();
   }
 
   // ---------- Analytics consent (Google Analytics 4 + Consent Mode v2) ----------

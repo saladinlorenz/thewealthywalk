@@ -1,0 +1,57 @@
+<%- include('partials/header') %>
+
+<section class="page-hero studio-service-hero">
+  <div class="container">
+    <h1><%= t.siteOrganization.joinMeta.title %></h1>
+    <p><%= t.annotatorNetwork.intro %></p>
+    <p><%= t.annotatorNetwork.notice %></p>
+  </div>
+</section>
+
+<section class="container section contact-layout">
+  <div class="contact-form">
+    <h2><%= t.annotatorNetwork.formTitle %></h2>
+    <% if (sent) { %>
+    <p class="form-success" role="status"><%= t.annotatorNetwork.success %></p>
+    <% } else if (formEnabled) { %>
+    <% if (error) { %><p class="form-error" role="alert"><%= error %></p><% } %>
+    <form method="post" action="<%= urlFor('/join-annotator-network') %>">
+      <% Object.entries(t.annotatorNetwork.fields).forEach(function([field, label]) { %>
+      <div class="form-group">
+        <label for="annotator-<%= field %>"><%= label[0] %><%= required.includes(field) ? ' *' : '' %></label>
+        <% if (field === 'experience') { %>
+        <textarea id="annotator-<%= field %>" name="<%= field %>" maxlength="<%= lengths[field] %>" rows="4" placeholder="<%= label[1] %>"><%= values[field] %></textarea>
+        <% } else { %>
+        <input id="annotator-<%= field %>" name="<%= field %>" type="<%= field === 'email' ? 'email' : field === 'portfolio' ? 'url' : 'text' %>" maxlength="<%= lengths[field] %>" placeholder="<%= label[1] %>" value="<%= values[field] %>"<% if (required.includes(field)) { %> required minlength="2"<% } %>>
+        <% } %>
+      </div>
+      <% }) %>
+
+      <fieldset class="contact-video-fields">
+        <legend><%= t.annotatorNetwork.tasksTitle %></legend>
+        <% Object.entries(t.annotatorNetwork.tasks).forEach(function([id, label]) { %>
+        <div>
+          <label><input type="checkbox" name="task" value="<%= id %>"<% if (tasks.includes(id)) { %> checked<% } %>> <%= label %></label>
+        </div>
+        <% }) %>
+      </fieldset>
+      <p class="contact-note"><%= t.annotatorNetwork.privacy %> <a href="<%= urlFor('/privacy') %>"><%= t.privacy.title %></a></p>
+      <p class="contact-note"><label><input name="consent" type="checkbox" value="yes" required<% if (consent) { %> checked<% } %>> <%= t.annotatorNetwork.consent %></label></p>
+      <button class="btn btn-block" type="submit"><%= t.annotatorNetwork.formTitle %></button>
+    </form>
+    <% } else { %>
+    <p><%= t.annotatorNetwork.unavailable %></p>
+    <a class="card-link" href="mailto:<%= contactEmail %>"><%= t.contact.form.emailDirect %> <%= contactEmail %></a>
+    <% } %>
+  </div>
+  <aside class="contact-info">
+    <div class="info-card">
+      <h2><%= t.annotatorNetwork.stepsTitle %></h2>
+      <ol class="feature-list">
+        <% t.annotatorNetwork.steps.forEach(function(step) { %><li><%= step %></li><% }) %>
+      </ol>
+    </div>
+  </aside>
+</section>
+
+<%- include('partials/footer') %>

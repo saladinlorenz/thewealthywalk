@@ -19,11 +19,13 @@
   </div>
 </section>
 
+<%- include('partials/annotation-spotlight') %>
+
 <section class="container section" aria-labelledby="other-services-title">
   <div class="section-head">
     <h2 id="other-services-title"><%= t.studio.servicesOther %></h2>
   </div>
-  <%- include('partials/service-cards', { showFeatures: true, excludeVideo: true }) %>
+  <%- include('partials/service-cards', { showFeatures: true, serviceIds: ['web', 'automation'] }) %>
 </section>
 
 <section class="container price-panel">

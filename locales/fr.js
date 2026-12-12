@@ -24,9 +24,8 @@ module.exports = {
         "Décrivez votre projet de site, de contenu, de données ou d’automatisation à The Wealthy Walk."
     },
     dataAnnotation: {
-      title: "Services d’annotation de données pour équipes IA",
-      description:
-        "Annotation image, texte, audio et vidéo, transcription et évaluation de LLM — cadré, annoté et contrôlé. Recrutez des annotateurs ou postulez pour annoter."
+      title: "Annotation de données IA et transcription",
+      description: "Portfolio d’annotation et de transcription. Découvrez un exemple fictif de classification en français et en darija algérienne, les règles appliquées et les exports CSV et JSONL."
     },
     blog: {
       title: "Blog",
@@ -150,30 +149,25 @@ module.exports = {
       },
       // Semaine 1 articles
       {
-        slug: "150-video-quote-batch",
-        title: "Comment nous avons livré un lot de 150 vidéos de citations",
-        date: "2026-12-10",
-        readTime: "6",
-        category: "Production de vidéos",
-        excerpt: "Étude de cas : livraison de 150 vidéos citations pour un client Fiverr, avec 10 vidéos offertes et une note 5 étoiles.",
-        body: [
-          { h: "Ce que le client a fourni", p: "Un fichier Excel avec des citations et des astuces, nécessitant des vidéos verticales pour TikTok et Reels." },
-          { h: "Processus de validation des styles", p: "Nous avons convenu des styles visuels à l'aide d'un échantillon représentatif avant la production complète." },
-          { h: "Organisation des exports", p: "Les fichiers étaient numérotés pour correspondre aux lignes du tableau : 023 → 023_boundaries.mp4." },
-          { h: "Livraison et résultat", p: "Tous les 160 vidéos (150 + 10 offertes) ont été livrées et le client a laissé une note 5 étoiles." }
-        ]
-      },
-      {
         slug: "darija-french-transcription-sample",
-        title: "Exemple de transcription arabe algérienne–française",
+        title: "Conventions de transcription en darija algérienne et en français",
         date: "2026-12-10",
         readTime: "5",
         category: "Annotation de données",
-        excerpt: "Une démonstration commentée de transcription darija–française avec le fichier de sortie CSV/JSONL, montrant comment le code-switching est géré.",
+        excerpt: "Exemples fictifs de conventions pour conserver les mots prononcés, les changements de langue et les passages difficiles à vérifier.",
         body: [
-          { h: "Commentaire de démo", p: "Enregistrement de 60 à 90 secondes de dialogue original darija–français avec accord des personnes, démontrant comment le passage de langue est marqué selon les règles convenues." },
-          { h: "Format de sortie", p: "CSV avec les champs segment_id, start_ms, end_ms, speaker, language, transcript, qa_status." },
-          { h: "Exemple de cas", p: "Un passage bascule du français à la darija ; le marquage suit la règle convenue au lieu de deviner." }
+          {
+            "h": "Séparer transcription et normalisation",
+            "p": "Si le projet demande un verbatim, conservez les mots et la langue utilisés. Une traduction ou une normalisation peut être livrée dans un champ séparé si la consigne le prévoit."
+          },
+          {
+            "h": "Identifier les changements de langue",
+            "p": "Dans un énoncé mixte, gardez la formulation originale. Convenez avec le client de signaler le changement par segment ou de conserver un seul champ pour l’énoncé."
+          },
+          {
+            "h": "Marquer ce qui reste incertain",
+            "p": "Suivez la notation du projet pour un passage inaudible ou un locuteur incertain. Vérifiez ensuite les horodatages, les identifiants et la cohérence des marqueurs."
+          }
         ]
       },
       // Semaine 2 articles
@@ -258,8 +252,9 @@ module.exports = {
           { h: "Cas ambiguës", p: "Signaler tout passage où le changement de langue n'est pas clair et suivre la règle convenue." }
         ]
       }
-    ],
-    studio: {
+    ]
+  },
+  studio: {
       menu: "Menu",
       breadcrumb: "Fil d’Ariane",
       skip: "Aller au contenu",
@@ -322,835 +317,858 @@ module.exports = {
         [
           "Site vitrine avec formulaire de devis",
           "Refonte d’un parcours de conversion",
-          "Tableau de bord ou application métier"
+          "Page de présentation avec formulaire de contact"
         ],
         [
           "Extraction de données depuis des documents",
           "Annotation de textes ou d’images",
           "Contrôle qualité d’un jeu de données"
         ]
-      ],
-      offers: {
-        automation: [
-          {
-            name: "Automatiser une tâche récurrente",
-            description: "Un processus identifié, de son déclenchement jusqu’au résultat dans votre outil.",
-            input: "Un exemple de tâche, sa fréquence et les outils utilisés.",
-            output: "Un workflow documenté, des essais et une procédure de reprise en cas d’erreur."
-          },
-          {
-            name: "Assistant interne",
-            description: "Un assistant pour retrouver des informations ou préparer une réponse.",
-            input: "Des exemples de questions et les documents que l’équipe peut consulter.",
-            output: "Un prototype, un jeu de tests et des consignes de prise en main."
-          }
-        ],
-        video: [
-          {
-            name: "Série de vidéos courtes",
-            description: "Des vidéos conçues pour une campagne ou une série éditoriale.",
-            input: "Votre offre, le public cible, vos visuels et des exemples de ton.",
-            output: "Des scripts, des montages sous-titrés et des fichiers prêts à publier dans les formats convenus."
-          },
-          {
-            name: "Déclinaisons d’une publicité",
-            description: "Plusieurs versions d’un message pour tester l’accroche ou le format.",
-            input: "Le message, les images disponibles et les plateformes visées.",
-            output: "Des variantes identifiées par angle et par format, prêtes à comparer."
-          }
-        ],
-        web: [
-          {
-            name: "Site vitrine et devis",
-            description: "Présentez vos services et guidez le visiteur vers une demande de devis.",
-            input: "Vos offres, vos contenus existants et l’adresse qui recevra les demandes.",
-            output: "Un site adapté au mobile, un formulaire testé et les réglages de référencement convenus."
-          },
-          {
-            name: "Refonte d’un site existant",
-            description: "Améliorez une page ou un parcours déjà en ligne.",
-            input: "L’adresse du site et un problème à résoudre, comme un formulaire peu utilisé.",
-            output: "Un parcours révisé, des vérifications sur mobile et une liste des changements livrés."
-          }
-        ],
-        data: [
-          {
-            name: "Contrôle qualité d’un fichier",
-            description: "Repérez les lignes incomplètes, les doublons et les formats incohérents.",
-            input: "Un échantillon anonymisé, les champs obligatoires et un exemple de format attendu.",
-            output: "Un fichier traité, un relevé des anomalies et les règles utilisées."
-          },
-          {
-            name: "Extraction et structuration",
-            description: "Transformez des documents ou des notes en données prêtes à exploiter.",
-            input: "Des échantillons anonymisés et la liste des champs à extraire.",
-            output: "Un tableau structuré avec les valeurs incertaines signalées pour vérification."
-          }
-        ]
+      ]
+  },
+  offers: {
+    automation: [
+      {
+        name: "Automatiser une tâche récurrente",
+        description: "Un processus identifié, de son déclenchement jusqu’au résultat dans votre outil.",
+        input: "Un exemple de tâche, sa fréquence et les outils utilisés.",
+        output: "Un workflow documenté, des essais et une procédure de reprise en cas d’erreur."
       },
-      videoSample: {
-        label: "Démo du studio",
-        name: "Vidéo produit verticale",
-        caption: "Exemple fictif · 14 s · sans son",
-        fallback: "Ouvrir la vidéo",
-        intro: "Comment montrer en quelques secondes l’intérêt d’un outil de suivi des demandes ? Cette démo créée par le studio montre une accroche, une interface animée et une conclusion lisible sur mobile.",
-        transcriptLabel: "Lire le contenu de la vidéo",
-        transcript: "Les demandes se dispersent. Trois demandes arrivent par e-mail, formulaire et message. Elles sont regroupées dans un tableau qui distingue les demandes à traiter, les demandes en cours et celles qui sont terminées. Une carte change de colonne pour montrer la prochaine étape.",
-        watch: "Voir une démo vidéo",
-        workText: "Découvrez une vidéo produit fictive et le parcours de devis que nous avons construit pour notre site.",
-        workLink: "Voir les réalisations",
-        finalTitle: "Quel type de vidéos voulez-vous produire ?",
-        finalText: "Partagez vos plateformes, la cadence souhaitée et un exemple de vos sources. Nous vous proposerons un périmètre de production et un rythme de livraison."
-      },
-      gigShowcase: {
-        title: "Une planche Excel. Des vidéos prêtes à publier.",
-        intro: "Le showcase de notre service de création de vidéos : vous envoyez un fichier, vous recevez des vidéos verticales finies pour YouTube Shorts, Reels et TikTok — style, musique, logo et filigrane compris.",
-        proof: "Noté 5,0 sur 5 · 16 avis clients · États-Unis, Allemagne, France",
-        cta: "Décrire mon projet",
-        samplesCta: "Demander des exemples",
-        fiverr: "Aussi disponible sur Fiverr",
-        fiverrNote: "avis et commandes du service de création de vidéos",
-        fallback: "Ouvrir la vidéo",
-        aria: "Showreel du service de création de vidéos · 1 min 4 · sans son · textes en anglais",
-        transcriptLabel: "Lire le contenu de la vidéo",
-        transcript: "Vidéo sans piste audio, textes affichés à l’écran en anglais. « One spreadsheet. One row = one finished video. » Un tableau Excel se remplit : chaque ligne devient une vidéo verticale affichée sur un téléphone, prête à publier. « You choose the look. » Huit styles visuels sont proposés — Rose, Cinematic, Modern, Parchment, Twilight, Editorial, Notebook — ainsi qu’un style personnalisé sur demande, avec le choix de votre musique, de vos rushes et de votre logo. « Made for TikTok, Reels & Shorts. » Format vertical 9:16 prêt à publier, texte grand et lisible, logo ou filigrane à la demande. « Viral, unique content for your social media. » Sept jours de vidéos prêtes à publier, puis « You just hit post. » La séquence finale affiche une note de 5,0 sur 16 avis de clients en Allemagne, aux États-Unis et en France, avant un appel à envoyer son fichier au vendeur sur Fiverr."
-      },
-      videoBrief: {
-        request: "Votre demande",
-        quote: "Discuter d’un projet",
-        samples: "Recevoir des exemples disponibles",
-        format: "Format envisagé",
-        cadence: "Rythme souhaité",
-        choose: "À définir",
-        cadences: {
-          once: "Campagne ponctuelle",
-          recurring: "Production récurrente"
-        }
-      },
-      videoMarketing: {
-        meta: {
-          title: "Production de vidéos courtes en volume",
-          description: "Production en série de vidéos verticales pour TikTok, YouTube Shorts et Instagram Reels. Scripts, montage, sous-titres et livraisons par lots sur devis."
-        },
-        intro: "Nous produisons vos vidéos courtes en volume pour TikTok, YouTube Shorts et Instagram Reels. Qu’il s’agisse d’alimenter un calendrier éditorial, de décliner des campagnes ou d’exploiter une bibliothèque de contenus, nous cadrons les formats et livrons par lots.",
-        homeIntro: "Confiez au studio la production récurrente de vos vidéos verticales. Nous définissons avec vous les séries à produire, les sources à exploiter et le rythme de livraison.",
-        homeAction: "Découvrir la production vidéo",
-        quote: "Parler de votre projet vidéo",
-        deliverablesTitle: "Ce que comprend la production",
-        deliverablesIntro: "Le devis précise les étapes confiées au studio, le niveau de montage et les formats à livrer pour chaque canal.",
-        deliverables: [
-          {
-            title: "Sujets, scripts et accroches",
-            text: "À partir du brief, nous répartissons les sujets par série. Chaque vidéo se concentre sur une question, une démonstration ou un message. Le script indique l’accroche, la progression et l’action attendue."
-          },
-          {
-            title: "Montage vertical et sous-titres",
-            text: "Nous sélectionnons les passages utiles, travaillons le rythme et préparons les textes à l’écran. Le cadrage et les sous-titres sont vérifiés en lecture mobile, avec des marges pour les interfaces des plateformes."
-          },
-          {
-            title: "Exports et suivi des versions",
-            text: "Les fichiers sont organisés par série, campagne ou canal. La livraison peut comprendre une version commune et des déclinaisons, avec des noms qui permettent d’identifier la bonne version rapidement."
-          }
-        ],
-        useTitle: "Des contenus qui se prêtent à la production en série",
-        uses: [
-          {
-            title: "Vidéos produit",
-            text: "Présentez une fonctionnalité, une démonstration ou un usage concret en un clip vertical.",
-            id: "product"
-          },
-          {
-            title: "Extraits de podcasts",
-            text: "Sélectionnez des passages qui se comprennent seuls, avec recadrage vertical et sous-titres.",
-            id: "podcast"
-          },
-          {
-            title: "Vidéos sans visage",
-            text: "Combinez captures d’écran, texte animé et visuels adaptés au sujet, avec une voix off si elle est prévue au devis.",
-            id: "faceless"
-          },
-          {
-            title: "Citations animées",
-            text: "Mettez en mouvement une phrase issue d’une interview, d’un témoignage autorisé ou d’un texte fourni.",
-            id: "quotes"
-          },
-          {
-            title: "Contenus motivationnels",
-            text: "Structurez une courte séquence autour d’une idée, d’un récit ou d’un message à retenir.",
-            id: "motivation"
-          },
-          {
-            title: "Vidéos pédagogiques",
-            text: "Expliquez une étape, un concept ou un geste à l’aide de courts exemples visuels.",
-            id: "education"
-          }
-        ],
-        processTitle: "Comment nous organisons un projet en volume",
-        processIntro: "Une validation en amont permet de réutiliser les mêmes standards tout au long de la production et de limiter les reprises.",
-        process: [
-          {
-            title: "Cadrer le brief",
-            text: "Indiquez l’objectif, le public, les plateformes et le rythme de publication souhaité. Nous examinons un échantillon de vos sources, les droits d’utilisation et les éléments de marque disponibles."
-          },
-          {
-            title: "Valider les premières vidéos",
-            text: "Sur un lot représentatif, nous convenons avec vous du ton, du cadrage, du traitement des sous-titres et du circuit de retours. Cette référence guide le reste du montage."
-          },
-          {
-            title: "Produire puis livrer par lots",
-            text: "Les vidéos sont produites selon les priorités convenues. Nous regroupons les retours par livraison et vérifions notamment la lisibilité, l’audio et le bon export avant la remise."
-          }
-        ],
-        faqTitle: "Questions sur la production de vidéos en volume",
-        faq: [
-          {
-            q: "Qu’est-ce qui détermine le prix et le calendrier ?",
-            a: "Le devis prend en compte le volume, l’état des sources, l’écriture, la voix off éventuelle, la complexité du montage et les versions par canal. Nous convenons des dates et du nombre de validations avant le lancement."
-          },
-          {
-            q: "Puis-je utiliser mes podcasts, webinaires ou vidéos existantes ?",
-            a: "Oui, si vous disposez des droits d’utilisation nécessaires. Partagez un échantillon représentatif ou des extraits déjà repérés pour que nous puissions évaluer les formats à produire."
-          },
-          {
-            q: "Les contenus sont-ils adaptés à TikTok, Shorts et Reels ?",
-            a: "Nous convenons des canaux à servir et préparons l’export vertical et le placement des sous-titres en conséquence. Les variantes d’accroche, de durée ou d’appel à l’action entrent dans le périmètre convenu."
-          },
-          {
-            q: "Qui publie les vidéos ?",
-            a: "La prestation couvre la production des fichiers définis au devis. Vous pouvez les publier depuis vos comptes. Mentionnez les besoins de planification ou de publication dans le brief pour en discuter séparément."
-          }
-        ],
-        resources: "Guides sur la création de vidéos courtes",
-        closingTitle: "Préparons votre série de vidéos",
-        closingText: "Envoyez le type de contenu, les plateformes visées et le rythme souhaité. Si vous avez déjà des vidéos sources, joignez un lien vers un exemple.",
-        sampleRequest: "Demander des exemples",
-        sampleNote: "Indiquez le format et le style recherchés. Nous pourrons vous orienter vers les exemples disponibles qui correspondent à votre brief.",
-        productionModesTitle: "Une production adaptée à votre organisation",
-        productionModes: [
-          {
-            title: "Pour les marques et les créateurs",
-            text: "Précisez le rythme de publication et vos sources. Nous pouvons cadrer une campagne ponctuelle ou une production régulière, avec la cadence et les livraisons définies au devis."
-          },
-          {
-            title: "Pour les agences",
-            text: "Indiquez si vos contenus doivent suivre la charte d’un client ou être remis en marque blanche. Le devis précise les règles de validation et les modalités de remise."
-          }
-        ]
-      },
-      dataDemo: {
-        title: "Contrôle qualité de données",
-        intro: "Essayez les contrôles sur un jeu de données fictif. Repérez les adresses manquantes, les doublons et les formats invalides.",
-        start: "Vérifier les lignes",
-        reset: "Réinitialiser",
-        issues: "Afficher les anomalies",
-        row: "Ligne",
-        name: "Nom",
-        email: "E-mail",
-        status: "État",
-        pending: "À vérifier",
-        valid: "Valide",
-        missing: "E-mail manquant",
-        duplicate: "Doublon",
-        invalid: "Format invalide",
-        result: "{issues} lignes à vérifier sur {total}.",
-        contact: "Demander un contrôle qualité"
-      },
-      dataAnnotation: {
-        navLabel: "Annotation de données",
-        eyebrow: "Annotation de données",
-        title: "L’annotation humaine pour les équipes IA.",
-        intro: "Nous cadrons votre tâche de labellisation, constituons une équipe d’annotateurs autour et contrôlons chaque lot — image, texte, audio, vidéo et évaluation de sorties de LLM.",
-        ctaClient: "Je cherche des annotateurs",
-        ctaAnnotator: "Je veux annoter",
-        tasksTitle: "Ce que nous annotons",
-        tasksIntro: "Une seule tâche ou un pipeline mixte — guidelines, annotateurs et revue sont organisés selon ce dont votre modèle a besoin.",
-        tasks: [
-          {
-            title: "Annotation d’images",
-            text: "Bounding boxes, polygones, masques de segmentation, points clés et classification multi-label pour les modèles de détection et de segmentation."
-          },
-          {
-            title: "Texte et NER",
-            text: "Étiquetage d’intention, de sentiment, de sujet et d’entités, avec des exemples pour les cas que vos guidelines ne couvrent pas encore."
-          },
-          {
-            title: "Audio et transcription",
-            text: "Transcription verbatim, diarisation des locuteurs, horodatage et étiquetage d’événements audio."
-          },
-          {
-            title: "Vidéo et étiquetage d’images",
-            text: "Suivi image par image, étiquettes d’actions et d’événements pour la reconnaissance et les systèmes autonomes."
-          },
-          {
-            title: "Évaluation de LLM et RLHF",
-            text: "Notes de préférence, comparaisons par paires, scoring selon une grille et retours de red team pour évaluer et aligner les modèles."
-          },
-          {
-            title: "Collecte de données",
-            text: "Collecte ciblée et catégorisation lorsque votre modèle a besoin d’exemples que vous n’avez pas encore."
-          }
-        ],
-        processTitle: "Déroulement d’un projet",
-        processIntro: "Les mêmes quatre étapes, que vous ayez besoin de 500 lignes ou d’un pipeline mensuel récurrent.",
-        process: [
-          {
-            title: "1. Cadrage et guidelines",
-            text: "Nous transformons votre tâche en guidelines écrites : étiquettes, cas limites, exemples et format de livraison."
-          },
-          {
-            title: "2. Jeu de référence et calibration",
-            text: "Un premier lot est annoté puis comparé à vos réponses de référence. Nous ajustons les guidelines jusqu’à obtenir un accord stable."
-          },
-          {
-            title: "3. Production et revue",
-            text: "Les annotateurs travaillent par lots. Chaque lot passe une seconde revue, et les désaccords sont escaladés au lieu d’être devinés."
-          },
-          {
-            title: "4. Livraison et rapport",
-            text: "Vous recevez le jeu de données au format attendu, un rapport d’anomalies avec les lignes incertaines signalées et les taux d’accord du lot."
-          }
-        ],
-        qualityTitle: "Inclus dans chaque livraison",
-        quality: [
-          "Guidelines écrites avec exemples",
-          "Jeux de référence et suivi de l’accord par lot",
-          "Seconde revue sur chaque lot",
-          "Lignes incertaines signalées plutôt que devinées",
-          "NDA et traitement confidentiel sur demande",
-          "Livraison au format attendu par votre pipeline"
-        ],
-        formsTitle: "Deux façons de démarrer",
-        formsIntro: "Les clients utilisent le premier formulaire, les annotateurs le second. Les deux arrivent directement au studio.",
-        privacyNote: "Vos coordonnées servent uniquement à répondre à votre demande.",
-        demoTitle: "Transcription arabe algérienne et française pour jeux de données IA.",
-        demoSubtitle: "Commencez par un petit pilote payant. Nous convenons des règles de transcription, du format des segments et des contrôles de qualité avant d’évoluer vers un lot plus grand.",
-        beforeAfterLabel: "Extrait avant/après",
-        outputFormatLabel: "Format de sortie (CSV / JSONL fictif)",
-        exampleCase: "Exemple de cas : un passage bascule du français à la darija ; le marquage suit la règle convenue au lieu de deviner.",
-        agreementsBeforeTitle: "Ce qui sera convenu avant tout transfert :",
-        agreementsItems: [
-          "Accès aux données et confidentialité",
-          "Canal de transfert et méthode",
-          "Durée de conservation des données",
-          "Format de livraison"
-        ],
-        noCertification: "Pas de certification ni de taux de précision non mesuré promis",
-        clients: {
-          title: "Vous cherchez des annotateurs ?",
-          intro: "Décrivez la tâche. Nous répondons avec un périmètre, un calendrier et un prix — généralement sous un jour ouvré.",
-          company: "Entreprise",
-          companyPh: "Votre entreprise ou équipe",
-          name: "Nom *",
-          namePh: "Votre nom",
-          email: "E-mail *",
-          emailPh: "vous@entreprise.com",
-          tasksLabel: "Type de tâche *",
-          tasksPh: "Choisissez une tâche",
-          volume: "Volume estimé",
-          volumePh: "ex. 5 000 images par mois",
-          deadline: "Échéance",
-          deadlinePh: "Choisissez une échéance",
-          message: "Détails du projet *",
-          messagePh: "Type de données, guidelines existantes, format de livraison, langues…",
-          submit: "Demander des annotateurs",
-          success: "Merci — votre demande est bien arrivée. Nous répondons avec un périmètre, un calendrier et un prix.",
-          taskTypes: [
-            { id: "image", label: "Annotation d’images" },
-            { id: "text", label: "Classification de texte / NER" },
-            { id: "audio", label: "Étiquetage audio / transcription" },
-            { id: "video", label: "Annotation vidéo" },
-            { id: "llm", label: "Évaluation de LLM / RLHF" },
-            { id: "collection", label: "Collecte de données" },
-            { id: "other", label: "Autre / pipeline mixte" }
-          ],
-          deadlines: [
-            { id: "asap", label: "Dès que possible" },
-            { id: "month", label: "Sous un mois" },
-            { id: "quarter", label: "Ce trimestre" },
-            { id: "exploring", label: "Je suis encore en réflexion" }
-          ]
-        },
-        annotators: {
-          title: "Vous voulez travailler comme annotateur ?",
-          intro: "Rejoignez le pool. Nous vous contactons quand un projet correspond à vos langues et à votre expérience — rémunération à la pièce livrée.",
-          name: "Nom *",
-          namePh: "Votre nom",
-          email: "E-mail *",
-          emailPh: "vous@exemple.com",
-          country: "Pays ou fuseau horaire",
-          countryPh: "ex. Maroc (UTC+1)",
-          languages: "Langues dans lesquelles vous pouvez annoter *",
-          languagesPh: "ex. français, anglais, arabe",
-          experience: "Expérience en annotation *",
-          experiencePh: "Choisissez votre niveau",
-          availability: "Disponibilité *",
-          availabilityPh: "Choisissez votre disponibilité",
-          portfolio: "Lien CV ou profil",
-          portfolioPh: "LinkedIn, portfolio ou CV (facultatif)",
-          message: "Qu’avez-vous déjà annoté ? *",
-          messagePh: "Types de tâches, outils, volumes…",
-          submit: "Postuler comme annotateur",
-          success: "Candidature reçue — nous l’étudions et vous contactons quand un projet correspond à votre profil.",
-          requirementsTitle: "Ce que nous recherchons",
-          requirements: [
-            "Un travail soigné et régulier — guidelines respectées à la lettre",
-            "Au moins quelques heures par semaine, de manière fiable",
-            "Une communication claire écrite dans la langue du projet",
-            "Être prêt à réaliser une courte tâche d’essai rémunérée avant d’intégrer un projet",
-            "18 ans révolus"
-          ],
-          poolTitle: "Fonctionnement du pool",
-          poolSteps: [
-            {
-              title: "1. Candidater",
-              text: "Envoyez le formulaire avec vos langues, votre expérience et votre disponibilité. Chaque profil est étudié."
-            },
-            {
-              title: "2. Test d’essai rémunéré",
-              text: "Vous annotez un petit échantillon selon les guidelines. Il est payé et met en valeur vos points forts."
-            },
-            {
-              title: "3. Être associé aux projets",
-              text: "Quand un projet correspond à vos langues et à votre planning, nous vous invitons — avec la tâche, le taux et le calendrier en clair."
-            }
-          ],
-          experienceLevels: [
-            { id: "none", label: "Pas encore d’expérience" },
-            { id: "some", label: "Moins d’un an" },
-            { id: "year", label: "1 à 3 ans" },
-            { id: "senior", label: "3 ans ou plus" }
-          ],
-          availabilityOptions: [
-            { id: "few-hours", label: "Quelques heures par semaine" },
-            { id: "parttime", label: "Temps partiel (10–20 h/semaine)" },
-            { id: "fulltime", label: "Temps plein" }
-          ]
-        },
-        faqTitle: "Questions sur l’annotation de données",
-        faq: [
-          {
-            q: "Comment est tarifée l’annotation ?",
-            a: "À la pièce, à l’heure ou en pipeline mensuel, selon la tâche. Vous recevez un devis écrit avec le prix unitaire et le volume estimé avant le démarrage."
-          },
-          {
-            q: "Comment garantissez-vous la qualité ?",
-            a: "Des guidelines avec exemples, un jeu de référence pour calibrer les annotateurs, un suivi de l’accord et une seconde revue sur chaque lot. Les lignes incertaines sont signalées plutôt que devinées."
-          },
-          {
-            q: "Quelles langues et quels formats prenez-vous en charge ?",
-            a: "Des tâches texte, image, audio et vidéo dans les langues nécessaires à votre projet. La livraison suit votre format — CSV, JSON, JSONL ou l’export de votre outil d’annotation."
-          },
-          {
-            q: "Pouvez-vous travailler dans notre outil d’annotation ?",
-            a: "Oui. Si vous utilisez déjà une plateforme d’étiquetage, indiquez laquelle dans le brief et nous y travaillons ou livrons un fichier d’import."
-          },
-          {
-            q: "Comment être recruté comme annotateur ?",
-            a: "Utilisez le formulaire de candidature de cette page. Nous étudions chaque profil et vous contactez quand un projet correspond à vos langues et à votre expérience — en commençant par une courte tâche d’essai rémunérée."
-          }
-        ],
-        cta: {
-          title: "Un jeu de données à labelliser ?",
-          sub: "Parlez-nous de la tâche, du volume et de l’échéance. Nous répondons avec un périmètre et un prix.",
-          btn: "Discuter de votre projet d'annotation"
-        },
-        videoPage: {
-          title: "Production de vidéos courtes en volume",
-          whatClientSends: "Ce que le client envoie",
-          whatReceives: "Ce que reçoit le client",
-          howItWorks: "Comment ça fonctionne",
-          results: {
-            title: "Résultats",
-            simpleQuoteVideoExamples: "Exemples simples de vidéos citations",
-            styleBoard: "Planche de styles — 4 styles de la même citation",
-            deliveryCaption: "Capture d’un fichier de livraison fictif — 023 → 023_boundaries.mp4"
-          },
-          objections: [
-            "Puis-je fournir mes propres vidéos ?",
-            "Peut-on reproduire ma charte graphique ?",
-            "Comment valider avant le lot entier ?",
-            "Comment commander sur Fiverr ?"
-          ],
-          caseStudyTitle: "Étude de cas",
-          caseStudyIntro: "Comment nous avons remis 150 vidéos de citations pour un créateur TikTok",
-          caseStudyWhatClientProvided: "Ce que le client a fourni",
-          caseStudyStyleValidation: "Validation des styles",
-          caseStudyExportOrganization: "Organisation des exports",
-          caseStudyWhatWasDelivered: "Ce qui a été livré",
-          caseStudyResult: "Livraison et avis, pas des vues ou des ventes que vous n'avez pas mesurées."
-        },
-        errors: {
-          required: "Merci de remplir les champs obligatoires.",
-          email: "Merci de saisir une adresse e-mail valide.",
-          send: "Votre demande n’a pas pu être envoyée. Réessayez ou écrivez-nous directement.",
-          rateLimit: "Trop de tentatives depuis votre connexion. Attendez quelques minutes et réessayez, ou écrivez-nous directement."
-        }
-      },
-      audit: {
-        incomplete: "Répondez à toutes les questions pour voir vos priorités.",
-        title: "Auto-évaluation de votre site",
-        intro: "Vérifiez si un visiteur peut comprendre votre offre et vous contacter facilement. Répondez selon ce que vous avez vérifié sur votre site.",
-        yes: "Oui",
-        no: "Non",
-        unknown: "À vérifier",
-        submit: "Voir mes priorités",
-        score: "Points confirmés",
-        fix: "Commencez par ces corrections",
-        verify: "Points à vérifier",
-        complete: "Vous avez confirmé tous les points de cette évaluation.",
-        contact: "Être accompagné pour améliorer mon site",
-        link: "Évaluer mon site",
-        checks: [
-          {
-            question: "Votre offre est-elle claire dès le premier écran ?",
-            advice: "Expliquez en une phrase ce que vous faites, pour qui et ce que le client obtient."
-          },
-          {
-            question: "Le bouton de contact ou de devis est-il facile à trouver ?",
-            advice: "Placez un bouton d’action principal sur l’accueil et les pages de services."
-          },
-          {
-            question: "Avez-vous vérifié qu’une demande de test arrive dans votre boîte ?",
-            advice: "Envoyez un test depuis une autre adresse et vérifiez la réception et la réponse."
-          },
-          {
-            question: "Peut-on utiliser la navigation et le formulaire sur téléphone ?",
-            advice: "Ouvrez le site sur un téléphone et suivez le parcours de l’accueil au formulaire."
-          },
-          {
-            question: "Présentez-vous un exemple de réalisation pertinent ?",
-            advice: "Ajoutez un projet avec le besoin initial, le livrable et un résultat vérifiable."
-          }
-        ]
-      },
-      home: {
-        slogan: "Where technology meets ambition",
-        titleA: "Des vidéos courtes.",
-        titleAccent: "Produites en série.",
-        sub: "Pour les marques et les équipes marketing qui publient régulièrement sur TikTok, YouTube Shorts et Instagram Reels. Nous préparons les scripts, le montage et les sous-titres, puis livrons les vidéos par lots.",
-      dataAnnotationTitle: "Annotation de données IA & Transcription",
-      dataAnnotationSub: "Deux pistes audio — darija algérienne et français — puis discutons d’un pilote de données.",
-      ctaPrimary: "Parler de votre projet vidéo",
-        ctaSecondary: "Voir une réalisation",
-        work: {
-          heading: "Réalisations",
-          title: "The Wealthy Walk",
-          desc: "Refonte du parcours de demande de devis de notre propre site bilingue.",
-          details: "Découvrir les changements",
-          before: "Avant",
-          beforeText: "Les cartes de service menaient toutes à la même page et le formulaire demandait au prospect de préciser son besoin.",
-          after: "Après",
-          afterText: "Chaque offre mène à un devis avec le service déjà sélectionné. Le prospect peut répondre aux autres questions sans ressaisir ce choix.",
-          demo: "Essayer le parcours"
-        },
-        lab: {
-          title: "Combien de temps pourriez-vous économiser ?",
-          intro: "Estimez le temps récupérable chaque mois en automatisant une tâche répétitive.",
-          hours: "Heures consacrées à la tâche par semaine",
-          share: "Part automatisable estimée (%)",
-          result: "Heures récupérables par mois",
-          method: "Estimation basée sur 52 semaines par an. Le temps de mise en place et de maintenance reste à prendre en compte.",
-          action: "Discuter d’une automatisation"
-        },
-        learnMore: "Voir le service →",
-        blogCta: {
-          label: "Regards",
-          title: "Depuis le blog.",
-          sub: "Tactiques et retours d'expérience applicables cette semaine.",
-          btn: "Voir tous les articles"
-        },
-        cta: {
-          title: "Prêt à accélérer ?",
-          sub: "Parlez-nous du projet. Nous échangeons avec vous pour définir le périmètre et le calendrier.",
-          btn: "Démarrer un projet"
-        }
-      },
-      about: {
-        groupAlt: "Portrait de groupe devant une façade moderne",
-        groupCaption: "Portrait de groupe · Visuel d’illustration",
-        portraitAlt: "Portrait de Benabderrahmane Lahouari",
-        founderRole: "Fondateur de The Wealthy Walk",
-        eyebrow: "Le studio",
-        title: "Un studio pour vos projets numériques.",
-        sub: "The Wealthy Walk accompagne les PME et les équipes marketing dans leurs projets d’automatisation, de contenu, de développement web et de données.",
-        copyTitle: "Une méthode centrée sur votre besoin",
-        paragraphs: [
-          "The Wealthy Walk est le studio de Benabderrahmane Lahouari. Nous commençons par comprendre votre objectif et ce que vous avez déjà en place.",
-          "Pour chaque projet, nous identifions les livrables utiles, les outils à conserver et les étapes qui vous permettront de valider le travail."
-        ],
-        values: [
-          { t: "Objectif défini ensemble", d: "Nous convenons du résultat attendu avant de choisir la solution." },
-          { t: "Périmètre écrit", d: "La proposition précise les livrables, le calendrier et le prix." },
-          { t: "Livraison adaptée à vos outils", d: "Nous préparons la remise du projet pour que vous puissiez l’utiliser et le faire évoluer." }
-        ],
-        cta: { title: "Parlons de votre projet", sub: "Présentez votre objectif et ce que vous souhaitez améliorer.", btn: "Nous contacter" }
-      },
-      services: {
-        eyebrow: "Services",
-        title: "Vidéo, automatisation, web et données",
-        otherIntro: "Le studio accompagne aussi vos projets d’automatisation, de développement web et de traitement de données.",
-        quote: "Demander un devis →",
-        faqLabel: "FAQ",
-        faqTitle: "Questions fréquentes.",
-        cta: {
-          title: "Pas sûr de vos besoins ?",
-          sub: "Décrivez votre besoin et nous vous orienterons vers le service adapté.",
-          btn: "Nous parler"
-        },
-        list: [
-          {
-            id: "automation",
-            name: "IA & Automatisation",
-            desc: "Connectez vos outils et automatisez vos tâches récurrentes, de la collecte des informations à leur transmission à la bonne personne.",
-            features: ["Agents IA sur mesure", "Automatisation de workflows", "Intégrations API", "Audit de process"]
-          },
-          {
-            id: "video",
-            name: "Production de vidéos courtes",
-            desc: "Production en série de TikToks, YouTube Shorts et Instagram Reels. Scripts, montage vertical, sous-titres et livraisons par lots selon votre besoin.",
-            features: ["Écriture de scripts", "Montage & motion", "Hooks & sous-titres", "Formats multi-plateformes"]
-          },
-          {
-            id: "web",
-            name: "Solutions Web",
-            desc: "Sites web rapides et orientés conversion — design, développement, SEO et maintenance au même endroit.",
-            features: ["Design & développement", "Optimisation de vitesse", "Configuration SEO", "Maintenance mensuelle"]
-          },
-          {
-            id: "data",
-            name: "Traitement de données",
-            desc: "Annotation, classification et transcription à l'échelle — des données propres pour de meilleurs modèles.",
-            features: ["Annotation image/vidéo", "Classification de texte", "Transcription", "Contrôle qualité"]
-          }
-        ],
-        faq: [
-          { q: "En combien de temps peut-on démarrer ?", a: "Nous convenons d’une date de démarrage après avoir défini les livrables et validé le devis." },
-          { q: "Comment sont structurés les tarifs ?", a: "Nous préparons un devis au forfait lorsque les livrables sont définis, et une proposition de suivi pour les besoins récurrents. Les livrables et les conditions figurent dans la proposition avant le démarrage." },
-          { q: "Travaillez-vous avec nos outils existants ?", a: "Oui. Nous nous intégrons à la stack que vous utilisez déjà (Slack, Notion, HubSpot, Google Workspace, API maison) au lieu de forcer une migration." },
-          { q: "Et si le projet est petit ?", a: "Petit, très bien. Nous vous disons honnêtement au premier appel si le projet est trop petit pour nous et vous orientons vers mieux quand c'est le cas." }
-        ]
-      },
-      contact: {
-        eyebrow: "Contact",
-        title: "Parlez-nous du projet.",
-        sub: "Décrivez votre objectif, le résultat attendu et votre échéance si vous en avez une.",
-        form: {
-          service: "Service souhaité",
-          serviceOptional: "À déterminer",
-          emailDirect: "Écrire à",
-          unavailable: "Pour discuter de votre projet, envoyez-nous un e-mail.",
-          errSend: "Le message n’a pas pu être envoyé. Réessayez ou écrivez-nous par e-mail.",
-          name: "Nom *",
-          namePh: "Votre nom",
-          email: "Email *",
-          emailPh: "vous@entreprise.com",
-          subject: "Sujet",
-          subjectPh: "De quoi s'agit-il ?",
-          message: "Message *",
-          messagePh: "Objectifs, délais, budget indicatif — tout ce qui est utile.",
-          submit: "Envoyer le message",
-          errRequired: "Merci de renseigner nom, email et message.",
-          errEmail: "Merci de saisir une adresse email valide."
-        },
-        info: [
-          { h: "Types de mission", p: "Forfait projet, retainer ou équipe dédiée — ce qui correspond à l'objectif." },
-          { h: "Localisation", p: "Remote-first — avec des clients dans le monde entier." }
-        ]
-      },
-      sent: {
-        title: "Message envoyé",
-        text: "Merci{comma} — votre message a bien été reçu et nous vous recontacterons.",
-        back: "Retour à l'accueil",
-        services: "Voir les services"
-      },
-      notFound: {
-        title: "404 — Page introuvable",
-        text: "La page que vous cherchez n'existe pas ou a été déplacée.",
-        back: "Retour à l'accueil",
-        contact: "Nous contacter"
-      },
-      footer: {
-        text: "Studio de services numériques piloté par l'IA. Nous construisons systèmes, contenus et produits qui font avancer les entreprises.",
-        company: "Entreprise",
-        services: "Services",
-        rights: "Tous droits réservés."
-      },
-      legal: {
-        eyebrow: "Légal",
-        title: "Mentions légales",
-        lastUpdated: "Dernière mise à jour : décembre 2026",
-        sections: [
-          { h: "1. Éditeur du site", p: "Le présent site est édité par The Wealthy Walk. Directeur de la publication : Benabderrahmane Lahouari. Email : hello@thewealthywalk.com." },
-          { h: "2. Hébergement", p: "Ce site est hébergé par Hostinger International Ltd, 61 Lordou Vironos, 6023 Larnaca, Chypre." },
-          { h: "3. Propriété intellectuelle", p: "L'ensemble des contenus du site (textes, graphiques, logos, code) est la propriété de The Wealthy Walk ou de ses ayants droit. Toute reproduction sans autorisation écrite préalable est interdite." },
-          { h: "4. Responsabilité", p: "The Wealthy Walk s'efforce d'assurer l'exactitude des informations publiées mais ne peut en garantir l'exhaustivité. L'utilisation du site se fait sous votre propre responsabilité." },
-          { h: "5. Droit applicable", p: "Les présentes mentions sont soumises au droit français. Tout relèvera de la compétence des tribunaux du ressort du siège de l'éditeur." }
-        ]
-      },
-      privacy: {
-        eyebrow: "Légal",
-        title: "Politique de confidentialité",
-        lastUpdated: "Dernière mise à jour : décembre 2026",
-        sections: [
-          { h: "1. Éditeur du site", p: "Le présent site est édité par The Wealthy Walk. Directeur de la publication : Benabderrahmane Lahouari. Email : hello@thewealthywalk.com." },
-          { h: "2. Hébergement", p: "Ce site est hébergé par Hostinger International Ltd, 61 Lordou Vironos, 6023 Larnaca, Chypre." },
-          { h: "3. Propriété intellectuelle", p: "L'ensemble des contenus du site (textes, graphiques, logos, code) est la propriété de The Wealthy Walk ou de ses ayants droit. Toute reproduction sans autorisation écrite préalable est interdite." },
-          { h: "4. Responsabilité", p: "The Wealthy Walk s'efforce d'assurer l'exactitude des informations publiées mais ne peut en garantir l'exhaustivité. L'utilisation du site se fait sous votre propre responsabilité." },
-          { h: "5. Droit applicable", p: "Les présentes mentions sont soumises au droit français. Tout relèvera de la compétence des tribunaux du ressort du siège de l'éditeur." }
-        ]
-      },
-      videoDemo: {
-        title: "Transformez votre tableur en vidéos courtes prêtes à publier.",
-        subtitle: "Dites-nous vos citations, astuces ou scripts. Obtenez des vidéos verticales de marque pour TikTok, Reels et YouTube Shorts, numérotées selon votre tableau.",
-        primaryButton: "Voir la démo vidéo",
-        secondaryAfterDemo: "Discutez de votre lot vidéo",
-        fiverrLink: "Voir les avis et commander sur Fiverr",
-        proofTitle: "150 vidéos remises à un client Fiverr",
-        proofBullets: [
-          "160 vidéos remises (150 commandées + 10 bonus)",
-          "10 vidéos offertes",
-          "Note 5 étoiles du client"
-        ],
-        proofCTA: "Voir les avis publics (anonymisés)",
-        noViralityClaims: "Pas de promesse de viralité ni d’évitement de shadowban",
-        dataAnnotationTitle: "IA Annotation de données & Transcription",
-        dataAnnotationIntro: "Deux pistes audio — darija algérienne et français — puis discutons d’un pilote de données.",
-        discussDataPilot: "Discutons d’un pilote de données"
-      },
-      videoPage: {
-        title: "Production de vidéos courtes en volume",
-        whatClientSends: "Ce que le client envoie",
-        whatReceives: "Ce que reçoit le client",
-        howItWorks: "Comment ça fonctionne",
-        showResults: "Montrez les résultats",
-        objections: "Objections",
-        caseStudyTitle: "Étude de cas",
-        caseStudyIntro: "Comment nous avons remis 150 vidéos de citations pour un créateur TikTok",
-        caseStudyWhatClientProvided: "Ce que le client a fourni",
-        caseStudyStyleValidation: "Validation des styles",
-        caseStudyExportOrganization: "Organisation des exports",
-        caseStudyWhatWasDelivered: "Ce qui a été livré",
-        caseStudyResult: "Résultat",
-        caseStudyResultText: "Livraison et avis, pas des vues ou des ventes que vous n'avez pas mesurées.",
-        clientSends: [
-          "Fichier Excel/CSV",
-          "Logo ou charte graphique (si disponible)",
-          "Exemples de style",
-          "Plateforme cible",
-          "Volume et délai"
-        ],
-        clientReceives: [
-          "MP4 vertical 9:16",
-          "Texte lisible sur téléphone",
-          "Visuels et musique selon le brief et les droits disponibles",
-          "Fichiers numérotés correspondant aux lignes du tableau (ex: 023 → 023_boundaries.mp4)"
-        ],
-        howItWorksSteps: [
-          {
-            title: "Brief",
-            text: "Indiquez votre objectif, votre public, les plateformes et le rythme de publication souhaité. Nous examinons un échantillon de vos sources, les droits d’utilisation et les éléments de marque disponibles."
-          },
-          {
-            title: "Petit lot représentatif à valider",
-            text: "Sur un petit lot représentatif, nous convenons du ton, du cadrage, du traitement des sous-titres et du circuit de retours. Cette référence guide le reste du montage."
-          },
-          {
-            title: "Production par lots et contrôle",
-            text: "Nous travaillons selon les priorités convenues, regroupons les retours par livraison et vérifions la lisibilité, l’audio et les exports avant la remise."
-          },
-          {
-            title: "Contrôle qualité et livraison",
-            text: "Revue finale de tous les fichiers, numérotation conforme à la source, et livraison dans le format convenu."
-          }
-        ],
-        startOptions: {
-          title: "Trois façons de commencer (pas de prix affiché)",
-          testLot: "Lot test — petit pilot pour découvrir le processus",
-          campaignLot: "Lot campagne — vidéos dédiées à une campagne spécifique",
-          monthlyProduction: "Production mensuelle — livraisons régulières avec cadence convenue"
-        },
-        results: {
-          title: "Résultats",
-          simpleQuoteVideoExamples: "Exemples simples de vidéos citations",
-          styleBoard: "Planche de styles — 4 styles de la même citation",
-          deliveryCapture: "Capture d’un fichier de livraison fictif — 023 → 023_boundaries.mp4"
-        },
-        objections: [
-          "Puis-je fournir mes propres vidéos ?",
-          "Peut-on reproduire ma charte graphique ?",
-          "Comment valider avant le lot entier ?",
-          "Comment commander sur Fiverr ?"
-        ],
-        fiverrButton: "Commander sur Fiverr →",
-        caseStudy: {
-          title: "Comment nous avons remis 150 vidéos de citations pour un créateur TikTok",
-          whatClientProvided: "Ce que le client a fourni",
-          styleValidation: "Validation des styles",
-          exportOrganization: "Organisation des exports",
-          whatWasDelivered: "Ce qui a été livré",
-          result: "Résultat"
-        }
-      },
-      annotationPage: {
-        title: "Transcription arabe algérienne et française pour jeux de données IA.",
-        startOffer: "Commencez par un petit pilote payant. Nous convenons des règles de transcription, du format des segments et des contrôles de qualité avant d’évoluer vers un lot plus grand.",
-        processTitle: "Comment ça fonctionne",
-        processSteps: [
-          {
-            title: "Le client décrit ses fichiers et ses règles",
-            text: "Le client décrit ses fichiers audio et ses règles de transcription."
-          },
-          {
-            title: "Vous convenez d’un échantillon représentatif",
-            text: "Vous convenez d’un échantillon représentatif à transcrire et valider."
-          },
-          {
-            title: "Transcription et segmentation",
-            text: "Transcription et segmentation de l’échantillon selon les règles convenues."
-          },
-          {
-            title: "Deuxième lecture",
-            text: "Une deuxième passe pour signaler les cas ambigus."
-          },
-          {
-            title: "Livraison avec cas ambigus signalés",
-            text: "Livraison avec le jeu de données, les lignes incertaines signalées et l’état QA."
-          }
-        ],
-        demoTitle: "Une vraie démo, pas un faux cas client",
-        demoSubtitle: "Enregistrez 60 à 90 secondes de dialogue original darija–français avec accord des personnes, ou utilisez votre propre voix.",
-        audioLabel: "Audio",
-        beforeAfterLabel: "Extrait avant/après",
-        outputFormatLabel: "Format de sortie (CSV / JSONL fictif)",
-        exampleCase: "Exemple de cas : un passage bascule du français à la darija ; le marquage suit la règle convenue au lieu de deviner.",
-        agreementsBeforeTransfer: "Ce qui sera convenu avant tout transfert :",
-        agreementsItems: [
-          "Accès aux données et confidentialité",
-          "Canal de transfert et méthode",
-          "Durée de conservation des données",
-          "Format de livraison"
-        ],
-        noCertification: "Pas de certification ni de taux de précision non mesuré promis",
-        briefRequired: "Un brief est demandé dans le formulaire — jamais de fichiers sensibles en clair.",
-        pilotButton: "Demander un pilote de transcription",
-        pilotButtonExplanation: "Je peux être le point de contact d’un lot géré ; ne mélangez pas le parrainage d’annotateurs avec l’offre destinée aux acheteurs ici."
-      },
-      annotationObjections: {
-        "can-provide-own-videos": "Oui, vous pouvez fournir vos propres fichiers audio. Nous les transcrirons et les segmenterons selon vos règles convenues.",
-        "can-reproduce-brand-guideline": "Oui, nous pouvons reproduire vos guidelines de marque si vous les partagez dans le brief.",
-        "validate-before-full-lot": "Oui — nous commençons toujours par un petit échantillon représentatif. Vous le validez avant que nous ne procédions au lot complet.",
-        "order-on-fiverr": "Vous pouvez commander des pilotes de transcription sur mon gig Fiverr — le bouton ci-dessous mène directement à ce gig."
-      },
-      articles: {
-        week1Video: "Comment nous avons livré un lot de 150 vidéos de citations : votre étude de cas réelle",
-        week1Annotation: "Exemple de transcription arabe algérienne–française : votre démonstration commentée et son fichier de sortie",
-        week2Video: "Comment transformer une feuille de calcul en 30 Shorts : enrichissez votre guide existant et ajoutez un modèle XLSX fictif",
-        week2Annotation: "Comment cadrer un pilote de transcription payant : critères d’acceptation, échantillon et questions à clarifier",
-        week3Video: "Que inclure dans un brief de production vidéo en volume : check-list pour responsables de contenu",
-        week3Annotation: "Comment gérer le code-switching Darija–français dans les transcriptions : trois cas annotés et leurs règles",
-        week4Video: "Comment les agences examinent les cinq premières vidéos d’un lot : grille d’approbation réutilisable",
-        week4Annotation: "Check-list QA de transcription pour datasets IA : horodatage, segments manquants, langues et cas ambigus"
+      {
+        name: "Assistant interne",
+        description: "Un assistant pour retrouver des informations ou préparer une réponse.",
+        input: "Des exemples de questions et les documents que l’équipe peut consulter.",
+        output: "Un prototype, un jeu de tests et des consignes de prise en main."
       }
+    ],
+    video: [
+      {
+        name: "Série de vidéos courtes",
+        description: "Des vidéos conçues pour une campagne ou une série éditoriale.",
+        input: "Votre offre, le public cible, vos visuels et des exemples de ton.",
+        output: "Des scripts, des montages sous-titrés et des fichiers prêts à publier dans les formats convenus."
+      },
+      {
+        name: "Déclinaisons d’une publicité",
+        description: "Plusieurs versions d’un message pour tester l’accroche ou le format.",
+        input: "Le message, les images disponibles et les plateformes visées.",
+        output: "Des variantes identifiées par angle et par format, prêtes à comparer."
+      }
+    ],
+    web: [
+      {
+        name: "Site vitrine et devis",
+        description: "Présentez vos services et guidez le visiteur vers une demande de devis.",
+        input: "Vos offres, vos contenus existants et l’adresse qui recevra les demandes.",
+        output: "Un site adapté au mobile, un formulaire testé et les réglages de référencement convenus."
+      },
+      {
+        name: "Refonte d’un site existant",
+        description: "Améliorez une page ou un parcours déjà en ligne.",
+        input: "L’adresse du site et un problème à résoudre, comme un formulaire peu utilisé.",
+        output: "Un parcours révisé, des vérifications sur mobile et une liste des changements livrés."
+      }
+    ],
+    data: [
+      {
+        name: "Contrôle qualité d’un fichier",
+        description: "Repérez les lignes incomplètes, les doublons et les formats incohérents.",
+        input: "Un échantillon anonymisé, les champs obligatoires et un exemple de format attendu.",
+        output: "Un fichier traité, un relevé des anomalies et les règles utilisées."
+      },
+      {
+        name: "Extraction et structuration",
+        description: "Transformez des documents ou des notes en données prêtes à exploiter.",
+        input: "Des échantillons anonymisés et la liste des champs à extraire.",
+        output: "Un tableau structuré avec les valeurs incertaines signalées pour vérification."
+      }
+    ]
+  },
+  videoSample: {
+    label: "Démo du studio",
+    name: "Vidéo produit verticale",
+    caption: "Exemple fictif · 14 s · sans son",
+    fallback: "Ouvrir la vidéo",
+    intro: "Comment montrer en quelques secondes l’intérêt d’un outil de suivi des demandes ? Cette démo créée par le studio montre une accroche, une interface animée et une conclusion lisible sur mobile.",
+    transcriptLabel: "Lire le contenu de la vidéo",
+    transcript: "Les demandes se dispersent. Trois demandes arrivent par e-mail, formulaire et message. Elles sont regroupées dans un tableau qui distingue les demandes à traiter, les demandes en cours et celles qui sont terminées. Une carte change de colonne pour montrer la prochaine étape.",
+    watch: "Voir une démo vidéo",
+    workText: "Découvrez une vidéo produit fictive et le parcours de devis que nous avons construit pour notre site.",
+    workLink: "Voir les réalisations",
+    finalTitle: "Quel type de vidéos voulez-vous produire ?",
+    finalText: "Partagez vos plateformes, la cadence souhaitée et un exemple de vos sources. Nous vous proposerons un périmètre de production et un rythme de livraison."
+  },
+  gigShowcase: {
+    title: "Une planche Excel. Des vidéos prêtes à publier.",
+    intro: "Le showcase de notre service de création de vidéos : vous envoyez un fichier, vous recevez des vidéos verticales finies pour YouTube Shorts, Reels et TikTok — style, musique, logo et filigrane compris.",
+    proof: "Noté 5,0 sur 5 · 16 avis clients · États-Unis, Allemagne, France",
+    cta: "Décrire mon projet",
+    samplesCta: "Demander des exemples",
+    fiverr: "Aussi disponible sur Fiverr",
+    fiverrNote: "avis et commandes du service de création de vidéos",
+    fallback: "Ouvrir la vidéo",
+    aria: "Showreel du service de création de vidéos · 1 min 4 · sans son · textes en anglais",
+    transcriptLabel: "Lire le contenu de la vidéo",
+    transcript: "Vidéo sans piste audio, textes affichés à l’écran en anglais. « One spreadsheet. One row = one finished video. » Un tableau Excel se remplit : chaque ligne devient une vidéo verticale affichée sur un téléphone, prête à publier. « You choose the look. » Huit styles visuels sont proposés — Rose, Cinematic, Modern, Parchment, Twilight, Editorial, Notebook — ainsi qu’un style personnalisé sur demande, avec le choix de votre musique, de vos rushes et de votre logo. « Made for TikTok, Reels & Shorts. » Format vertical 9:16 prêt à publier, texte grand et lisible, logo ou filigrane à la demande. « Viral, unique content for your social media. » Sept jours de vidéos prêtes à publier, puis « You just hit post. » La séquence finale affiche une note de 5,0 sur 16 avis de clients en Allemagne, aux États-Unis et en France, avant un appel à envoyer son fichier au vendeur sur Fiverr."
+  },
+  videoBrief: {
+    request: "Votre demande",
+    quote: "Discuter d’un projet",
+    samples: "Recevoir des exemples disponibles",
+    format: "Format envisagé",
+    cadence: "Rythme souhaité",
+    choose: "À définir",
+    cadences: {
+      once: "Campagne ponctuelle",
+      recurring: "Production récurrente"
     }
+  },
+  videoMarketing: {
+    meta: {
+      title: "Production de vidéos courtes en volume",
+      description: "Production en série de vidéos verticales pour TikTok, YouTube Shorts et Instagram Reels. Scripts, montage, sous-titres et livraisons par lots sur devis."
+    },
+    intro: "Nous produisons vos vidéos courtes en volume pour TikTok, YouTube Shorts et Instagram Reels. Qu’il s’agisse d’alimenter un calendrier éditorial, de décliner des campagnes ou d’exploiter une bibliothèque de contenus, nous cadrons les formats et livrons par lots.",
+    homeIntro: "Confiez au studio la production récurrente de vos vidéos verticales. Nous définissons avec vous les séries à produire, les sources à exploiter et le rythme de livraison.",
+    homeAction: "Découvrir la production vidéo",
+    quote: "Parler de votre projet vidéo",
+    deliverablesTitle: "Ce que comprend la production",
+    deliverablesIntro: "Le devis précise les étapes confiées au studio, le niveau de montage et les formats à livrer pour chaque canal.",
+    deliverables: [
+      {
+        title: "Sujets, scripts et accroches",
+        text: "À partir du brief, nous répartissons les sujets par série. Chaque vidéo se concentre sur une question, une démonstration ou un message. Le script indique l’accroche, la progression et l’action attendue."
+      },
+      {
+        title: "Montage vertical et sous-titres",
+        text: "Nous sélectionnons les passages utiles, travaillons le rythme et préparons les textes à l’écran. Le cadrage et les sous-titres sont vérifiés en lecture mobile, avec des marges pour les interfaces des plateformes."
+      },
+      {
+        title: "Exports et suivi des versions",
+        text: "Les fichiers sont organisés par série, campagne ou canal. La livraison peut comprendre une version commune et des déclinaisons, avec des noms qui permettent d’identifier la bonne version rapidement."
+      }
+    ],
+    useTitle: "Des contenus qui se prêtent à la production en série",
+    uses: [
+      {
+        title: "Vidéos produit",
+        text: "Présentez une fonctionnalité, une démonstration ou un usage concret en un clip vertical.",
+        id: "product"
+      },
+      {
+        title: "Extraits de podcasts",
+        text: "Sélectionnez des passages qui se comprennent seuls, avec recadrage vertical et sous-titres.",
+        id: "podcast"
+      },
+      {
+        title: "Vidéos sans visage",
+        text: "Combinez captures d’écran, texte animé et visuels adaptés au sujet, avec une voix off si elle est prévue au devis.",
+        id: "faceless"
+      },
+      {
+        title: "Citations animées",
+        text: "Mettez en mouvement une phrase issue d’une interview, d’un témoignage autorisé ou d’un texte fourni.",
+        id: "quotes"
+      },
+      {
+        title: "Contenus motivationnels",
+        text: "Structurez une courte séquence autour d’une idée, d’un récit ou d’un message à retenir.",
+        id: "motivation"
+      },
+      {
+        title: "Vidéos pédagogiques",
+        text: "Expliquez une étape, un concept ou un geste à l’aide de courts exemples visuels.",
+        id: "education"
+      }
+    ],
+    processTitle: "Comment nous organisons un projet en volume",
+    processIntro: "Une validation en amont permet de réutiliser les mêmes standards tout au long de la production et de limiter les reprises.",
+    process: [
+      {
+        title: "Cadrer le brief",
+        text: "Indiquez l’objectif, le public, les plateformes et le rythme de publication souhaité. Nous examinons un échantillon de vos sources, les droits d’utilisation et les éléments de marque disponibles."
+      },
+      {
+        title: "Valider les premières vidéos",
+        text: "Sur un lot représentatif, nous convenons avec vous du ton, du cadrage, du traitement des sous-titres et du circuit de retours. Cette référence guide le reste du montage."
+      },
+      {
+        title: "Produire puis livrer par lots",
+        text: "Les vidéos sont produites selon les priorités convenues. Nous regroupons les retours par livraison et vérifions notamment la lisibilité, l’audio et le bon export avant la remise."
+      }
+    ],
+    faqTitle: "Questions sur la production de vidéos en volume",
+    faq: [
+      {
+        q: "Qu’est-ce qui détermine le prix et le calendrier ?",
+        a: "Le devis prend en compte le volume, l’état des sources, l’écriture, la voix off éventuelle, la complexité du montage et les versions par canal. Nous convenons des dates et du nombre de validations avant le lancement."
+      },
+      {
+        q: "Puis-je utiliser mes podcasts, webinaires ou vidéos existantes ?",
+        a: "Oui, si vous disposez des droits d’utilisation nécessaires. Partagez un échantillon représentatif ou des extraits déjà repérés pour que nous puissions évaluer les formats à produire."
+      },
+      {
+        q: "Les contenus sont-ils adaptés à TikTok, Shorts et Reels ?",
+        a: "Nous convenons des canaux à servir et préparons l’export vertical et le placement des sous-titres en conséquence. Les variantes d’accroche, de durée ou d’appel à l’action entrent dans le périmètre convenu."
+      },
+      {
+        q: "Qui publie les vidéos ?",
+        a: "La prestation couvre la production des fichiers définis au devis. Vous pouvez les publier depuis vos comptes. Mentionnez les besoins de planification ou de publication dans le brief pour en discuter séparément."
+      }
+    ],
+    resources: "Guides sur la création de vidéos courtes",
+    closingTitle: "Préparons votre série de vidéos",
+    closingText: "Envoyez le type de contenu, les plateformes visées et le rythme souhaité. Si vous avez déjà des vidéos sources, joignez un lien vers un exemple.",
+    sampleRequest: "Demander des exemples",
+    sampleNote: "Indiquez le format et le style recherchés. Nous pourrons vous orienter vers les exemples disponibles qui correspondent à votre brief.",
+    productionModesTitle: "Une production adaptée à votre organisation",
+    productionModes: [
+      {
+        title: "Pour les marques et les créateurs",
+        text: "Précisez le rythme de publication et vos sources. Nous pouvons cadrer une campagne ponctuelle ou une production régulière, avec la cadence et les livraisons définies au devis."
+      },
+      {
+        title: "Pour les agences",
+        text: "Indiquez si vos contenus doivent suivre la charte d’un client ou être remis en marque blanche. Le devis précise les règles de validation et les modalités de remise."
+      }
+    ]
+  },
+  siteOrganization: {
+    "joinMeta": {
+      "title": "Rejoindre le réseau d’annotateurs",
+      "description": "Proposez votre profil pour de futurs projets d’annotation ou de transcription chez The Wealthy Walk."
+    },
+    "fiverrTitle": "Avis clients sur Fiverr",
+    "fiverrText": "La prestation de vidéos courtes est évaluée sur Fiverr. Consultez les avis publics sur la fiche du service.",
+    "fiverrLink": "Lire les avis sur Fiverr",
+    "portfolioTitle": "Démonstration d’annotation",
+    "webWork": "Projet web interne",
+    "sourcesTitle": "Ce que vous pouvez fournir",
+    "sources": [
+      "Un tableur avec les sujets, scripts ou citations à produire.",
+      "Des textes, rushes vidéo ou extraits audio dont vous avez les droits.",
+      "Une charte graphique, un logo ou des références de style."
+    ],
+    "pilotTitle": "Commencer par un pilote",
+    "pilotText": "Envoyez une description de la tâche et des règles. Si un pilote convient, nous fixons ensemble l’échantillon, les critères de contrôle et le format de sortie avant de traiter un lot plus large.",
+    "afterVideo": "Autres prestations"
+  },
+  annotatorNetwork: {
+    "intro": "Proposez votre profil pour être considéré pour de futurs projets d’annotation ou de transcription.",
+    "stepsTitle": "Comment les profils sont examinés",
+    "steps": [
+      "Envoyez votre profil.",
+      "Nous examinons les langues, les tâches et les disponibilités indiquées.",
+      "Un court exercice de sélection peut être proposé si une mission correspond.",
+      "Nous contactons les personnes retenues avec les détails du projet."
+    ],
+    "notice": "Cette inscription exprime un intérêt. Elle ne garantit ni mission, ni délai de réponse, ni revenu.",
+    "formTitle": "Proposer mon profil",
+    "fields": {
+      "name": [
+        "Nom",
+        "Votre nom"
+      ],
+      "email": [
+        "Adresse e-mail",
+        "vous@exemple.com"
+      ],
+      "country": [
+        "Pays",
+        "Algérie"
+      ],
+      "zone": [
+        "Fuseau horaire",
+        "UTC+1 ou Africa/Algiers"
+      ],
+      "languages": [
+        "Langues et niveaux déclarés",
+        "Ex. français — courant"
+      ],
+      "availability": [
+        "Disponibilité générale",
+        "Ex. 10 heures par semaine"
+      ],
+      "experience": [
+        "Expérience (facultatif)",
+        "Décrivez brièvement une expérience ou un exercice pertinent"
+      ],
+      "portfolio": [
+        "Lien vers un portfolio (facultatif)",
+        "https://"
+      ]
+    },
+    "tasksTitle": "Tâches recherchées ou déjà pratiquées",
+    "tasks": {
+      "transcription": "Transcription",
+      "classification": "Classification de texte",
+      "annotation": "Annotation de texte",
+      "quality": "Contrôle qualité"
+    },
+    "consent": "J’accepte que The Wealthy Walk utilise ces informations pour examiner mon profil et me contacter au sujet de futurs projets.",
+    "privacy": "Ces informations servent à l’examen des profils et à la prise de contact.",
+    "unavailable": "Le formulaire est indisponible pour le moment. Écrivez au studio pour connaître la marche à suivre.",
+    "success": "Votre candidature a bien été transmise.",
+    "invalid": "Vérifiez les champs obligatoires, le lien de portfolio éventuel et votre consentement.",
+    "subject": "Candidature au réseau d’annotateurs"
+  },
+  projectFields: {
+    "video": [
+      {
+        "name": "platforms",
+        "label": "Plateformes prévues",
+        "placeholder": "TikTok, YouTube Shorts, Instagram Reels"
+      },
+      {
+        "name": "videoVolume",
+        "label": "Volume approximatif",
+        "placeholder": "Nombre indicatif ou « à définir »"
+      },
+      {
+        "name": "materials",
+        "label": "Matériaux disponibles",
+        "placeholder": "Tableur, textes, rushes, consignes de marque…"
+      }
+    ],
+    "data": [
+      {
+        "name": "dataType",
+        "label": "Type de données",
+        "placeholder": "Texte, audio, transcriptions…"
+      },
+      {
+        "name": "dataLanguages",
+        "label": "Langues du projet",
+        "placeholder": "Français, darija algérienne…"
+      },
+      {
+        "name": "guidelines",
+        "label": "Consignes disponibles",
+        "placeholder": "Référentiel, conventions ou critères de contrôle"
+      },
+      {
+        "name": "dataVolume",
+        "label": "Volume estimé",
+        "placeholder": "Nombre de lignes ou durée audio"
+      },
+      {
+        "name": "outputFormat",
+        "label": "Format de livraison attendu",
+        "placeholder": "CSV, JSONL ou autre format convenu"
+      }
+    ],
+    "web": [
+      {
+        "name": "siteGoal",
+        "label": "Objectif du site",
+        "placeholder": "Présenter une activité, recevoir des demandes…"
+      },
+      {
+        "name": "sitePages",
+        "label": "Pages souhaitées",
+        "placeholder": "Accueil, services, contact…"
+      },
+      {
+        "name": "siteExisting",
+        "label": "Site existant (le cas échéant)",
+        "placeholder": "Adresse du site"
+      }
+    ]
+  },
+  annotationPortfolio: {
+    "view": "Voir un exemple d’annotation",
+    "contact": "Me contacter pour un projet",
+    "spotlight": "Annotation et transcription pour les équipes IA",
+    "spotlightText": "Examinez un échantillon fictif en français et en darija algérienne, comparez les décisions d’annotation et téléchargez le résultat.",
+    "sampleTitle": "Échantillon annoté de messages de support",
+    "sampleIntro": "Ces messages fictifs illustrent une tâche de classification d’intention. L’export conserve le texte d’origine et l’identifiant de chaque ligne.",
+    "languagesTitle": "Langues de l’échantillon",
+    "languages": {
+      "fr": "Français",
+      "ar-DZ": "Darija algérienne"
+    },
+    "rulesTitle": "Consignes de l’exercice",
+    "rules": [
+      {
+        "label": "track_order",
+        "text": "Demande d’information sur l’état ou la livraison d’une commande."
+      },
+      {
+        "label": "return_request",
+        "text": "Intention explicite de renvoyer un article."
+      },
+      {
+        "label": "account_access",
+        "text": "Difficulté à se connecter à un compte."
+      },
+      {
+        "label": "needs_review",
+        "text": "Plusieurs intentions ou informations insuffisantes. La ligne est signalée pour vérification."
+      }
+    ],
+    "oneLabel": "Une étiquette par ligne. Si le message ne permet pas un choix unique, appliquez la règle de revue.",
+    "recordsTitle": "Décisions d’annotation",
+    "reasons": {
+      "A01": "Le message demande où en est la commande.",
+      "A02": "« Où est ma commande ? » La question porte sur le suivi.",
+      "A03": "Le retour de l’article est explicitement demandé.",
+      "A04": "« Je veux retourner cet article. » La demande de retour est claire.",
+      "A05": "« Je n’ai pas pu accéder à mon compte. » Le problème concerne la connexion.",
+      "A06": "Le retour et l’accès au compte sont tous deux mentionnés. La règle demande de signaler la ligne.",
+      "A07": "Le message ne précise pas la raison de la demande d’aide."
+    },
+    "review": "À vérifier",
+    "downloadTitle": "Jeu de données de démonstration",
+    "downloadText": "Les fichiers contiennent les mêmes lignes que la page, avec la langue, le texte d’origine, l’étiquette et le statut de revue.",
+    "csv": "Télécharger le CSV",
+    "jsonl": "Télécharger le JSONL",
+    "transcriptionTitle": "Méthode de transcription",
+    "transcriptionText": "Avant de transcrire, je vérifie si le projet demande un verbatim ou un texte nettoyé, des horodatages et des identifiants de locuteurs. Les passages inaudibles ou les changements de langue sont signalés selon la convention du projet.",
+    "formHint": "Indiquez le type de tâche, les langues, les consignes disponibles et le format de livraison attendu."
+  },
+  dataDemo: {
+    title: "Contrôle qualité de données",
+    intro: "Essayez les contrôles sur un jeu de données fictif. Repérez les adresses manquantes, les doublons et les formats invalides.",
+    start: "Vérifier les lignes",
+    reset: "Réinitialiser",
+    issues: "Afficher les anomalies",
+    row: "Ligne",
+    name: "Nom",
+    email: "E-mail",
+    status: "État",
+    pending: "À vérifier",
+    valid: "Valide",
+    missing: "E-mail manquant",
+    duplicate: "Doublon",
+    invalid: "Format invalide",
+    result: "{issues} lignes à vérifier sur {total}.",
+    contact: "Demander un contrôle qualité"
+  },
+  dataAnnotation: {
+    navLabel: "Annotation de données",
+    eyebrow: "Annotation de données",
+    title: "Annotation de données IA et transcription",
+    intro: "Pour les entreprises et les recruteurs qui veulent évaluer ma façon de travailler. Je présente ici un exemple de classification de texte et la méthode que j’applique pour suivre des consignes, signaler les cas incertains et préparer la livraison.",
+    ctaClient: "Je cherche des annotateurs",
+    ctaAnnotator: "Je veux annoter",
+    tasksTitle: "Compétences présentées",
+    tasks: [
+      {
+        "title": "Classification de texte",
+        "text": "Attribuer une intention ou une catégorie selon un référentiel. Traiter les cas ambigus selon les consignes du projet."
+      },
+      {
+        "title": "Transcription",
+        "text": "Suivre les conventions du projet pour le texte, les locuteurs, les horodatages et les passages incertains."
+      },
+      {
+        "title": "Vérification de données",
+        "text": "Repérer les champs manquants, les étiquettes incohérentes et les lignes à revoir avant l’export."
+      }
+    ],
+    processTitle: "Méthode de travail et contrôle qualité",
+    processIntro: "Je vérifie les règles sur un petit lot avant de traiter le reste.",
+    process: [
+      {
+        "title": "Lire et appliquer les consignes",
+        "text": "Repérer les étiquettes, les exceptions, le traitement des doublons et les champs obligatoires. Valider quelques exemples si une règle est ouverte à interprétation."
+      },
+      {
+        "title": "Signaler les cas incertains",
+        "text": "Conserver le texte source et indiquer le motif de revue. En transcription, marquer les passages inaudibles selon la convention convenue."
+      },
+      {
+        "title": "Vérifier puis livrer",
+        "text": "Comparer les cas similaires, vérifier les identifiants et les champs obligatoires, puis ouvrir l’export pour vérifier le format et l’encodage."
+      }
+    ],
+    qualityTitle: "Points de vérification",
+    quality: [
+      "Étiquettes conformes au référentiel",
+      "Lignes ambiguës repérables dans le fichier",
+      "Identifiants et champs obligatoires vérifiés",
+      "CSV ou JSONL selon le cahier des charges"
+    ],
+    formsTitle: "Deux façons de démarrer",
+    formsIntro: "Les clients utilisent le premier formulaire, les annotateurs le second. Les deux arrivent directement au studio.",
+    privacyNote: "Vos coordonnées servent uniquement à répondre à votre demande.",
+    demoTitle: "Transcription arabe algérienne et française pour jeux de données IA.",
+    demoSubtitle: "Commencez par un petit pilote payant. Nous convenons des règles de transcription, du format des segments et des contrôles de qualité avant d’évoluer vers un lot plus grand.",
+    beforeAfterLabel: "Extrait avant/après",
+    outputFormatLabel: "Format de sortie (CSV / JSONL fictif)",
+    exampleCase: "Exemple de cas : un passage bascule du français à la darija ; le marquage suit la règle convenue au lieu de deviner.",
+    agreementsBeforeTitle: "Ce qui sera convenu avant tout transfert :",
+    agreementsItems: [
+      "Accès aux données et confidentialité",
+      "Canal de transfert et méthode",
+      "Durée de conservation des données",
+      "Format de livraison"
+    ],
+    noCertification: "Pas de certification ni de taux de précision non mesuré promis",
+    clients: {
+      title: "Vous cherchez des annotateurs ?",
+      intro: "Décrivez la tâche. Nous répondons avec un périmètre, un calendrier et un prix — généralement sous un jour ouvré.",
+      company: "Entreprise",
+      companyPh: "Votre entreprise ou équipe",
+      name: "Nom *",
+      namePh: "Votre nom",
+      email: "E-mail *",
+      emailPh: "vous@entreprise.com",
+      tasksLabel: "Type de tâche *",
+      tasksPh: "Choisissez une tâche",
+      volume: "Volume estimé",
+      volumePh: "ex. 5 000 images par mois",
+      deadline: "Échéance",
+      deadlinePh: "Choisissez une échéance",
+      message: "Détails du projet *",
+      messagePh: "Type de données, guidelines existantes, format de livraison, langues…",
+      submit: "Demander des annotateurs",
+      success: "Merci — votre demande est bien arrivée. Nous répondons avec un périmètre, un calendrier et un prix.",
+      taskTypes: [
+        { id: "image", label: "Annotation d’images" },
+        { id: "text", label: "Classification de texte / NER" },
+        { id: "audio", label: "Étiquetage audio / transcription" },
+        { id: "video", label: "Annotation vidéo" },
+        { id: "llm", label: "Évaluation de LLM / RLHF" },
+        { id: "collection", label: "Collecte de données" },
+        { id: "other", label: "Autre / pipeline mixte" }
+      ],
+      deadlines: [
+        { id: "asap", label: "Dès que possible" },
+        { id: "month", label: "Sous un mois" },
+        { id: "quarter", label: "Ce trimestre" },
+        { id: "exploring", label: "Je suis encore en réflexion" }
+      ]
+    },
+    annotators: {
+      title: "Vous voulez travailler comme annotateur ?",
+      intro: "Rejoignez le pool. Nous vous contactons quand un projet correspond à vos langues et à votre expérience — rémunération à la pièce livrée.",
+      name: "Nom *",
+      namePh: "Votre nom",
+      email: "E-mail *",
+      emailPh: "vous@exemple.com",
+      country: "Pays ou fuseau horaire",
+      countryPh: "ex. Maroc (UTC+1)",
+      languages: "Langues dans lesquelles vous pouvez annoter *",
+      languagesPh: "ex. français, anglais, arabe",
+      experience: "Expérience en annotation *",
+      experiencePh: "Choisissez votre niveau",
+      availability: "Disponibilité *",
+      availabilityPh: "Choisissez votre disponibilité",
+      portfolio: "Lien CV ou profil",
+      portfolioPh: "LinkedIn, portfolio ou CV (facultatif)",
+      message: "Qu’avez-vous déjà annoté ? *",
+      messagePh: "Types de tâches, outils, volumes…",
+      submit: "Postuler comme annotateur",
+      success: "Candidature reçue — nous l’étudions et vous contactons quand un projet correspond à votre profil.",
+      requirementsTitle: "Ce que nous recherchons",
+      requirements: [
+        "Un travail soigné et régulier — guidelines respectées à la lettre",
+        "Au moins quelques heures par semaine, de manière fiable",
+        "Une communication claire écrite dans la langue du projet",
+        "Être prêt à réaliser une courte tâche d’essai rémunérée avant d’intégrer un projet",
+        "18 ans révolus"
+      ],
+      poolTitle: "Fonctionnement du pool",
+      poolSteps: [
+        {
+          title: "1. Candidater",
+          text: "Envoyez le formulaire avec vos langues, votre expérience et votre disponibilité. Chaque profil est étudié."
+        },
+        {
+          title: "2. Test d’essai rémunéré",
+          text: "Vous annotez un petit échantillon selon les guidelines. Il est payé et met en valeur vos points forts."
+        },
+        {
+          title: "3. Être associé aux projets",
+          text: "Quand un projet correspond à vos langues et à votre planning, nous vous invitons — avec la tâche, le taux et le calendrier en clair."
+        }
+      ],
+      experienceLevels: [
+        { id: "none", label: "Pas encore d’expérience" },
+        { id: "some", label: "Moins d’un an" },
+        { id: "year", label: "1 à 3 ans" },
+        { id: "senior", label: "3 ans ou plus" }
+      ],
+      availabilityOptions: [
+        { id: "few-hours", label: "Quelques heures par semaine" },
+        { id: "parttime", label: "Temps partiel (10–20 h/semaine)" },
+        { id: "fulltime", label: "Temps plein" }
+      ]
+    },
+    faqTitle: "Questions sur l’annotation de données",
+    faq: [
+      {
+        q: "Comment est tarifée l’annotation ?",
+        a: "À la pièce, à l’heure ou en pipeline mensuel, selon la tâche. Vous recevez un devis écrit avec le prix unitaire et le volume estimé avant le démarrage."
+      },
+      {
+        q: "Comment garantissez-vous la qualité ?",
+        a: "Des guidelines avec exemples, un jeu de référence pour calibrer les annotateurs, un suivi de l’accord et une seconde revue sur chaque lot. Les lignes incertaines sont signalées plutôt que devinées."
+      },
+      {
+        q: "Quelles langues et quels formats prenez-vous en charge ?",
+        a: "Des tâches texte, image, audio et vidéo dans les langues nécessaires à votre projet. La livraison suit votre format — CSV, JSON, JSONL ou l’export de votre outil d’annotation."
+      },
+      {
+        q: "Pouvez-vous travailler dans notre outil d’annotation ?",
+        a: "Oui. Si vous utilisez déjà une plateforme d’étiquetage, indiquez laquelle dans le brief et nous y travaillons ou livrons un fichier d’import."
+      },
+      {
+        q: "Comment être recruté comme annotateur ?",
+        a: "Utilisez le formulaire de candidature de cette page. Nous étudions chaque profil et vous contactez quand un projet correspond à vos langues et à votre expérience — en commençant par une courte tâche d’essai rémunérée."
+      }
+    ],
+    cta: {
+      title: "Un jeu de données à labelliser ?",
+      sub: "Parlez-nous de la tâche, du volume et de l’échéance. Nous répondons avec un périmètre et un prix.",
+      btn: "Discuter de votre projet d'annotation"
+    },
+    videoPage: {
+      title: "Production de vidéos courtes en volume",
+      whatClientSends: "Ce que le client envoie",
+      whatReceives: "Ce que reçoit le client",
+      howItWorks: "Comment ça fonctionne",
+      results: {
+        title: "Résultats",
+        simpleQuoteVideoExamples: "Exemples simples de vidéos citations",
+        styleBoard: "Planche de styles — 4 styles de la même citation",
+        deliveryCaption: "Capture d’un fichier de livraison fictif — 023 → 023_boundaries.mp4"
+      },
+      objections: [
+        "Puis-je fournir mes propres vidéos ?",
+        "Peut-on reproduire ma charte graphique ?",
+        "Comment valider avant le lot entier ?",
+        "Comment commander sur Fiverr ?"
+      ],
+      caseStudyTitle: "Étude de cas",
+      caseStudyIntro: "Comment nous avons remis 150 vidéos de citations pour un créateur TikTok",
+      caseStudyWhatClientProvided: "Ce que le client a fourni",
+      caseStudyStyleValidation: "Validation des styles",
+      caseStudyExportOrganization: "Organisation des exports",
+      caseStudyWhatWasDelivered: "Ce qui a été livré",
+      caseStudyResult: "Livraison et avis, pas des vues ou des ventes que vous n'avez pas mesurées."
+    },
+    errors: {
+      required: "Merci de remplir les champs obligatoires.",
+      email: "Merci de saisir une adresse e-mail valide.",
+      send: "Votre demande n’a pas pu être envoyée. Réessayez ou écrivez-nous directement.",
+      rateLimit: "Trop de tentatives depuis votre connexion. Attendez quelques minutes et réessayez, ou écrivez-nous directement."
+    }
+  },
+  audit: {
+    incomplete: "Répondez à toutes les questions pour voir vos priorités.",
+    title: "Auto-évaluation de votre site",
+    intro: "Vérifiez si un visiteur peut comprendre votre offre et vous contacter facilement. Répondez selon ce que vous avez vérifié sur votre site.",
+    yes: "Oui",
+    no: "Non",
+    unknown: "À vérifier",
+    submit: "Voir mes priorités",
+    score: "Points confirmés",
+    fix: "Commencez par ces corrections",
+    verify: "Points à vérifier",
+    complete: "Vous avez confirmé tous les points de cette évaluation.",
+    contact: "Être accompagné pour améliorer mon site",
+    link: "Évaluer mon site",
+    checks: [
+      {
+        question: "Votre offre est-elle claire dès le premier écran ?",
+        advice: "Expliquez en une phrase ce que vous faites, pour qui et ce que le client obtient."
+      },
+      {
+        question: "Le bouton de contact ou de devis est-il facile à trouver ?",
+        advice: "Placez un bouton d’action principal sur l’accueil et les pages de services."
+      },
+      {
+        question: "Avez-vous vérifié qu’une demande de test arrive dans votre boîte ?",
+        advice: "Envoyez un test depuis une autre adresse et vérifiez la réception et la réponse."
+      },
+      {
+        question: "Peut-on utiliser la navigation et le formulaire sur téléphone ?",
+        advice: "Ouvrez le site sur un téléphone et suivez le parcours de l’accueil au formulaire."
+      },
+      {
+        question: "Présentez-vous un exemple de réalisation pertinent ?",
+        advice: "Ajoutez un projet avec le besoin initial, le livrable et un résultat vérifiable."
+      }
+    ]
+  },
+  home: {
+    slogan: "Where technology meets ambition",
+    titleA: "Des vidéos courtes.",
+    titleAccent: "Produites en série.",
+    sub: "Pour les marques et les équipes marketing qui publient régulièrement sur TikTok, YouTube Shorts et Instagram Reels. Nous préparons les scripts, le montage et les sous-titres, puis livrons les vidéos par lots.",
+  dataAnnotationTitle: "Annotation de données IA & Transcription",
+  dataAnnotationSub: "Deux pistes audio — darija algérienne et français — puis discutons d’un pilote de données.",
+  ctaPrimary: "Parler de votre projet vidéo",
+    ctaSecondary: "Voir une réalisation",
+    work: {
+      heading: "Réalisations",
+      title: "The Wealthy Walk",
+      desc: "Refonte du parcours de demande de devis de notre propre site bilingue.",
+      details: "Découvrir les changements",
+      before: "Avant",
+      beforeText: "Les cartes de service menaient toutes à la même page et le formulaire demandait au prospect de préciser son besoin.",
+      after: "Après",
+      afterText: "Chaque offre mène à un devis avec le service déjà sélectionné. Le prospect peut répondre aux autres questions sans ressaisir ce choix.",
+      demo: "Essayer le parcours"
+    },
+    lab: {
+      title: "Combien de temps pourriez-vous économiser ?",
+      intro: "Estimez le temps récupérable chaque mois en automatisant une tâche répétitive.",
+      hours: "Heures consacrées à la tâche par semaine",
+      share: "Part automatisable estimée (%)",
+      result: "Heures récupérables par mois",
+      method: "Estimation basée sur 52 semaines par an. Le temps de mise en place et de maintenance reste à prendre en compte.",
+      action: "Discuter d’une automatisation"
+    },
+    learnMore: "Voir le service →",
+    blogCta: {
+      label: "Regards",
+      title: "Depuis le blog.",
+      sub: "Tactiques et retours d'expérience applicables cette semaine.",
+      btn: "Voir tous les articles"
+    },
+    cta: {
+      title: "Prêt à accélérer ?",
+      sub: "Parlez-nous du projet. Nous échangeons avec vous pour définir le périmètre et le calendrier.",
+      btn: "Démarrer un projet"
+    }
+  },
+  about: {
+    groupAlt: "Portrait de groupe devant une façade moderne",
+    groupCaption: "Portrait de groupe · Visuel d’illustration",
+    portraitAlt: "Portrait de Benabderrahmane Lahouari",
+    founderRole: "Fondateur de The Wealthy Walk",
+    eyebrow: "Le studio",
+    title: "Un studio pour vos projets numériques.",
+    sub: "The Wealthy Walk accompagne les PME et les équipes marketing dans leurs projets d’automatisation, de contenu, de développement web et de données.",
+    copyTitle: "Une méthode centrée sur votre besoin",
+    paragraphs: [
+      "The Wealthy Walk est le studio de Benabderrahmane Lahouari. Nous commençons par comprendre votre objectif et ce que vous avez déjà en place.",
+      "Pour chaque projet, nous identifions les livrables utiles, les outils à conserver et les étapes qui vous permettront de valider le travail."
+    ],
+    values: [
+      { t: "Objectif défini ensemble", d: "Nous convenons du résultat attendu avant de choisir la solution." },
+      { t: "Périmètre écrit", d: "La proposition précise les livrables, le calendrier et le prix." },
+      { t: "Livraison adaptée à vos outils", d: "Nous préparons la remise du projet pour que vous puissiez l’utiliser et le faire évoluer." }
+    ],
+    cta: { title: "Parlons de votre projet", sub: "Présentez votre objectif et ce que vous souhaitez améliorer.", btn: "Nous contacter" }
+  },
+  services: {
+    eyebrow: "Services",
+    title: "Vidéo, automatisation, web et données",
+    otherIntro: "Le studio accompagne aussi vos projets d’automatisation, de développement web et de traitement de données.",
+    quote: "Demander un devis →",
+    faqLabel: "FAQ",
+    faqTitle: "Questions fréquentes.",
+    cta: {
+      title: "Pas sûr de vos besoins ?",
+      sub: "Décrivez votre besoin et nous vous orienterons vers le service adapté.",
+      btn: "Nous parler"
+    },
+    list: [
+      {
+        id: "automation",
+        name: "IA & Automatisation",
+        desc: "Connectez vos outils et automatisez vos tâches récurrentes, de la collecte des informations à leur transmission à la bonne personne.",
+        features: ["Agents IA sur mesure", "Automatisation de workflows", "Intégrations API", "Audit de process"]
+      },
+      {
+        id: "video",
+        name: "Production de vidéos courtes",
+        desc: "Production en série de TikToks, YouTube Shorts et Instagram Reels. Scripts, montage vertical, sous-titres et livraisons par lots selon votre besoin.",
+        features: ["Écriture de scripts", "Montage & motion", "Hooks & sous-titres", "Formats multi-plateformes"]
+      },
+      {
+        id: "web",
+        name: "Sites vitrine et pages de présentation",
+        desc: "Création de sites vitrine et de pages de présentation, intégration de formulaires et amélioration de parcours existants.",
+        features: ["Sites vitrine", "Pages de présentation", "Formulaires de contact", "Amélioration de parcours"]
+      },
+      {
+        id: "data",
+        name: "Annotation et transcription IA",
+        desc: "Classification de texte, transcription selon consignes et contrôle qualité. Consultez l’échantillon en français et en darija algérienne.",
+        features: ["Classification de texte", "Transcription", "Contrôle qualité"]
+      }
+    ],
+    faq: [
+      { q: "En combien de temps peut-on démarrer ?", a: "Nous convenons d’une date de démarrage après avoir défini les livrables et validé le devis." },
+      { q: "Comment sont structurés les tarifs ?", a: "Nous préparons un devis au forfait lorsque les livrables sont définis, et une proposition de suivi pour les besoins récurrents. Les livrables et les conditions figurent dans la proposition avant le démarrage." },
+      { q: "Travaillez-vous avec nos outils existants ?", a: "Oui. Nous nous intégrons à la stack que vous utilisez déjà (Slack, Notion, HubSpot, Google Workspace, API maison) au lieu de forcer une migration." },
+      { q: "Et si le projet est petit ?", a: "Petit, très bien. Nous vous disons honnêtement au premier appel si le projet est trop petit pour nous et vous orientons vers mieux quand c'est le cas." }
+    ]
+  },
+  contact: {
+    eyebrow: "Contact",
+    title: "Parlez-nous du projet.",
+    sub: "Décrivez votre objectif, le résultat attendu et votre échéance si vous en avez une.",
+    form: {
+      service: "Service souhaité",
+      serviceOptional: "À déterminer",
+      emailDirect: "Écrire à",
+      unavailable: "Pour discuter de votre projet, envoyez-nous un e-mail.",
+      errFieldLength: "Limitez chaque détail du projet à 300 caractères.",
+      errSend: "Le message n’a pas pu être envoyé. Réessayez ou écrivez-nous par e-mail.",
+      name: "Nom *",
+      namePh: "Votre nom",
+      email: "Email *",
+      emailPh: "vous@entreprise.com",
+      subject: "Sujet",
+      subjectPh: "De quoi s'agit-il ?",
+      message: "Message *",
+      messagePh: "Objectifs, délais, budget indicatif — tout ce qui est utile.",
+      submit: "Envoyer le message",
+      errRequired: "Merci de renseigner nom, email et message.",
+      errEmail: "Merci de saisir une adresse email valide."
+    },
+    info: [
+      { h: "Types de mission", p: "Forfait projet, retainer ou équipe dédiée — ce qui correspond à l'objectif." },
+      { h: "Localisation", p: "Remote-first — avec des clients dans le monde entier." }
+    ]
+  },
+  sent: {
+    title: "Message envoyé",
+    text: "Merci{comma} — votre message a bien été reçu et nous vous recontacterons.",
+    back: "Retour à l'accueil",
+    services: "Voir les services"
+  },
+  notFound: {
+    title: "404 — Page introuvable",
+    text: "La page que vous cherchez n'existe pas ou a été déplacée.",
+    back: "Retour à l'accueil",
+    contact: "Nous contacter"
+  },
+  footer: {
+    text: "Studio de services numériques piloté par l'IA. Nous construisons systèmes, contenus et produits qui font avancer les entreprises.",
+    company: "Entreprise",
+    services: "Services",
+    rights: "Tous droits réservés."
+  },
+  legal: {
+    eyebrow: "Légal",
+    title: "Mentions légales",
+    lastUpdated: "Dernière mise à jour : décembre 2026",
+    sections: [
+      { h: "1. Éditeur du site", p: "Le présent site est édité par The Wealthy Walk. Directeur de la publication : Benabderrahmane Lahouari. Email : hello@thewealthywalk.com." },
+      { h: "2. Hébergement", p: "Ce site est hébergé par Hostinger International Ltd, 61 Lordou Vironos, 6023 Larnaca, Chypre." },
+      { h: "3. Propriété intellectuelle", p: "L'ensemble des contenus du site (textes, graphiques, logos, code) est la propriété de The Wealthy Walk ou de ses ayants droit. Toute reproduction sans autorisation écrite préalable est interdite." },
+      { h: "4. Responsabilité", p: "The Wealthy Walk s'efforce d'assurer l'exactitude des informations publiées mais ne peut en garantir l'exhaustivité. L'utilisation du site se fait sous votre propre responsabilité." },
+      { h: "5. Droit applicable", p: "Les présentes mentions sont soumises au droit français. Tout relèvera de la compétence des tribunaux du ressort du siège de l'éditeur." }
+    ]
+  },
+  privacy: {
+    eyebrow: "Légal",
+    title: "Politique de confidentialité",
+    lastUpdated: "Dernière mise à jour : décembre 2026",
+    sections: [
+      {"h": "Demandes et candidatures", "p": "Les demandes clients et les candidatures au réseau sont envoyées par e-mail à The Wealthy Walk. Les coordonnées et détails d’un projet servent à répondre à la demande. Les informations transmises dans une candidature servent à examiner le profil et à contacter la personne au sujet de futurs projets. Pour toute question sur ces informations, écrivez à hello@thewealthywalk.com."},
+      { h: "1. Éditeur du site", p: "Le présent site est édité par The Wealthy Walk. Directeur de la publication : Benabderrahmane Lahouari. Email : hello@thewealthywalk.com." },
+      { h: "2. Hébergement", p: "Ce site est hébergé par Hostinger International Ltd, 61 Lordou Vironos, 6023 Larnaca, Chypre." },
+      { h: "3. Propriété intellectuelle", p: "L'ensemble des contenus du site (textes, graphiques, logos, code) est la propriété de The Wealthy Walk ou de ses ayants droit. Toute reproduction sans autorisation écrite préalable est interdite." },
+      { h: "4. Responsabilité", p: "The Wealthy Walk s'efforce d'assurer l'exactitude des informations publiées mais ne peut en garantir l'exhaustivité. L'utilisation du site se fait sous votre propre responsabilité." },
+      { h: "5. Droit applicable", p: "Les présentes mentions sont soumises au droit français. Tout relèvera de la compétence des tribunaux du ressort du siège de l'éditeur." }
+    ]
   }
 };

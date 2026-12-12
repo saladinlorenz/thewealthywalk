@@ -6,6 +6,8 @@
   </div>
 </section>
 
+<%- include('partials/video-proof') %>
+
 <section id="video-demo" class="container section" aria-labelledby="video-demo-title">
   <div class="studio-lab portfolio-video">
     <div>
@@ -18,7 +20,10 @@
   </div>
 </section>
 
-<section class="container section">
+<%- include('partials/annotation-spotlight') %>
+
+<section class="container section" aria-labelledby="web-work-title">
+  <div class="section-head"><h2 id="web-work-title"><%= t.siteOrganization.webWork %></h2></div>
   <%- include('partials/case-study') %>
 </section>
 

@@ -36,13 +36,15 @@
     <div class="form-group">
       <label for="service"><%= t.contact.form.service %></label>
       <select id="service" name="service">
-        <option value=""><%= t.contact.form.serviceOptional %></option>
-        <% t.services.list.forEach(function(service) { %>
+        <option value=""<% if (!values.service) { %> selected<% } %>><%= t.contact.form.serviceOptional %></option>
+        <% ['video', 'data', 'web', 'automation'].forEach(function(id) {
+          const service = t.services.list.find(item => item.id === id);
+        %>
         <option value="<%= service.id %>"<% if (values.service === service.id) { %> selected<% } %>><%= service.name %></option>
         <% }) %>
       </select>
     </div>
-    <fieldset class="contact-video-fields" data-video-fields<% if (values.service !== 'video') { %> hidden disabled<% } %>>
+    <fieldset class="contact-video-fields" data-service-fields="video"<% if (values.service !== 'video') { %> hidden disabled<% } %>>
       <legend><%= t.videoMarketing.meta.title %></legend>
       <div class="form-group">
         <label for="video-intent"><%= t.videoBrief.request %></label>
@@ -69,8 +71,15 @@
           <% }) %>
         </select>
       </div>
+      <%- include('partials/project-fields', { fields: t.projectFields.video }) %>
       <p class="contact-note"><%= t.videoMarketing.sampleNote %></p>
     </fieldset>
+    <% ['data', 'web'].forEach(function(id) { %>
+    <fieldset class="contact-video-fields" data-service-fields="<%= id %>"<% if (values.service !== id) { %> hidden disabled<% } %>>
+      <legend><%= t.services.list.find(item => item.id === id).name %></legend>
+      <%- include('partials/project-fields', { fields: t.projectFields[id] }) %>
+    </fieldset>
+    <% }) %>
     <div class="form-group">
       <label for="subject"><%= t.contact.form.subject %></label>
       <input id="subject" name="subject" type="text" placeholder="<%= t.contact.form.subjectPh %>" maxlength="160" value="<%= values.subject %>">

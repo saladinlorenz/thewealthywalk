@@ -25,6 +25,10 @@ function videoContext(req, values) {
   ];
 }
 
+function projectFields(req, service) {
+  return Object.hasOwn(req.t.projectFields, service) ? req.t.projectFields[service] : [];
+}
+
 function renderContact(req, res, values, status = 200, error) {
   const stageLabel = getStage(values.stage, req);
   const service = req.t.services.list.find(item => item.id === values.service);
@@ -50,7 +54,8 @@ function renderContact(req, res, values, status = 200, error) {
 
 router.get('/', (req, res) => {
   const { service, stage, offer, intent, format, cadence } = req.query;
-  return renderContact(req, res, { service, stage, offer, intent, format, cadence });
+  const selected = req.t.services.list.find(item => item.id === service);
+  return renderContact(req, res, { service: selected?.id || '', stage, offer, intent, format, cadence });
 });
 
 router.post('/', async (req, res) => {
@@ -60,10 +65,18 @@ router.post('/', async (req, res) => {
     values[field] = typeof req.body?.[field] === 'string' ? req.body[field].trim() : '';
   }
 
+  const fields = projectFields(req, values.service);
+  for (const { name } of fields) {
+    values[name] = typeof req.body?.[name] === 'string' ? req.body[name].trim() : '';
+  }
+
   const { name, email, subject, message, service, stage } = values;
   if (!mailer) return renderContact(req, res, values, 503, f.errSend);
   if (name.length < 2 || name.length > 120 || subject.length > 160 || message.length < 5 || message.length > 5000) {
     return renderContact(req, res, values, 400, f.errRequired);
+  }
+  if (fields.some(({ name }) => values[name].length > 300)) {
+    return renderContact(req, res, values, 400, f.errFieldLength);
   }
   if (email.length > 254 || !/^[^\s@<>]+@[^\s@<>]+\.[^\s@<>]+$/.test(email)) {
     return renderContact(req, res, values, 400, f.errEmail);
@@ -85,6 +98,7 @@ router.post('/', async (req, res) => {
         ...(offer ? [req.t.studio.offerLabel + ': ' + offer.name] : []),
         ...(stageLabel ? [req.t.studio.stage + ': ' + stageLabel] : []),
         ...videoContext(req, values),
+        ...fields.filter(field => values[field.name]).map(field => field.label + ': ' + values[field.name]),
         f.subject + ': ' + subject,
         '',
         message

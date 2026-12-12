@@ -5,8 +5,7 @@ const { servicePath } = require('../lib/servicePaths');
 const relatedPages = {
   automation: { url: '/ai-lab#calculator', title: t => t.home.lab.title },
   video: { url: '/blog/short-form-video-strategy', title: t => t.blog.articles.find(article => article.slug === 'short-form-video-strategy').title },
-  web: { url: '/website-audit', title: t => t.audit.title },
-  data: { url: '/data-annotation', title: t => t.dataAnnotation.navLabel }
+  web: { url: '/website-audit', title: t => t.audit.title }
 };
 
 router.get('/services', (req, res) => {

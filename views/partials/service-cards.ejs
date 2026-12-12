@@ -1,6 +1,8 @@
-  <div class="services-grid<%= (typeof excludeVideo !== 'undefined' && excludeVideo) ? ' services-directory' : '' %>">
-    <% t.services.list.forEach(function(s, i) { %>
-    <% if (typeof excludeVideo !== 'undefined' && excludeVideo && s.id === 'video') return; %>
+<div class="tool-grid">
+  <% serviceIds.forEach(function(id) {
+    const i = t.services.list.findIndex(service => service.id === id);
+    const s = t.services.list[i];
+  %>
     <article class="service-card" id="<%= s.id %>">
       <div class="card-icon" aria-hidden="true">
         <% if (i === 0) { %>

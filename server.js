@@ -66,14 +66,15 @@ app.set('views', path.join(__dirname, 'views'));
 // 📍 App routes
 app.use('/', require('./routes/index'));
 app.use('/about', require('./routes/about'));
+app.use('/', require('./routes/data-annotation'));
+app.use('/', require('./routes/annotator-network'));
 app.use('/', require('./routes/services'));
 app.use('/contact', require('./routes/contact'));
-app.use('/', require('./routes/data-annotation'));
 app.use('/blog', require('./routes/blog'));
 app.use('/', require('./routes/legal'));
 
 // 🤖 SEO
-const PAGES = ['/', '/about', '/services', '/contact', '/website-audit', '/ai-lab', '/portfolio', '/project-brief', '/blog', '/legal', '/privacy', '/data-annotation'];
+const PAGES = ['/', '/about', '/services', '/contact', '/website-audit', '/ai-lab', '/portfolio', '/project-brief', '/blog', '/legal', '/privacy', '/join-annotator-network'];
 
 app.get('/robots.txt', (req, res) => {
   res.type('text/plain').send(
