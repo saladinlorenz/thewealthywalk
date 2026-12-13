@@ -77,6 +77,7 @@ a { color: inherit; }
   font-weight: 600;
   text-decoration: none;
   letter-spacing: -0.01em;
+  white-space: nowrap;
 }
 
 .logo-mark {
@@ -100,6 +101,7 @@ a { color: inherit; }
   padding: 0.45rem 0.85rem;
   border-radius: 8px;
   transition: color 0.2s, background 0.2s;
+  white-space: nowrap;
 }
 
 .nav-links a:hover {
@@ -149,7 +151,11 @@ a { color: inherit; }
   color: #080c16;
   padding: 0.45rem 1rem;
   margin-left: 0.5rem;
+  white-space: nowrap;
 }
+
+.nav-links .btn.btn-outline { color: var(--text); }
+.nav-links .btn.btn-outline:hover { color: var(--text); background: var(--surface-hover); }
 
 .nav-links .btn:hover { background: #d2ddff; color: #080c16; }
 
@@ -1043,6 +1049,12 @@ fieldset legend { color: var(--accent); font-size: 1.25rem; font-weight: 600; ma
   .nav-links .btn { margin: .4rem 0 0; }
 }
 
+@media (min-width: 961px) and (max-width: 1250px) {
+  .nav-links { gap: .15rem; }
+  .nav-links a { font-size: .82rem; padding-inline: .55rem; }
+  .nav-links .btn { padding-inline: .7rem; margin-left: .25rem; }
+}
+
 @media (max-width: 850px) {
   .studio-hero-layout { grid-template-columns: 1fr; gap: 2rem; }
 }
@@ -1254,8 +1266,42 @@ fieldset legend { color: var(--accent); font-size: 1.25rem; font-weight: 600; ma
 .contact-video-fields legend { color: var(--accent); padding-inline: .35rem; }
 
 /* ---------- Data annotation page ---------- */
+.annotation-hero-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(18rem, .75fr);
+  gap: clamp(2rem, 7vw, 7rem);
+  align-items: center;
+}
+
+.annotation-hero-panel {
+  background: linear-gradient(145deg, rgb(30 48 82 / 82%), rgb(15 24 43 / 94%));
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-lg);
+  padding: clamp(1.35rem, 3vw, 2rem);
+  box-shadow: 0 22px 60px rgb(0 0 0 / 18%);
+}
+
+.annotation-hero-panel .panel-kicker {
+  color: var(--accent);
+  font-size: .72rem;
+  font-weight: 700;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  margin: 0 0 .8rem;
+}
+
+.annotation-hero-panel h2 { font-size: clamp(1.25rem, 2.2vw, 1.7rem); margin-bottom: .7rem; }
+.annotation-hero-panel > p:not(.panel-kicker) { color: var(--muted); margin-bottom: 1.2rem; }
+.annotation-hero-panel ol { list-style: none; counter-reset: delivery-step; display: grid; gap: .75rem; margin: 0; padding: 0; }
+.annotation-hero-panel li { counter-increment: delivery-step; display: grid; grid-template-columns: 1.7rem 1fr; gap: .65rem; align-items: start; color: var(--text); }
+.annotation-hero-panel li::before { content: counter(delivery-step); display: grid; place-items: center; width: 1.7rem; height: 1.7rem; border-radius: 50%; background: var(--accent); color: #080c16; font-size: .78rem; font-weight: 700; }
+.annotation-hero-panel li span { padding-top: .18rem; }
 .annotation-hero p { margin-inline: 0; max-width: 64ch; }
 .annotation-hero .eyebrow { display: inline-block; margin-bottom: .9rem; }
+
+@media (max-width: 850px) {
+  .annotation-hero-layout { grid-template-columns: 1fr; gap: 2rem; }
+}
 
 .annotation-quality .service-card h2,
 .annotation-requirements .service-card h2 {

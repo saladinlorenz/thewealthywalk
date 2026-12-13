@@ -991,6 +991,10 @@ module.exports = {
     eyebrow: "Data annotation",
     title: "Image, text and audio data labeling",
     intro: "A practical agency service for preparing labeled datasets with a defined scope, documented guidelines and review checkpoints.",
+    heroPanelKicker: "A reviewable workflow",
+    heroPanelTitle: "From brief to agreed export",
+    heroPanelIntro: "The project is checked at three clear points before a larger delivery.",
+    heroPanelSteps: ["Brief and taxonomy", "Representative pilot", "Reviewed batch and agreed export"],
     modalitiesTitle: "Three data modalities",
     modalities: [
       { title: "Image", text: "Classification, bounding boxes, polygons, segmentation and keypoints for computer vision workflows." },

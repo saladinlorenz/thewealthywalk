@@ -918,6 +918,10 @@ module.exports = {
     eyebrow: "Annotation de données",
     title: "Annotation d’images, de texte et audio",
     intro: "Un service d’agence pour préparer des jeux de données annotés avec un périmètre défini, des consignes documentées et des points de contrôle.",
+    heroPanelKicker: "Un workflow vérifiable",
+    heroPanelTitle: "Du brief à l’export convenu",
+    heroPanelIntro: "Le projet est contrôlé à trois étapes avant une livraison plus importante.",
+    heroPanelSteps: ["Brief et référentiel", "Pilote représentatif", "Lot revu et export convenu"],
     modalitiesTitle: "Trois modalités de données",
     modalities: [
       { title: "Image", text: "Classification, boîtes, polygones, segmentation et points clés pour les workflows de vision par ordinateur." },

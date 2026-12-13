@@ -6,15 +6,27 @@
       <a href="<%= urlFor('/services') %>"><%= t.nav.services %></a> <span>›</span>
       <span aria-current="page"><%= t.dataAnnotation.navLabel %></span>
     </nav>
-    <div class="annotation-hero">
-      <h1><%= t.dataAnnotation.title %></h1>
-      <p><%= t.dataAnnotation.intro %></p>
-      <p><strong><%= t.dataAnnotation.modalitiesTitle %></strong> · <%= Object.values(t.annotationPortfolio.languages).join(' · ') %></p>
-      <div class="hero-actions">
-        <a class="btn" href="#annotation-sample"><%= t.annotationPortfolio.view %></a>
-        <a class="btn btn-outline" href="<%= urlFor('/contact?service=data') %>"><%= t.dataAnnotation.pilotCta %></a>
+    <div class="annotation-hero-layout">
+      <div class="annotation-hero">
+        <h1><%= t.dataAnnotation.title %></h1>
+        <p><%= t.dataAnnotation.intro %></p>
+        <p><strong><%= t.dataAnnotation.modalitiesTitle %></strong> · <%= Object.values(t.annotationPortfolio.languages).join(' · ') %></p>
+        <div class="hero-actions">
+          <a class="btn" href="#annotation-sample"><%= t.annotationPortfolio.view %></a>
+          <a class="btn btn-outline" href="<%= urlFor('/contact?service=data') %>"><%= t.dataAnnotation.pilotCta %></a>
+        </div>
       </div>
-    </div>
+      <aside class="annotation-hero-panel">
+        <p class="panel-kicker"><%= t.dataAnnotation.heroPanelKicker %></p>
+        <h2><%= t.dataAnnotation.heroPanelTitle %></h2>
+        <p><%= t.dataAnnotation.heroPanelIntro %></p>
+        <ol>
+          <% t.dataAnnotation.heroPanelSteps.forEach(function(step) { %>
+          <li><span><%= step %></span></li>
+          <% }) %>
+        </ol>
+      </aside>
+      </div>
   </div>
 </section>
 
