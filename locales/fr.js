@@ -1260,6 +1260,18 @@ module.exports = {
     ],
     qualityTitle: "Qualité et confidentialité sont cadrées en amont",
     qualityText: "Les consignes écrites, les marqueurs d’incertitude et les points de seconde revue sont définis avec la tâche. Les accès, transferts, conservation et suppression sont discutés avant tout transfert de données client.",
+    visual: {
+      eyebrow: "OPÉRATIONS DATA",
+      title: "Un jeu de données revu vaut mieux qu’une pile d’étiquettes.",
+      text: "Chaque lot commence par une tâche claire, un petit échantillon test et une trace de revue visible.",
+      image: "IMAGE",
+      textLabel: "TEXTE",
+      audio: "AUDIO",
+      status: "LOT REVU",
+      statusValue: "Prêt pour l’export",
+      fields: ["consignes_v2", "marqueur_revue", "export_propre"]
+    },
+    proof: ["Image · texte · audio", "Français · darija algérienne", "Lots revus · exports propres"],
     work: {
       heading: "Réalisations",
       title: "The Wealthy Walk",
@@ -1354,6 +1366,9 @@ module.exports = {
     transparencyTitle: "Des attentes claires",
     transparencyText: "L’inscription est gratuite. Nous ne demandons ni pièce d’identité ni coordonnées bancaires dans ce formulaire, et aucun frais n’est nécessaire pour être considéré.",
     securityText: "Les données des candidats et les CV sont traités dans l’espace de recrutement protégé. Consultez la politique de confidentialité pour la collecte, l’usage, la conservation et la suppression.",
+    heroPanelTitle: "Vos compétences servent aussi hors annotation",
+    heroPanelText: "Nous cherchons des langues, des connaissances professionnelles et un travail soigneux — pas uniquement des années sur une plateforme.",
+    heroPanelItems: ["Français et darija algérienne", "Médical · juridique · mécanique · ingénierie", "Tâches image · texte · audio"],
     paymentTitle: "Comment la rémunération fonctionne",
     paymentText: "Une invitation précise le périmètre, la charge attendue, le tarif et les conditions de paiement avant votre acceptation. Vous pouvez refuser une invitation. Les missions et revenus dépendent des projets disponibles et de la qualification.",
     requirementsTitle: "Ce qu’il faut prévoir",

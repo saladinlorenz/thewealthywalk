@@ -1357,6 +1357,18 @@ module.exports = {
     ],
     qualityTitle: "Quality and confidentiality are scoped up front",
     qualityText: "Written guidelines, uncertainty flags and second review points are agreed with the task. Access, transfer, retention and deletion are discussed before client data moves.",
+    visual: {
+      eyebrow: "DATA OPERATIONS",
+      title: "A reviewed dataset is more than a pile of labels.",
+      text: "Every batch starts with a clear task, a small test set and a visible review trail.",
+      image: "IMAGE",
+      textLabel: "TEXT",
+      audio: "AUDIO",
+      status: "REVIEWED BATCH",
+      statusValue: "Ready for export",
+      fields: ["guideline_v2", "review_flag", "clean_export"]
+    },
+    proof: ["Image · text · audio", "French · Algerian Darija", "Reviewed batches · clean exports"],
     work: {
       heading: "Selected work",
       title: "The Wealthy Walk",
@@ -1451,6 +1463,9 @@ module.exports = {
     transparencyTitle: "Clear expectations",
     transparencyText: "Registration is free. We never ask for identity documents or bank details in this application, and no fee is required to be considered.",
     securityText: "Candidate data and CVs are handled in the protected recruitment area. See the privacy policy for collection, use, retention and deletion information.",
+    heroPanelTitle: "Your skills can be useful beyond annotation",
+    heroPanelText: "We look for language ability, professional knowledge and careful work — not only years on an annotation platform.",
+    heroPanelItems: ["French & Algerian Darija", "Medical · legal · mechanical · engineering", "Image · text · audio tasks"],
     paymentTitle: "How payment works",
     paymentText: "A project invitation states the task scope, expected workload, rate and payment terms before you accept. You can decline an invitation. Work and earnings depend on available projects and qualification.",
     requirementsTitle: "What you need",
