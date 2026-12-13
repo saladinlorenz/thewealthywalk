@@ -20,11 +20,11 @@ ADMIN_ALERT_EMAIL reçoit une alerte pour chaque nouvelle candidature si SMTP es
 
 ## Connexion
 
-Ouvrir /admin (ou /fr/admin) et utiliser ADMIN_USERNAME et le mot de passe correspondant à ADMIN_PASSWORD_HASH. L’authentification HTTP Basic protège aussi les CV, l’export et les actions de statut/note/suppression. /admin est exclu du robots.txt et reçoit noindex.
+Ouvrir /admin (ou /fr/admin) en HTTPS et utiliser ADMIN_USERNAME et le mot de passe correspondant à ADMIN_PASSWORD_HASH. En production, l’admin refuse les requêtes HTTP non chiffrées. L’authentification HTTP Basic protège aussi les CV, l’export et les actions de statut/note/suppression ; les tentatives échouées sont limitées, les actions POST utilisent un token CSRF et les réponses admin sont marquées no-store. /admin est exclu du robots.txt et reçoit noindex.
 
 MongoDB doit être connecté pour enregistrer une candidature et afficher la liste. Sans MONGODB_URI, les pages publiques restent disponibles et le formulaire indique que le service est momentanément indisponible.
 
-Les CV sont stockés dans PRIVATE_UPLOAD_DIR, jamais sous public/. Le type réel est vérifié par signature PDF ou par la structure ZIP minimale d’un DOCX avant écriture.
+Les CV sont stockés dans PRIVATE_UPLOAD_DIR, jamais sous public/ ; l’application refuse de démarrer si le chemin configuré se trouve dans public/. Le type réel est vérifié par signature PDF ou par la structure ZIP minimale d’un DOCX avant écriture. Le téléchargement passe par une route authentifiée et le nom stocké est généré aléatoirement.
 
 ## Test local sans identifiants externes
 

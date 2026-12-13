@@ -15,6 +15,9 @@ const allowedSkills = new Set([
 ]);
 const allowedTools = new Set(['CVAT', 'Label Studio', 'Labelbox', 'Other', 'Autre']);
 const experienceLevels = new Set(['beginner', 'under2', '2to5', 'over5']);
+const primarySpecialties = new Set(['image', 'text', 'audio']);
+const educationLevels = new Set(['none', 'secondary', 'vocational', 'bachelor', 'master', 'doctorate', 'other']);
+const professionalStatuses = new Set(['student', 'employed', 'self_employed', 'freelancer', 'job_seeking', 'other']);
 
 function stringValue(value) {
   return Array.isArray(value) ? String(value[0] || '').trim() : typeof value === 'string' ? value.trim() : '';
@@ -26,7 +29,12 @@ function arrayValue(value) {
 
 function valuesFromRequest(req) {
   const body = req.body || {};
-  const names = ['name', 'email', 'whatsapp', 'country', 'city', 'timezone', 'adult', 'experienceLevel', 'platforms', 'domains', 'education', 'portfolio', 'hours', 'slots', 'computer', 'internet', 'headset', 'rate', 'consent'];
+  const names = [
+    'name', 'email', 'whatsapp', 'country', 'city', 'timezone', 'adult', 'primarySpecialty', 'experienceLevel',
+    'platforms', 'domains', 'educationLevel', 'diploma', 'fieldOfStudy', 'institution', 'graduationYear',
+    'certifications', 'professionalStatus', 'currentOccupation', 'industryExpertise', 'professionalExperience', 'annotationVolume',
+    'qualityExperience', 'projectExample', 'portfolio', 'hours', 'slots', 'computer', 'internet', 'headset', 'rate', 'consent'
+  ];
   const values = Object.fromEntries(names.map(name => [name, stringValue(body[name])]));
   const languages = arrayValue(body.language).map((language, index) => ({
     language,
@@ -50,9 +58,13 @@ function validPortfolio(value) {
   try { return ['http:', 'https:'].includes(new URL(value).protocol); } catch { return false; }
 }
 
+function validOptionalText(value, max) {
+  return !value || value.length <= max;
+}
+
 function validateApplication(application) {
   const { values, languages, skills, cv } = application;
-  const required = ['name', 'email', 'country', 'timezone', 'adult', 'experienceLevel', 'hours', 'computer'];
+  const required = ['name', 'email', 'country', 'timezone', 'adult', 'primarySpecialty', 'experienceLevel', 'hours', 'computer'];
   const validEmail = /^[^\s@<>]+@[^\s@<>]+\.[^\s@<>]+$/.test(values.email) && values.email.length <= 254;
   const validLanguages = languages.length > 0 && languages.every(language =>
     language.language.length >= 2 && language.language.length <= 80 &&
@@ -60,11 +72,18 @@ function validateApplication(application) {
   );
   const validHours = Number.isInteger(Number(values.hours)) && Number(values.hours) >= 1 && Number(values.hours) <= 168;
   const validRate = values.rate === '' || (Number.isFinite(Number(values.rate)) && Number(values.rate) >= 0 && Number(values.rate) <= 10000);
+  const validGraduationYear = values.graduationYear === '' || (/^\d{4}$/.test(values.graduationYear) && Number(values.graduationYear) >= 1900 && Number(values.graduationYear) <= new Date().getFullYear() + 10);
   const validCv = !cv || (cv.size <= 5 * 1024 * 1024 && /\.(pdf|docx)$/i.test(cv.originalname));
   return required.every(field => values[field].length > 0) &&
     values.name.length >= 2 && values.name.length <= 120 &&
     validEmail && values.adult === 'yes' && values.consent === 'yes' &&
-    validLanguages && skills.length > 0 && experienceLevels.has(values.experienceLevel) &&
+    validLanguages && skills.length > 0 && primarySpecialties.has(values.primarySpecialty) && experienceLevels.has(values.experienceLevel) &&
+    (!values.educationLevel || educationLevels.has(values.educationLevel)) &&
+    (!values.professionalStatus || professionalStatuses.has(values.professionalStatus)) && validGraduationYear &&
+    validOptionalText(values.platforms, 1000) && validOptionalText(values.domains, 1500) && validOptionalText(values.diploma, 200) &&
+    validOptionalText(values.fieldOfStudy, 200) && validOptionalText(values.institution, 200) && validOptionalText(values.certifications, 1000) &&
+    validOptionalText(values.currentOccupation, 200) && validOptionalText(values.industryExpertise, 1200) && validOptionalText(values.professionalExperience, 1500) &&
+    validOptionalText(values.annotationVolume, 300) && validOptionalText(values.qualityExperience, 1500) && validOptionalText(values.projectExample, 1500) &&
     validHours && validRate && validPortfolio(values.portfolio) && validCv;
 }
 
