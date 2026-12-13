@@ -4,9 +4,9 @@ module.exports = {
   switchTo: "en",
   meta: {
     home: {
-      title: "Transformez votre tableur en vidéos courtes prêtes à publier.",
+      title: "Annotation de données image, texte et audio",
       description:
-        "Production de Shorts, TikToks et Reels en volume, automatisation IA, sites web et services data pour PME et équipes marketing."
+        "Service d’agence pour annoter des jeux de données image, texte et audio, avec pilote cadré, contrôles qualité et formats de livraison convenus."
     },
     about: {
       title: "À propos",
