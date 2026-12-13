@@ -9,7 +9,7 @@
     "build": "echo 'No build step'"
   },
   "engines": {
-    "node": "20"
+    "node": ">=20.19.0"
   },
   "dependencies": {
     "cookie-parser": "^1.4.7",
@@ -18,11 +18,16 @@
     "ejs": "^3.1.9",
     "express": "^4.18.2",
     "helmet": "^7.1.0",
-    "mongoose": "^8.0.0",
+    "mongoose": "^9.13.4",
     "morgan": "^1.10.0",
-    "nodemailer": "^10.6.3"
+    "nodemailer": "^10.6.6"
   },
   "devDependencies": {
     "nodemon": "^3.0.1"
+  },
+  "overrides": {
+    "nodemon": {
+      "minimatch": "11.0.12"
+    }
   }
 }
