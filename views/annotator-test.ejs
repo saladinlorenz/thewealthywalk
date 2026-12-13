@@ -1,0 +1,27 @@
+<%- include('partials/header') %>
+<section class="page-hero">
+  <div class="container">
+    <span class="eyebrow"><%= t.annotatorTests.eyebrow %></span>
+    <h1><%= t.annotatorTests.title %></h1>
+    <p><%= t.annotatorTests.description %></p>
+  </div>
+</section>
+<section class="container section">
+  <div class="test-switcher">
+    <% ['image', 'text', 'audio'].forEach(function(item) { %><a class="btn btn-outline btn-small<%= item === specialty ? ' active' : '' %>" href="<%= urlFor('/annotator-test?specialty=' + item) %>"><%= t.annotatorTests.specialties[item] %></a><% }) %>
+  </div>
+  <% if (result) { %>
+    <% if (result.invalid) { %><p class="form-error" role="alert"><%= t.annotatorTests.invalid %></p><% } else { %><p class="form-success" role="status"><%= t.annotatorTests.result.replace('{correct}', result.correct).replace('{total}', result.total).replace('{percent}', result.percent) %></p><% } %>
+  <% } %>
+  <form method="post" action="<%= urlFor('/annotator-test') %>" class="service-card annotation-test-form">
+    <input type="hidden" name="specialty" value="<%= specialty %>">
+    <% questions.forEach(function(question, index) { %>
+      <fieldset>
+        <legend><%= index + 1 %>. <%= question.prompt %></legend>
+        <% question.options.forEach(function(option, optionIndex) { %><label class="test-option"><input type="radio" name="<%= question.id %>" value="<%= optionIndex %>" required> <%= option %></label><% }) %>
+      </fieldset>
+    <% }) %>
+    <button class="btn" type="submit"><%= t.annotatorTests.submit %></button>
+  </form>
+</section>
+<%- include('partials/footer') %>

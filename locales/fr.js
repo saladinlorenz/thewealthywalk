@@ -652,6 +652,15 @@ module.exports = {
     "invalid": "Vérifiez les champs obligatoires, les niveaux de langue, les spécialités, le CV et le consentement.",
     "subject": "Candidature au réseau d’annotateurs"
   },
+  annotatorTests: {
+    eyebrow: "Test de démonstration",
+    title: "Mini-tests par spécialité",
+    description: "Ces tests de cinq questions sont des démonstrations. Les réponses sont corrigées côté serveur et ne figurent pas dans le code de la page.",
+    specialties: { image: "Image", text: "Texte", audio: "Audio" },
+    submit: "Corriger mes réponses",
+    invalid: "Choisissez une spécialité valide.",
+    result: "Score : {correct}/{total} ({percent} %)."
+  },
   admin: {
     title: "Candidatures d’annotateurs",
     description: "Espace d’administration privé",
@@ -849,6 +858,16 @@ module.exports = {
     pilotText: "Partagez la tâche, un échantillon représentatif et le résultat attendu. Nous définissons les critères d’acceptation et la revue avant un lot plus important.",
     pilotCta: "Démarrer un pilote",
     joinCta: "Rejoindre le réseau",
+    demosTitle: "Démonstrations",
+    demosIntro: "Exemples synthétiques uniquement. Ils illustrent le format d’annotation et ne constituent ni un travail client ni une promesse de performance.",
+    demoLabel: "Démonstration",
+    imageDemoTitle: "Boîtes et polygones sur image",
+    imageDemoAlt: "Exemple synthétique d’annotation d’image avec une boîte et un polygone",
+    imageDemoText: "La boîte et le polygone sont des exemples synthétiques simples pour expliquer les exports géométriques.",
+    audioDemoTitle: "Transcription audio, locuteurs et horodatage",
+    audioDemoTodo: "À FAIRE : ajouter un fichier audio libre de droits ou fourni avant de publier un lecteur audio. Le tableau ci-dessous est une démonstration de transcription synthétique.",
+    audioTestCta: "Essayer le mini-test audio",
+    miniTest: "Passer le mini-test",
     ctaClient: "Je cherche des annotateurs",
     ctaAnnotator: "Je veux annoter",
     tasksTitle: "Modalités et types de tâches",

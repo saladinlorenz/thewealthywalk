@@ -99,13 +99,44 @@
 <section class="container section" aria-labelledby="tasks-title">
   <div class="section-head"><h2 id="tasks-title"><%= t.dataAnnotation.tasksTitle %></h2></div>
   <div class="services-grid">
-    <% t.dataAnnotation.tasks.forEach(function(task) { %>
-    <article class="service-card"><h3><%= task.title %></h3><p><%= task.text %></p></article>
+    <% t.dataAnnotation.tasks.forEach(function(task, index) { %>
+    <article class="service-card"><h3><%= task.title %></h3><p><%= task.text %></p><a class="card-link" href="<%= urlFor('/annotator-test?specialty=' + ['image', 'text', 'audio'][index]) %>"><%= t.dataAnnotation.miniTest %> →</a></article>
     <% }) %>
   </div>
   <div class="contact-note">
     <h3><%= t.annotationPortfolio.transcriptionTitle %></h3>
     <p><%= t.annotationPortfolio.transcriptionText %></p>
+  </div>
+</section>
+
+<section class="container section demos-section" aria-labelledby="demos-title">
+  <div class="section-head">
+    <h2 id="demos-title"><%= t.dataAnnotation.demosTitle %></h2>
+    <p><%= t.dataAnnotation.demosIntro %></p>
+  </div>
+  <div class="tool-grid">
+    <article class="service-card">
+      <h3><%= t.dataAnnotation.imageDemoTitle %></h3>
+      <p class="demo-label"><%= t.dataAnnotation.demoLabel %></p>
+      <svg class="image-label-demo" viewBox="0 0 520 260" role="img" aria-label="<%= t.dataAnnotation.imageDemoAlt %>">
+        <rect width="520" height="260" rx="14" fill="#182640"/>
+        <rect x="65" y="55" width="160" height="125" fill="none" stroke="#a6bbff" stroke-width="4"/>
+        <polygon points="300,60 450,90 415,205 280,180" fill="none" stroke="#6ee7b7" stroke-width="4"/>
+        <text x="65" y="42" fill="#a6bbff" font-size="16">vehicle · box</text>
+        <text x="280" y="225" fill="#6ee7b7" font-size="16">region · polygon</text>
+      </svg>
+      <p><%= t.dataAnnotation.imageDemoText %></p>
+    </article>
+    <article class="service-card">
+      <h3><%= t.dataAnnotation.audioDemoTitle %></h3>
+      <p class="demo-label"><%= t.dataAnnotation.demoLabel %></p>
+      <p class="audio-todo"><%= t.dataAnnotation.audioDemoTodo %></p>
+      <table class="demo-transcript"><thead><tr><th>Start</th><th>End</th><th>Speaker</th><th>Transcript</th></tr></thead><tbody>
+        <tr><td>00:00.0</td><td>00:03.2</td><td>Speaker 1</td><td lang="fr">Bonjour, je confirme la commande.</td></tr>
+        <tr><td>00:03.3</td><td>00:05.1</td><td>Speaker 2</td><td lang="ar-DZ">صح، نراجعها الآن.</td></tr>
+      </tbody></table>
+      <p><a class="card-link" href="<%= urlFor('/annotator-test?specialty=audio') %>"><%= t.dataAnnotation.audioTestCta %> →</a></p>
+    </article>
   </div>
 </section>
 

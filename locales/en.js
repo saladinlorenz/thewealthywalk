@@ -699,6 +699,15 @@ module.exports = {
     "invalid": "Check the required fields, language levels, specialties, CV format and consent.",
     "subject": "Annotator network application"
   },
+  annotatorTests: {
+    eyebrow: "Demonstration assessment",
+    title: "Mini-tests by specialty",
+    description: "These five-question tests are demonstrations. Answers are checked on the server and are not included in the page source.",
+    specialties: { image: "Image", text: "Text", audio: "Audio" },
+    submit: "Check my answers",
+    invalid: "Choose a valid specialty.",
+    result: "Score: {correct}/{total} ({percent}%)."
+  },
   admin: {
     title: "Annotator applications",
     description: "Private administration area",
@@ -896,6 +905,16 @@ module.exports = {
     pilotText: "Share the task, a representative sample and the expected output. We define the acceptance criteria and review process before a larger batch.",
     pilotCta: "Start a pilot",
     joinCta: "Join as annotator",
+    demosTitle: "Demonstrations",
+    demosIntro: "Synthetic examples only. They illustrate the annotation format and are not client work or performance claims.",
+    demoLabel: "Demonstration",
+    imageDemoTitle: "Image boxes and polygons",
+    imageDemoAlt: "Synthetic image labeling example with a bounding box and polygon",
+    imageDemoText: "The box and polygon are intentionally simple synthetic examples for explaining geometry exports.",
+    audioDemoTitle: "Audio transcription, speakers and timestamps",
+    audioDemoTodo: "TODO: add a rights-cleared or supplied audio file before publishing an audio player. The table below is a synthetic transcript demonstration.",
+    audioTestCta: "Try the audio mini-test",
+    miniTest: "Take the mini-test",
     ctaClient: "I need annotators",
     ctaAnnotator: "I want to annotate",
     tasksTitle: "Modalities and task types",

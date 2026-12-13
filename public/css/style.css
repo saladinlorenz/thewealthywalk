@@ -1264,6 +1264,18 @@ fieldset legend { color: var(--accent); font-size: 1.25rem; font-weight: 600; ma
 
 .annotation-requirements .feature-list { margin-top: 1.15rem; }
 .annotation-form .btn-block { margin-top: .25rem; }
+.demo-label { color: var(--accent); font-size: .75rem; text-transform: uppercase; letter-spacing: .08em; font-weight: 700; }
+.image-label-demo { display: block; width: 100%; height: auto; margin: 1rem 0; border: 1px solid var(--border); border-radius: var(--radius); }
+.audio-todo { color: #fcd34d; border-left: 2px solid #fcd34d; padding-left: .75rem; }
+.demo-transcript { width: 100%; border-collapse: collapse; font-size: .82rem; margin: 1rem 0; }
+.demo-transcript th, .demo-transcript td { padding: .45rem; text-align: left; border-bottom: 1px solid var(--border); vertical-align: top; }
+.demo-transcript th { color: var(--accent); }
+.test-switcher { display: flex; gap: .6rem; flex-wrap: wrap; margin-bottom: 1.2rem; }
+.test-switcher .active { background: var(--accent-soft); border-color: var(--accent); }
+.annotation-test-form { display: grid; gap: 1.5rem; max-width: 760px; margin-inline: auto; }
+.annotation-test-form fieldset { border-bottom: 1px solid var(--border); padding-bottom: 1rem; }
+.annotation-test-form legend { color: var(--text); font-size: 1rem; }
+.test-option { display: block; color: var(--muted); padding: .35rem 0; }
 
 @media (max-width: 768px) {
   .form-row { grid-template-columns: 1fr; }
