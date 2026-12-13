@@ -1275,7 +1275,7 @@ module.exports = {
     eyebrow: "Réseau d’annotateurs",
     title: "Un espace séparé pour les annotateurs",
     intro: "Présentez vos langues, vos connaissances métier, votre expérience et vos disponibilités. Nous examinons les profils avant d’inviter les candidats à un test lié à un projet.",
-    apply: "Compléter mon profil",
+    apply: "S’inscrire comme annotateur",
     account: "Connexion candidat",
     processLabel: "Le parcours de sélection",
     processTitle: "Du profil à l’invitation projet",
@@ -1284,6 +1284,13 @@ module.exports = {
       { title: "Nous examinons le profil", text: "Nous regardons les informations fournies, les disponibilités, le matériel et les types de missions possibles. Un profil ne garantit ni mission ni revenu." },
       { title: "Passez un test pertinent", text: "Lorsqu’un projet correspond, nous pouvons proposer un court test de qualification. L’invitation précise le périmètre, les conditions et la rémunération avant acceptation." },
       { title: "Rejoignez un projet cadré", text: "Les annotateurs retenus reçoivent les consignes du projet, les règles d’accès et les attentes qualité avant tout travail sur les données client." }
+    ],
+    opportunitiesLabel: "Avant de s’inscrire",
+    opportunitiesTitle: "À quoi l’opportunité peut ressembler",
+    opportunities: [
+      { title: "Des missions rémunérées possibles", text: "Les contributeurs retenus peuvent être invités à des missions rémunérées d’annotation ou de transcription. Chaque invitation précise le périmètre, la disponibilité attendue, la rémunération et les conditions de paiement avant acceptation." },
+      { title: "Les connaissances métier comptent", text: "Une expertise médicale, juridique, financière, mécanique, en ingénierie ou dans un autre domaine peut être utile, même si l’annotation est nouvelle pour vous." },
+      { title: "Inscription gratuite, sans promesse", text: "Créer un profil ne coûte rien. Cela ne garantit ni mission, ni réponse, ni revenu ; nous contactons les profils lorsqu’ils correspondent à un besoin réel." }
     ],
     transparencyTitle: "Des attentes claires",
     transparencyText: "L’inscription est gratuite. Nous ne demandons ni pièce d’identité ni coordonnées bancaires dans ce formulaire, et aucun frais n’est nécessaire pour être considéré.",

@@ -1348,7 +1348,7 @@ module.exports = {
     eyebrow: "Annotator network",
     title: "A separate space for annotators",
     intro: "Share your languages, subject-matter knowledge, experience and availability. We review profiles before inviting candidates to a project-specific test.",
-    apply: "Complete your profile",
+    apply: "Sign up as an annotator",
     account: "Candidate login",
     processLabel: "The selection path",
     processTitle: "From profile to project invitation",
@@ -1357,6 +1357,13 @@ module.exports = {
       { title: "We review the profile", text: "We look at the information provided, availability, equipment and the type of work that may fit. A profile is not a promise of a mission or income." },
       { title: "Complete a relevant test", text: "When a project is suitable, we can invite you to a short qualification test. The project invitation states its scope, conditions and remuneration before acceptance." },
       { title: "Join a scoped project", text: "Selected annotators receive project instructions, access rules and quality expectations before working on client data." }
+    ],
+    opportunitiesLabel: "Before you apply",
+    opportunitiesTitle: "What the opportunity can look like",
+    opportunities: [
+      { title: "Paid project invitations", text: "Selected contributors may be invited to paid annotation or transcription work. Each invitation states the scope, expected availability, compensation and payment conditions before acceptance." },
+      { title: "Domain expertise matters", text: "Medical, legal, financial, mechanical, engineering and other professional knowledge can be useful, even when annotation is new to you." },
+      { title: "Free registration, no promise", text: "Creating a profile costs nothing. It does not guarantee a project, a response or income; we contact people when their profile fits a real need." }
     ],
     transparencyTitle: "Clear expectations",
     transparencyText: "Registration is free. We never ask for identity documents or bank details in this application, and no fee is required to be considered.",

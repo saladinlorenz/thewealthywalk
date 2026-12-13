@@ -28,6 +28,21 @@
   </div>
 </section>
 
+<section class="container section annotator-opportunity">
+  <div class="section-head">
+    <span class="section-head-label"><%= t.forAnnotators.opportunitiesLabel %></span>
+    <h2><%= t.forAnnotators.opportunitiesTitle %></h2>
+  </div>
+  <div class="audience-grid">
+    <% t.forAnnotators.opportunities.forEach(function(opportunity) { %>
+    <article class="audience-card">
+      <h3><%= opportunity.title %></h3>
+      <p><%= opportunity.text %></p>
+    </article>
+    <% }) %>
+  </div>
+</section>
+
 <section class="container section annotator-landing-note">
   <div class="service-card">
     <h2><%= t.forAnnotators.transparencyTitle %></h2>
