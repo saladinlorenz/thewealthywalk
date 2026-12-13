@@ -10,4 +10,4 @@ Le score interne est sur 100 :
 | Disponibilité | 10 | 20 h ou plus=10, 10–19 h=7, 5–9 h=4, moins de 5 h=2. |
 | Matériel | 10 | Ordinateur=6, casque=4. |
 
-Tant qu’aucun test n’est enregistré dans la collection test_results, l’admin affiche score / 60 et « score partiel sur 60 ». Le score est calculé côté serveur dans lib/scoring.js et recalculé lorsqu’un résultat de test sera ajouté en phase 4.
+Tant qu’aucun test n’est enregistré dans la collection test_results, l’admin affiche score / 60 et « score partiel sur 60 ». Le score est calculé côté serveur dans lib/scoring.js ; lorsqu’un mini-test est envoyé avec l’identifiant du candidat, une ligne est créée dans test_results et le score est recalculé sur 100.

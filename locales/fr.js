@@ -660,7 +660,8 @@ module.exports = {
     specialties: { image: "Image", text: "Texte", audio: "Audio" },
     submit: "Corriger mes réponses",
     invalid: "Choisissez une spécialité valide.",
-    result: "Score : {correct}/{total} ({percent} %)."
+    result: "Score : {correct}/{total} ({percent} %).",
+    saved: "Ce résultat a été enregistré dans la fiche du candidat."
   },
   admin: {
     title: "Candidatures d’annotateurs",
@@ -704,6 +705,8 @@ module.exports = {
     saved: "Enregistré.",
     scoreBreakdown: "Détail du score",
     test: "Test",
+    tests: "Tests",
+    takeTest: "Ouvrir le test",
     noTest: "Pas encore de test"
   },
   projectFields: {
@@ -866,7 +869,7 @@ module.exports = {
     imageDemoAlt: "Exemple synthétique d’annotation d’image avec une boîte et un polygone",
     imageDemoText: "La boîte et le polygone sont des exemples synthétiques simples pour expliquer les exports géométriques.",
     audioDemoTitle: "Transcription audio, locuteurs et horodatage",
-    audioDemoTodo: "À FAIRE : ajouter un fichier audio libre de droits ou fourni avant de publier un lecteur audio. Le tableau ci-dessous est une démonstration de transcription synthétique.",
+    audioDemoSynthetic: "Audio de repérage synthétique généré par cette page ; il contient des tonalités, pas de voix humaine ni de données client.",
     audioTestCta: "Essayer le mini-test audio",
     miniTest: "Passer le mini-test",
     ctaClient: "Je cherche des annotateurs",

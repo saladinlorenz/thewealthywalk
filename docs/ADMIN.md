@@ -25,3 +25,7 @@ Ouvrir /admin (ou /fr/admin) et utiliser ADMIN_USERNAME et le mot de passe corre
 MongoDB doit être connecté pour enregistrer une candidature et afficher la liste. Sans MONGODB_URI, les pages publiques restent disponibles et le formulaire indique que le service est momentanément indisponible.
 
 Les CV sont stockés dans PRIVATE_UPLOAD_DIR, jamais sous public/. Le type réel est vérifié par signature PDF ou par la structure ZIP minimale d’un DOCX avant écriture.
+
+## Test local sans identifiants externes
+
+Pour vérifier le parcours complet avant de renseigner MongoDB et SMTP, lancer le serveur avec DEV_MEMORY_DB=1, ADMIN_USERNAME et un ADMIN_PASSWORD_HASH. Ce mode conserve les candidatures uniquement en mémoire du processus et ne doit pas être utilisé en production. Le script node scripts/integration-memory.js vérifie candidature, admin, score, résultat de test et doublon e-mail ; il utilise TEST_ADMIN_USERNAME et TEST_ADMIN_PASSWORD.

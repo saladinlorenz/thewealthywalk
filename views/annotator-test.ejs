@@ -11,10 +11,11 @@
     <% ['image', 'text', 'audio'].forEach(function(item) { %><a class="btn btn-outline btn-small<%= item === specialty ? ' active' : '' %>" href="<%= urlFor('/annotator-test?specialty=' + item) %>"><%= t.annotatorTests.specialties[item] %></a><% }) %>
   </div>
   <% if (result) { %>
-    <% if (result.invalid) { %><p class="form-error" role="alert"><%= t.annotatorTests.invalid %></p><% } else { %><p class="form-success" role="status"><%= t.annotatorTests.result.replace('{correct}', result.correct).replace('{total}', result.total).replace('{percent}', result.percent) %></p><% } %>
+    <% if (result.invalid) { %><p class="form-error" role="alert"><%= t.annotatorTests.invalid %></p><% } else { %><p class="form-success" role="status"><%= t.annotatorTests.result.replace('{correct}', result.correct).replace('{total}', result.total).replace('{percent}', result.percent) %><% if (result.saved) { %> <%= t.annotatorTests.saved %><% } %></p><% } %>
   <% } %>
   <form method="post" action="<%= urlFor('/annotator-test') %>" class="service-card annotation-test-form">
     <input type="hidden" name="specialty" value="<%= specialty %>">
+    <% if (applicantId) { %><input type="hidden" name="applicant" value="<%= applicantId %>"><% } %>
     <% questions.forEach(function(question, index) { %>
       <fieldset>
         <legend><%= index + 1 %>. <%= question.prompt %></legend>
