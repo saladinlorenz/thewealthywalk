@@ -145,9 +145,6 @@
           { path: '/services/data', title: t.nav.dataLabeling },
           { path: '/security', title: t.nav.security },
           { path: '/for-annotators', title: t.nav.joinUs },
-          { path: '/portfolio', title: t.studio.portfolio },
-          { path: '/ai-lab', title: 'AI Lab' },
-          { path: '/blog', title: t.studio.insights },
           { path: '/about', title: t.nav.about }
         ].forEach(function(item) { %>
         <a href="<%= urlFor(item.path) %>"<% if (pagePath === item.path || pagePath.startsWith(item.path + '/') || (item.path === '/services' && canonicalPath === serviceUrl('video'))) { %> aria-current="<%= pagePath === item.path ? 'page' : 'true' %>"<% } %>><%= item.title %></a>
