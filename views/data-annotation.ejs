@@ -9,12 +9,21 @@
     <div class="annotation-hero">
       <h1><%= t.dataAnnotation.title %></h1>
       <p><%= t.dataAnnotation.intro %></p>
-      <p><strong><%= t.annotationPortfolio.languagesTitle %></strong> · <%= Object.values(t.annotationPortfolio.languages).join(' · ') %></p>
+      <p><strong><%= t.dataAnnotation.modalitiesTitle %></strong> · <%= Object.values(t.annotationPortfolio.languages).join(' · ') %></p>
       <div class="hero-actions">
         <a class="btn" href="#annotation-sample"><%= t.annotationPortfolio.view %></a>
-        <a class="btn btn-outline" href="<%= urlFor('/contact?service=data') %>"><%= t.annotationPortfolio.contact %></a>
+        <a class="btn btn-outline" href="<%= urlFor('/contact?service=data') %>"><%= t.dataAnnotation.pilotCta %></a>
       </div>
     </div>
+  </div>
+</section>
+
+<section class="container section" aria-labelledby="modalities-title">
+  <div class="section-head"><h2 id="modalities-title"><%= t.dataAnnotation.modalitiesTitle %></h2></div>
+  <div class="services-grid">
+    <% t.dataAnnotation.modalities.forEach(function(modality) { %>
+    <article class="service-card"><h3><%= modality.title %></h3><p><%= modality.text %></p></article>
+    <% }) %>
   </div>
 </section>
 
@@ -59,8 +68,8 @@
 <section class="container section annotation-quality" aria-labelledby="process-title">
   <div class="tool-grid">
     <div class="service-card">
-      <h2 id="process-title"><%= t.dataAnnotation.processTitle %></h2>
-      <p class="card-lead"><%= t.dataAnnotation.processIntro %></p>
+    <h2 id="process-title"><%= t.dataAnnotation.methodTitle %></h2>
+    <p class="card-lead"><%= t.dataAnnotation.methodIntro %></p>
       <ol class="annotation-steps">
         <% t.dataAnnotation.process.forEach(function(step) { %>
         <li><h3><%= step.title %></h3><p><%= step.text %></p></li>
@@ -73,6 +82,17 @@
         <% t.dataAnnotation.quality.forEach(function(item) { %><li><%= item %></li><% }) %>
       </ul>
     </div>
+  </div>
+</section>
+
+<section class="container section tool-grid" aria-labelledby="delivery-title">
+  <div class="service-card">
+    <h2 id="delivery-title"><%= t.dataAnnotation.deliveryTitle %></h2>
+    <ul class="feature-list"><% t.dataAnnotation.delivery.forEach(function(item) { %><li><%= item %></li><% }) %></ul>
+  </div>
+  <div class="service-card">
+    <h2><%= t.dataAnnotation.privacyTitle %></h2>
+    <p><%= t.dataAnnotation.privacy %></p>
   </div>
 </section>
 
@@ -91,11 +111,11 @@
 
 <section id="form-client" class="cta-band annotation-form">
   <div class="container">
-    <h2><%= t.siteOrganization.pilotTitle %></h2>
-    <p><%= t.siteOrganization.pilotText %></p>
+    <h2><%= t.dataAnnotation.pilotTitle %></h2>
+    <p><%= t.dataAnnotation.pilotText %></p>
     <a href="<%= urlFor('/contact?service=data') %>" class="btn"><%= t.annotationPortfolio.contact %></a>
     <div id="form-annotator" class="annotation-form">
-      <a href="<%= urlFor('/join-annotator-network') %>" class="card-link"><%= t.siteOrganization.joinMeta.title %> →</a>
+      <a href="<%= urlFor('/join-annotator-network') %>" class="card-link"><%= t.dataAnnotation.joinCta %> →</a>
     </div>
   </div>
 </section>

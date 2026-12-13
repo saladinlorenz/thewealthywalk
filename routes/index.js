@@ -2,7 +2,7 @@ const express = require('express');
 const router = express.Router();
 
 router.get('/', (req, res) => {
-  const latestArticles = [...req.t.blog.articles]
+  const latestArticles = [...req.t.blog.articles].filter(article => article.published !== false)
     .sort((a, b) => b.date.localeCompare(a.date))
     .slice(0, 3);
   res.render('index', { meta: req.t.meta.home, latestArticles });

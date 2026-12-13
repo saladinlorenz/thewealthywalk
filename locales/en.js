@@ -4,9 +4,9 @@ module.exports = {
   switchTo: "fr",
   meta: {
     home: {
-      title: "Turn your spreadsheet into ready-to-post short videos.",
+      title: "Image, text and audio data labeling",
       description:
-        "Bulk Shorts, TikTok and Reels production, AI automation, websites and data services for small businesses and marketing teams."
+        "Agency data labeling for image, text and audio datasets, with a scoped pilot, quality checks and agreed delivery formats."
     },
     about: {
       title: "About",
@@ -44,7 +44,7 @@ module.exports = {
       description: "The page you are looking for does not exist."
     }
   },
-  nav: { home: "Home", about: "About", services: "Services", blog: "Blog", contact: "Contact" },
+  nav: { home: "Home", about: "About", services: "Services", dataLabeling: "Data Labeling", joinUs: "Join us", blog: "Blog", contact: "Contact" },
   consent: {
     text: "We use Google Analytics (with your consent) to understand how the site is used. No advertising cookies.",
     accept: "Accept analytics",
@@ -173,6 +173,7 @@ module.exports = {
       // Week 2 articles
       {
         slug: "spreadsheet-30-shorts",
+        published: false,
         title: "How to turn a spreadsheet into 30 Shorts",
         date: "2026-12-17",
         readTime: "7",
@@ -186,6 +187,7 @@ module.exports = {
       },
       {
         slug: "scope-paid-transcription-pilot",
+        published: false,
         title: "How to scope a paid transcription pilot",
         date: "2026-12-17",
         readTime: "6",
@@ -200,6 +202,7 @@ module.exports = {
       // Week 3 articles
       {
         slug: "bulk-video-brief",
+        published: false,
         title: "What to include in a bulk video brief",
         date: "2026-12-24",
         readTime: "5",
@@ -213,6 +216,7 @@ module.exports = {
       },
       {
         slug: "darija-french-code-switching",
+        published: false,
         title: "How to handle Darija–French code-switching in transcripts",
         date: "2026-12-24",
         readTime: "6",
@@ -227,6 +231,7 @@ module.exports = {
       // Week 4 articles
       {
         slug: "agencies-review-first-five",
+        published: false,
         title: "How agencies review the first five videos in a batch",
         date: "2027-01-07",
         readTime: "5",
@@ -240,6 +245,7 @@ module.exports = {
       },
       {
         slug: "transcription-qa-checklist",
+        published: false,
         title: "Transcription QA checklist for AI datasets",
         date: "2027-01-07",
         readTime: "5",
@@ -747,27 +753,43 @@ module.exports = {
   dataAnnotation: {
     navLabel: "Data annotation",
     eyebrow: "Data annotation",
-    title: "AI Data Annotation & Transcription",
-    intro: "For employers and teams reviewing my work. This portfolio shows how I classify text, apply written guidelines, flag uncertain cases and prepare a dataset for delivery.",
+    title: "Image, text and audio data labeling",
+    intro: "A practical agency service for preparing labeled datasets with a defined scope, documented guidelines and review checkpoints.",
+    modalitiesTitle: "Three data modalities",
+    modalities: [
+      { title: "Image", text: "Classification, bounding boxes, polygons, segmentation and keypoints for computer vision workflows." },
+      { title: "Text", text: "Classification, NER, sentiment, AI response evaluation and translation according to your taxonomy." },
+      { title: "Audio", text: "Transcription, timestamps and speaker labeling, including multilingual or code-switched recordings." }
+    ],
+    methodTitle: "A scoped, reviewable method",
+    methodIntro: "We start with a representative sample, align on the rules and expand only after the first checks are accepted.",
+    deliveryTitle: "Delivery formats",
+    delivery: ["CSV", "JSONL", "A format agreed in the brief", "Exports from the annotation tool used for the project"],
+    privacyTitle: "Confidentiality",
+    privacy: "Access, transfer channel, retention period and deletion steps are agreed before any client data is transferred. No client data is used in the public demonstrations on this page.",
+    pilotTitle: "Start with a pilot",
+    pilotText: "Share the task, a representative sample and the expected output. We define the acceptance criteria and review process before a larger batch.",
+    pilotCta: "Start a pilot",
+    joinCta: "Join as annotator",
     ctaClient: "I need annotators",
     ctaAnnotator: "I want to annotate",
-    tasksTitle: "Skills covered",
+    tasksTitle: "Modalities and task types",
     tasks: [
       {
-        "title": "Text classification",
-        "text": "Assign an intent or category from a defined taxonomy. Handle ambiguous records according to project instructions."
+        "title": "Image labeling",
+        "text": "Classify images or draw boxes, polygons, segmentation masks and keypoints according to the project taxonomy."
       },
       {
-        "title": "Transcription",
-        "text": "Follow project conventions for text, speakers, timestamps and uncertain passages."
+        "title": "Text labeling",
+        "text": "Apply classification, NER, sentiment, response evaluation or translation guidelines and flag uncertainty."
       },
       {
-        "title": "Data review",
-        "text": "Check for missing fields, inconsistent labels and rows that need review before export."
+        "title": "Audio labeling",
+        "text": "Transcribe, timestamp and identify speakers while preserving the agreed conventions for uncertain passages."
       }
     ],
     processTitle: "Working method and quality checks",
-    processIntro: "I test the rules on a small batch before applying them to the rest.",
+    processIntro: "We test the rules on a small batch before applying them to the rest.",
     process: [
       {
         "title": "Read and apply the guidelines",
@@ -995,13 +1017,13 @@ module.exports = {
   },
   home: {
     slogan: "Where technology meets ambition",
-    titleA: "Turn your spreadsheet into ready-to-post short videos.",
+    titleA: "Image, text and audio data labeling",
     titleAccent: "",
-    sub: "Send us your quotes, tips or scripts. Get branded vertical videos for TikTok, Reels and YouTube Shorts, numbered to match your spreadsheet.",
-  dataAnnotationTitle: "AI Data Annotation & Transcription",
-  dataAnnotationSub: "Two audio lines — Algerian Arabic and French — then discuss a data pilot.",
-  ctaPrimary: "See the video demo",
-    ctaSecondary: "See our work",
+    sub: "An agency service for image, text and audio datasets, with a scoped pilot, quality checks and agreed delivery formats.",
+    dataAnnotationTitle: "Image, text and audio data labeling",
+    dataAnnotationSub: "Start with a representative sample, review the rules and agree on the export before a larger batch.",
+    ctaPrimary: "Start a pilot",
+    ctaSecondary: "Join as annotator",
     work: {
       heading: "Selected work",
       title: "The Wealthy Walk",

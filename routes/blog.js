@@ -16,7 +16,7 @@ const articleServices = {
 router.get('/', (req, res) => {
   res.render('blog', {
     meta: req.t.meta.blog,
-    articles: req.t.blog.articles
+    articles: req.t.blog.articles.filter(article => article.published !== false)
   });
 });
 

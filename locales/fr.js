@@ -44,7 +44,7 @@ module.exports = {
       description: "La page que vous recherchez n'existe pas."
     }
   },
-  nav: { home: "Accueil", about: "À propos", services: "Services", blog: "Blog", contact: "Contact" },
+  nav: { home: "Accueil", about: "À propos", services: "Services", dataLabeling: "Data Labeling", joinUs: "Nous rejoindre", blog: "Blog", contact: "Contact" },
   consent: {
     text: "Nous utilisons Google Analytics (avec votre consentement) pour comprendre l'usage du site. Aucun cookie publicitaire.",
     accept: "Accepter les statistiques",
@@ -173,6 +173,7 @@ module.exports = {
       // Semaine 2 articles
       {
         slug: "spreadsheet-30-shorts",
+        published: false,
         title: "Comment transformer une feuille de calcul en 30 Shorts",
         date: "2026-12-17",
         readTime: "7",
@@ -186,6 +187,7 @@ module.exports = {
       },
       {
         slug: "scope-paid-transcription-pilot",
+        published: false,
         title: "Comment cadrer un pilote de transcription payant",
         date: "2026-12-17",
         readTime: "6",
@@ -200,6 +202,7 @@ module.exports = {
       // Semaine 3 articles
       {
         slug: "bulk-video-brief",
+        published: false,
         title: "Que inclure dans un brief de production vidéo en volume",
         date: "2026-12-24",
         readTime: "5",
@@ -213,6 +216,7 @@ module.exports = {
       },
       {
         slug: "darija-french-code-switching",
+        published: false,
         title: "Comment gérer le code-switching Darija–français dans les transcriptions",
         date: "2026-12-24",
         readTime: "6",
@@ -227,6 +231,7 @@ module.exports = {
       // Semaine 4 articles
       {
         slug: "agencies-review-first-five",
+        published: false,
         title: "Comment les agences examinent les cinq premières vidéos d'un lot",
         date: "2027-01-07",
         readTime: "5",
@@ -240,6 +245,7 @@ module.exports = {
       },
       {
         slug: "transcription-qa-checklist",
+        published: false,
         title: "Check-list QA de transcription pour datasets IA",
         date: "2027-01-07",
         readTime: "5",
@@ -747,27 +753,43 @@ module.exports = {
   dataAnnotation: {
     navLabel: "Annotation de données",
     eyebrow: "Annotation de données",
-    title: "Annotation de données IA et transcription",
-    intro: "Pour les entreprises et les recruteurs qui veulent évaluer ma façon de travailler. Je présente ici un exemple de classification de texte et la méthode que j’applique pour suivre des consignes, signaler les cas incertains et préparer la livraison.",
+    title: "Annotation d’images, de texte et audio",
+    intro: "Un service d’agence pour préparer des jeux de données annotés avec un périmètre défini, des consignes documentées et des points de contrôle.",
+    modalitiesTitle: "Trois modalités de données",
+    modalities: [
+      { title: "Image", text: "Classification, boîtes, polygones, segmentation et points clés pour les workflows de vision par ordinateur." },
+      { title: "Texte", text: "Classification, NER, sentiment, évaluation de réponses IA et traduction selon votre référentiel." },
+      { title: "Audio", text: "Transcription, horodatage et identification des locuteurs, y compris pour des enregistrements multilingues ou mixtes." }
+    ],
+    methodTitle: "Une méthode cadrée et vérifiable",
+    methodIntro: "Nous commençons par un échantillon représentatif, alignons les règles, puis élargissons après validation des premiers contrôles.",
+    deliveryTitle: "Formats de livraison",
+    delivery: ["CSV", "JSONL", "Un format défini dans le brief", "L’export de l’outil d’annotation utilisé pour le projet"],
+    privacyTitle: "Confidentialité",
+    privacy: "Les accès, le canal de transfert, la durée de conservation et les étapes de suppression sont convenus avant tout transfert de données client. Les démonstrations publiques de cette page n’utilisent pas de données client.",
+    pilotTitle: "Commencer par un pilote",
+    pilotText: "Partagez la tâche, un échantillon représentatif et le résultat attendu. Nous définissons les critères d’acceptation et la revue avant un lot plus important.",
+    pilotCta: "Démarrer un pilote",
+    joinCta: "Rejoindre le réseau",
     ctaClient: "Je cherche des annotateurs",
     ctaAnnotator: "Je veux annoter",
-    tasksTitle: "Compétences présentées",
+    tasksTitle: "Modalités et types de tâches",
     tasks: [
       {
-        "title": "Classification de texte",
-        "text": "Attribuer une intention ou une catégorie selon un référentiel. Traiter les cas ambigus selon les consignes du projet."
+        "title": "Annotation d’images",
+        "text": "Classer les images ou dessiner boîtes, polygones, masques de segmentation et points clés selon le référentiel."
       },
       {
-        "title": "Transcription",
-        "text": "Suivre les conventions du projet pour le texte, les locuteurs, les horodatages et les passages incertains."
+        "title": "Annotation de texte",
+        "text": "Appliquer les consignes de classification, NER, sentiment, évaluation de réponses ou traduction et signaler les incertitudes."
       },
       {
-        "title": "Vérification de données",
-        "text": "Repérer les champs manquants, les étiquettes incohérentes et les lignes à revoir avant l’export."
+        "title": "Annotation audio",
+        "text": "Transcrire, horodater et identifier les locuteurs en respectant les conventions prévues pour les passages incertains."
       }
     ],
     processTitle: "Méthode de travail et contrôle qualité",
-    processIntro: "Je vérifie les règles sur un petit lot avant de traiter le reste.",
+    processIntro: "Nous vérifions les règles sur un petit lot avant de traiter le reste.",
     process: [
       {
         "title": "Lire et appliquer les consignes",
@@ -995,13 +1017,13 @@ module.exports = {
   },
   home: {
     slogan: "Where technology meets ambition",
-    titleA: "Des vidéos courtes.",
-    titleAccent: "Produites en série.",
-    sub: "Pour les marques et les équipes marketing qui publient régulièrement sur TikTok, YouTube Shorts et Instagram Reels. Nous préparons les scripts, le montage et les sous-titres, puis livrons les vidéos par lots.",
-  dataAnnotationTitle: "Annotation de données IA & Transcription",
-  dataAnnotationSub: "Deux pistes audio — darija algérienne et français — puis discutons d’un pilote de données.",
-  ctaPrimary: "Parler de votre projet vidéo",
-    ctaSecondary: "Voir une réalisation",
+    titleA: "Annotation d’images, de texte et audio",
+    titleAccent: "",
+    sub: "Un service d’agence pour les jeux de données image, texte et audio, avec pilote cadré, contrôles qualité et formats de livraison convenus.",
+    dataAnnotationTitle: "Annotation d’images, de texte et audio",
+    dataAnnotationSub: "Commencez par un échantillon représentatif, validez les règles et convenez de l’export avant un lot plus important.",
+    ctaPrimary: "Démarrer un pilote",
+    ctaSecondary: "Rejoindre le réseau",
     work: {
       heading: "Réalisations",
       title: "The Wealthy Walk",
