@@ -149,6 +149,7 @@
         ].forEach(function(item) { %>
         <a href="<%= urlFor(item.path) %>"<% if (pagePath === item.path || pagePath.startsWith(item.path + '/') || (item.path === '/services' && canonicalPath === serviceUrl('video'))) { %> aria-current="<%= pagePath === item.path ? 'page' : 'true' %>"<% } %>><%= item.title %></a>
         <% }) %>
+        <a href="<%= urlFor('/for-annotators') %>" class="btn btn-outline"><%= t.nav.workWithUs %></a>
         <a href="<%= switchPath %>" class="lang-switch" lang="<%= t.switchTo %>" hreflang="<%= t.switchTo %>"><%= t.switchLabel %></a>
         <a href="<%= urlFor('/contact') %>" class="btn"><%= t.nav.contact %></a>
       </nav>

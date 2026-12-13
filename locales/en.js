@@ -44,7 +44,7 @@ module.exports = {
       description: "The page you are looking for does not exist."
     }
   },
-  nav: { home: "Home", about: "About", services: "Services", dataLabeling: "Data Labeling", security: "Security & compliance", joinUs: "For annotators", blog: "Blog", contact: "Contact" },
+  nav: { home: "Home", about: "About", services: "Services", dataLabeling: "Data Labeling", security: "Security & compliance", joinUs: "For annotators", workWithUs: "Work with us", blog: "Blog", contact: "Contact" },
   consent: {
     text: "We use Google Analytics (with your consent) to understand how the site is used. No advertising cookies.",
     accept: "Accept analytics",

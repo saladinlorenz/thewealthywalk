@@ -44,7 +44,7 @@ module.exports = {
       description: "La page que vous recherchez n'existe pas."
     }
   },
-  nav: { home: "Accueil", about: "À propos", services: "Services", dataLabeling: "Data Labeling", security: "Sécurité & conformité", joinUs: "Pour les annotateurs", blog: "Blog", contact: "Contact" },
+  nav: { home: "Accueil", about: "À propos", services: "Services", dataLabeling: "Data Labeling", security: "Sécurité & conformité", joinUs: "Pour les annotateurs", workWithUs: "Travailler avec nous", blog: "Blog", contact: "Contact" },
   consent: {
     text: "Nous utilisons Google Analytics (avec votre consentement) pour comprendre l'usage du site. Aucun cookie publicitaire.",
     accept: "Accepter les statistiques",
