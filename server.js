@@ -68,6 +68,7 @@ app.use('/', require('./routes/index'));
 app.use('/about', require('./routes/about'));
 app.use('/', require('./routes/data-annotation'));
 app.use('/', require('./routes/annotator-network'));
+app.use('/', require('./routes/candidate-auth'));
 app.use('/', require('./routes/admin'));
 app.use('/', require('./routes/annotator-test'));
 app.use('/', require('./routes/services'));

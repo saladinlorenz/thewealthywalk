@@ -14,7 +14,7 @@ function applicationForm() {
     professionalStatus: 'employed', currentOccupation: 'Mechanical engineer', industryExpertise: 'Automotive mechanics and industrial maintenance', professionalExperience: 'Industrial maintenance and inspection', annotationVolume: '5,000 images', qualityExperience: 'Peer review and inspection', projectExample: 'Technical drawings and machine parts',
     experienceLevel: 'over5', platforms: 'CVAT projects', domains: 'Language and image data',
     education: 'University', hours: '20', computer: 'yes', internet: '100 Mbps', headset: 'yes',
-    rate: '10', consent: 'yes'
+    rate: '10', password: 'StrongPassword!12', passwordConfirmation: 'StrongPassword!12', consent: 'yes'
   })) form.append(key, value);
   for (const [key, value] of Object.entries({
     language: 'French', dialect: 'Standard', readLevel: 'C1', writtenLevel: 'C1', spokenLevel: 'C1'

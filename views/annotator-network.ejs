@@ -13,6 +13,7 @@
     <h2><%= t.annotatorNetwork.formTitle %></h2>
     <% if (sent) { %>
       <p class="form-success" role="status"><%= t.annotatorNetwork.success %></p>
+      <p><a class="card-link" href="<%= urlFor('/candidate-login') %>"><%= t.annotatorNetwork.candidateLoginLink %> →</a></p>
     <% } else { %>
       <% if (error) { %><p class="form-error" role="alert"><%= error %></p><% } %>
       <form method="post" action="<%= urlFor('/join-annotator-network') %>" enctype="multipart/form-data" data-annotator-form data-file-too-large="<%= t.annotatorNetwork.fileTooLarge %>">
@@ -126,6 +127,9 @@
         <fieldset data-step hidden>
           <legend>6. <%= t.annotatorNetwork.stepLabels[5] %></legend>
           <p class="contact-note"><%= t.annotatorNetwork.consentDetails %></p>
+          <div class="form-group"><label for="candidate-password"><%= t.annotatorNetwork.password %> *</label><input id="candidate-password" name="password" type="password" required minlength="12" maxlength="200" autocomplete="new-password" aria-describedby="candidate-password-rules"></div>
+          <p id="candidate-password-rules" class="contact-note"><%= t.annotatorNetwork.passwordRules %></p>
+          <div class="form-group"><label for="candidate-password-confirmation"><%= t.annotatorNetwork.passwordConfirmation %> *</label><input id="candidate-password-confirmation" name="passwordConfirmation" type="password" required minlength="12" maxlength="200" autocomplete="new-password"></div>
           <p class="contact-note"><label><input name="consent" type="checkbox" value="yes" required<% if (consent) { %> checked<% } %>> <%= t.annotatorNetwork.privacyConsent %> <a href="<%= urlFor('/privacy') %>"><%= t.privacy.title %></a> *</label></p>
           <div class="form-actions"><button class="btn btn-outline" type="button" data-back><%= t.annotatorNetwork.back %></button><button class="btn" type="submit"><%= t.annotatorNetwork.submit %></button></div>
         </fieldset>

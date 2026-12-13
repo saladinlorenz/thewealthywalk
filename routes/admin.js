@@ -47,16 +47,16 @@ function csvCell(value) {
 }
 
 function csvFor(bundles) {
-  const columns = ['id', 'created_at', 'name', 'email', 'country', 'city', 'timezone', 'languages', 'primary_specialty', 'specialties', 'annotation_experience', 'annotation_volume', 'education_level', 'diploma', 'field_of_study', 'institution', 'graduation_year', 'certifications', 'professional_status', 'current_occupation', 'professional_experience', 'quality_experience', 'project_example', 'hours', 'slots', 'computer', 'internet', 'headset', 'rate_usd', 'status', 'score', 'score_max'];
+  const columns = ['id', 'created_at', 'name', 'email', 'email_verified_at', 'country', 'city', 'timezone', 'languages', 'primary_specialty', 'specialties', 'annotation_experience', 'annotation_volume', 'education_level', 'diploma', 'field_of_study', 'institution', 'graduation_year', 'certifications', 'professional_status', 'current_occupation', 'industry_expertise', 'professional_experience', 'quality_experience', 'project_example', 'hours', 'slots', 'computer', 'internet', 'headset', 'rate_usd', 'status', 'score', 'score_max'];
   const lines = [columns.join(',')];
   bundles.forEach(bundle => {
     const a = bundle.applicant;
     lines.push([
-      a._id, a.createdAt?.toISOString(), a.name, a.email, a.country, a.city, a.timezone,
+      a._id, a.createdAt?.toISOString(), a.name, a.email, bundle.account?.verifiedAt?.toISOString?.() || '', a.country, a.city, a.timezone,
       bundle.languages.map(item => item.language + ' ' + item.readLevel + '/' + item.writtenLevel + '/' + item.spokenLevel).join('; '),
       a.primarySpecialty, bundle.skills.map(item => item.skill).join('; '), a.experienceLevel, a.annotationVolume,
       a.educationLevel, a.diploma, a.fieldOfStudy, a.institution, a.graduationYear, a.certifications, a.professionalStatus,
-      a.currentOccupation, a.professionalExperience, a.qualityExperience, a.projectExample, a.hours, a.slots,
+      a.currentOccupation, a.industryExpertise, a.professionalExperience, a.qualityExperience, a.projectExample, a.hours, a.slots,
       a.computer ? 'yes' : 'no', a.internet, a.headset === undefined ? '' : (a.headset ? 'yes' : 'no'), a.rate, a.status, a.score, a.scoreMax
     ].map(csvCell).join(','));
   });

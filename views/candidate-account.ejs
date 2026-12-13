@@ -1,0 +1,4 @@
+<%- include('partials/header') %>
+<section class="page-hero"><div class="container"><h1><%= t.candidateAuth.accountTitle %></h1><p><%= account.email %></p></div></section>
+<section class="container section narrow-form"><div class="service-card"><h2><%= t.candidateAuth.applicationStatus %></h2><p><%= applicant.status %></p><p><%= t.candidateAuth.score %>: <%= applicant.score %> / <%= applicant.scoreMax %></p><p><%= account.verifiedAt ? t.candidateAuth.emailVerified : t.candidateAuth.emailNotVerified %></p></div><form method="post" action="<%= urlFor('/candidate-logout') %>"><button class="btn btn-outline" type="submit"><%= t.candidateAuth.logout %></button></form></section>
+<%- include('partials/footer') %>

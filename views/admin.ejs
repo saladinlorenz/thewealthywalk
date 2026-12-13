@@ -16,7 +16,7 @@
       <h2><%= detail.applicant.name %></h2>
       <p><%= detail.applicant.email %> · <%= detail.applicant.country %> · <%= detail.applicant.city || '—' %></p>
       <div class="admin-grid">
-        <div><h3><%= t.admin.identity %></h3><p><%= detail.applicant.name %><br><%= detail.applicant.timezone %><br><%= detail.applicant.whatsapp || '—' %></p></div>
+        <div><h3><%= t.admin.identity %></h3><p><%= detail.applicant.name %><br><%= detail.applicant.timezone %><br><%= detail.applicant.whatsapp || '—' %><br><strong><%= t.admin.emailVerification %>:</strong> <%= detail.account?.verifiedAt ? t.admin.verified : t.admin.notVerified %></p></div>
         <div><h3><%= t.admin.score %></h3><p><strong><%= detail.applicant.score %> / <%= detail.applicant.scoreMax %></strong><% if (detail.applicant.scoreMax === 60) { %> · <%= t.admin.partial %><% } else { %> · <%= t.admin.full %><% } %></p><small><%= JSON.stringify(detail.applicant.scoreComponents) %></small></div>
         <div><h3><%= t.admin.tests %></h3><% if (detail.tests.length) { %><ul><% detail.tests.forEach(function(test) { %><li><%= test.specialty %> — <%= test.scorePercent %>%</li><% }) %></ul><% } else { %><p><%= t.admin.noTest %></p><% } %><p><% ['image', 'text', 'audio'].forEach(function(specialty) { %><a class="card-link" href="<%= urlFor('/annotator-test?specialty=' + specialty + '&applicant=' + detail.applicant._id) %>"><%= t.admin.takeTest %> <%= t.annotatorTests.specialties[specialty] %> →</a><br><% }) %></p></div>
         <div><h3><%= t.admin.languages %></h3><ul><% detail.languages.forEach(function(item) { %><li><%= item.language %><%= item.dialect ? ' · ' + item.dialect : '' %> — <%= item.readLevel %>/<%= item.writtenLevel %>/<%= item.spokenLevel %></li><% }) %></ul></div>

@@ -10,7 +10,7 @@ function application(overrides = {}) {
       educationLevel: 'bachelor', graduationYear: '2020', professionalStatus: 'employed', currentOccupation: 'Engineer',
       platforms: '', domains: 'Engineering documentation', diploma: 'BEng', fieldOfStudy: 'Mechanical engineering', institution: 'Test University',
       certifications: '', professionalExperience: 'Maintenance', annotationVolume: '', qualityExperience: 'Inspection', projectExample: 'Technical manuals',
-      portfolio: '', rate: '', slots: '', internet: '', headset: ''
+      portfolio: '', rate: '', slots: '', internet: '', headset: '', password: 'StrongPassword!12', passwordConfirmation: 'StrongPassword!12'
     },
     languages: [{ language: 'English', readLevel: 'C1', writtenLevel: 'C1', spokenLevel: 'C1' }],
     skills: ['text_classification'],

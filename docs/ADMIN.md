@@ -15,8 +15,11 @@
     SMTP_PORT=465
     SMTP_USER=...
     SMTP_PASS=...
+    CANDIDATE_SESSION_SECRET=une-valeur-aleatoire-longue
 
 ADMIN_ALERT_EMAIL reçoit une alerte pour chaque nouvelle candidature si SMTP est configuré. Par défaut, l’alerte va à l’adresse de contact du site. Une erreur d’alerte ne supprime pas la candidature déjà enregistrée ; elle est journalisée côté serveur.
+
+Les candidats créent leur mot de passe dans le formulaire, reçoivent un lien de vérification valable 24 heures, puis peuvent utiliser /candidate-login. Le lien « mot de passe oublié » expire après 1 heure. CANDIDATE_SESSION_SECRET doit être une valeur aléatoire longue et différente des autres secrets en production.
 
 ## Connexion
 

@@ -1,0 +1,3 @@
+<%- include('partials/header') %>
+<section class="page-hero"><div class="container"><h1><%= t.candidateAuth.accountTitle %></h1><p class="form-success" role="status"><%= message %></p><% if (loginLink) { %><p><a class="btn" href="<%= urlFor('/candidate-login') %>"><%= t.candidateAuth.login %></a></p><% } %></div></section>
+<%- include('partials/footer') %>

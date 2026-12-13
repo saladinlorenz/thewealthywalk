@@ -18,6 +18,7 @@ const experienceLevels = new Set(['beginner', 'under2', '2to5', 'over5']);
 const primarySpecialties = new Set(['image', 'text', 'audio']);
 const educationLevels = new Set(['none', 'secondary', 'vocational', 'bachelor', 'master', 'doctorate', 'other']);
 const professionalStatuses = new Set(['student', 'employed', 'self_employed', 'freelancer', 'job_seeking', 'other']);
+const emailEnabled = Boolean(mailer) && process.env.DISABLE_OUTBOUND_EMAIL !== '1';
 
 function stringValue(value) {
   return Array.isArray(value) ? String(value[0] || '').trim() : typeof value === 'string' ? value.trim() : '';
@@ -33,7 +34,7 @@ function valuesFromRequest(req) {
     'name', 'email', 'whatsapp', 'country', 'city', 'timezone', 'adult', 'primarySpecialty', 'experienceLevel',
     'platforms', 'domains', 'educationLevel', 'diploma', 'fieldOfStudy', 'institution', 'graduationYear',
     'certifications', 'professionalStatus', 'currentOccupation', 'industryExpertise', 'professionalExperience', 'annotationVolume',
-    'qualityExperience', 'projectExample', 'portfolio', 'hours', 'slots', 'computer', 'internet', 'headset', 'rate', 'consent'
+    'qualityExperience', 'projectExample', 'portfolio', 'hours', 'slots', 'computer', 'internet', 'headset', 'rate', 'password', 'passwordConfirmation', 'consent'
   ];
   const values = Object.fromEntries(names.map(name => [name, stringValue(body[name])]));
   const languages = arrayValue(body.language).map((language, index) => ({
@@ -62,6 +63,10 @@ function validOptionalText(value, max) {
   return !value || value.length <= max;
 }
 
+function validPassword(value) {
+  return typeof value === 'string' && value.length >= 12 && value.length <= 200 && /[a-z]/.test(value) && /[A-Z]/.test(value) && /\d/.test(value) && /[^A-Za-z0-9]/.test(value);
+}
+
 function validateApplication(application) {
   const { values, languages, skills, cv } = application;
   const required = ['name', 'email', 'country', 'timezone', 'adult', 'primarySpecialty', 'experienceLevel', 'hours', 'computer'];
@@ -84,7 +89,7 @@ function validateApplication(application) {
     validOptionalText(values.fieldOfStudy, 200) && validOptionalText(values.institution, 200) && validOptionalText(values.certifications, 1000) &&
     validOptionalText(values.currentOccupation, 200) && validOptionalText(values.industryExpertise, 1200) && validOptionalText(values.professionalExperience, 1500) &&
     validOptionalText(values.annotationVolume, 300) && validOptionalText(values.qualityExperience, 1500) && validOptionalText(values.projectExample, 1500) &&
-    validHours && validRate && validPortfolio(values.portfolio) && validCv;
+    validHours && validRate && validPortfolio(values.portfolio) && validCv && validPassword(values.password) && values.password === values.passwordConfirmation;
 }
 
 function render(req, res, { values = {}, languages = [], skills = [], tools = [], consent = false, status = 200, error, sent = false } = {}) {
@@ -101,6 +106,7 @@ router.get(route, (req, res) => render(req, res));
 
 router.post(route, applicationRateLimit, multipartForm, async (req, res) => {
   const application = valuesFromRequest(req);
+  application.locale = req.locale;
   const { values, languages, skills, tools } = application;
   const form = { values, languages, skills, tools, consent: values.consent === 'yes' };
   const resumeType = application.cv ? detectResumeType(application.cv) : null;
@@ -113,7 +119,24 @@ router.post(route, applicationRateLimit, multipartForm, async (req, res) => {
   try {
     const saved = await saveApplication(application, resumeType);
     if (saved.duplicate) return render(req, res, { sent: true });
-    if (mailer) {
+    if (emailEnabled && saved.verificationToken) {
+      try {
+        const site = (process.env.SITE_URL || 'http://localhost:3000').replace(/\/+$/, '');
+        const prefix = req.locale === 'fr' ? '/fr' : '';
+        await mailer.sendMail({
+          from: process.env.SMTP_USER,
+          to: values.email,
+          replyTo: { address: contactEmail },
+          subject: req.locale === 'fr' ? 'The Wealthy Walk | Vérifiez votre adresse e-mail' : 'The Wealthy Walk | Verify your email address',
+          text: req.locale === 'fr'
+            ? 'Pour confirmer votre adresse e-mail de candidature, ouvrez ce lien (valable 24 heures) : ' + site + prefix + '/candidate/verify-email?token=' + encodeURIComponent(saved.verificationToken)
+            : 'To verify the email address used for your application, open this link (valid for 24 hours): ' + site + prefix + '/candidate/verify-email?token=' + encodeURIComponent(saved.verificationToken)
+        });
+      } catch (verificationError) {
+        console.error('Candidate verification email failed:', verificationError.code || 'unknown');
+      }
+    }
+    if (emailEnabled) {
       try {
         await mailer.sendMail({
           from: process.env.SMTP_USER,
@@ -144,3 +167,4 @@ router.post(route, applicationRateLimit, multipartForm, async (req, res) => {
 
 module.exports = router;
 module.exports.validateApplication = validateApplication;
+module.exports.validPassword = validPassword;
