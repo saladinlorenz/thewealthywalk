@@ -68,6 +68,7 @@ app.use('/', require('./routes/index'));
 app.use('/about', require('./routes/about'));
 app.use('/', require('./routes/data-annotation'));
 app.use('/', require('./routes/annotator-network'));
+app.use('/', require('./routes/admin'));
 app.use('/', require('./routes/services'));
 app.use('/contact', require('./routes/contact'));
 app.use('/blog', require('./routes/blog'));
@@ -78,7 +79,7 @@ const PAGES = ['/', '/about', '/services', '/contact', '/website-audit', '/ai-la
 
 app.get('/robots.txt', (req, res) => {
   res.type('text/plain').send(
-    'User-agent: *\nAllow: /\n\nContent-Signal: search=yes, ai-train=no\n\nSitemap: ' + SITE_URL + '/sitemap.xml\n'
+    'User-agent: *\nAllow: /\nDisallow: /admin\nDisallow: /fr/admin\n\nContent-Signal: search=yes, ai-train=no\n\nSitemap: ' + SITE_URL + '/sitemap.xml\n'
   );
 });
 

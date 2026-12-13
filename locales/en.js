@@ -699,6 +699,50 @@ module.exports = {
     "invalid": "Check the required fields, language levels, specialties, CV format and consent.",
     "subject": "Annotator network application"
   },
+  admin: {
+    title: "Annotator applications",
+    description: "Private administration area",
+    loginRequired: "Admin authentication is required.",
+    databaseUnavailable: "The database is not connected. Set MONGODB_URI before using this area.",
+    filters: "Filters",
+    language: "Language",
+    specialty: "Specialty",
+    level: "Experience",
+    country: "Country",
+    availability: "Availability",
+    status: "Status",
+    all: "All",
+    apply: "Filter",
+    clear: "Clear",
+    count: "applications",
+    score: "Score",
+    partial: "partial score out of 60",
+    full: "out of 100",
+    details: "View details",
+    back: "Back to list",
+    identity: "Identity",
+    contact: "Contact",
+    languages: "Languages",
+    specialties: "Specialties",
+    experience: "Experience",
+    availabilityDetails: "Availability and equipment",
+    cv: "CV",
+    downloadCv: "Download CV",
+    noCv: "No CV",
+    notes: "Admin notes",
+    addNote: "Add note",
+    notePlaceholder: "Internal note",
+    update: "Update",
+    delete: "Delete candidate permanently",
+    deleteConfirm: "Delete this candidate and all related data permanently?",
+    export: "Export CSV",
+    statusOptions: [["new", "New"], ["tested", "Tested"], ["validated", "Validated"], ["reserve", "Reserve"], ["rejected", "Rejected"]],
+    noResults: "No applications match these filters.",
+    saved: "Saved.",
+    scoreBreakdown: "Score breakdown",
+    test: "Test",
+    noTest: "No test yet"
+  },
   projectFields: {
     "video": [
       {
@@ -1264,16 +1308,16 @@ module.exports = {
   privacy: {
     eyebrow: "Legal",
     title: "Privacy Policy",
-    lastUpdated: "Last updated: December 2026",
+    lastUpdated: "Last updated: December 2026 · TODO: legal review",
     sections: [
-      {"h": "Enquiries and applications", "p": "Client enquiries and network applications are emailed to The Wealthy Walk. Contact details and project information are used to respond to the enquiry. Application details are used to review the profile and contact the applicant about future projects. For questions about this information, email hello@thewealthywalk.com."},
-      { h: "1. Data controller", p: "The Wealthy Walk is responsible for processing your personal data. Contact: hello@thewealthywalk.com." },
-      { h: "2. Data we collect", p: "We collect only what you send us through the contact form (name, email, subject, message) and basic anonymous analytics (pages visited, browser type)." },
-      { h: "3. Purpose and legal basis", p: "Your data is used solely to answer your request. Processing is based on your consent (GDPR Art. 6.1.a) when you submit the form." },
-      { h: "4. Retention", p: "Contact messages are kept for a maximum of 12 months, then deleted." },
-      { h: "5. Your rights", p: "Under the GDPR you may access, rectify, erase, restrict or port your data, and withdraw consent at any time. Write to hello@thewealthywalk.com to exercise these rights." },
-      { h: "6. Cookies", p: "This site uses only a language preference cookie, necessary for the site to function. No advertising or tracking cookies are set." },
-      { h: "7. Third parties", p: "We do not sell or share your personal data with third parties." }
+      {"h": "TODO: legal review", "p": "This privacy text must be reviewed before production use."},
+      {"h": "Enquiries and applications", "p": "We collect the information you submit in an enquiry or annotator application: identity and contact details, country and time zone, language levels, specialties, experience, availability, equipment, desired rate and optional portfolio link or CV. We do not request identity documents or bank details."},
+      { h: "1. Purposes", p: "We use application data to review profiles, calculate an internal pre-test score, invite relevant applicants to tests or projects, answer enquiries and send an alert when a new application is received. We use the CV only for recruitment review." },
+      { h: "2. Legal basis", p: "Processing an application is based on the applicant’s consent. The application is voluntary and registration is free; it does not guarantee a mission or income." },
+      { h: "3. Retention", p: "TODO: confirm the retention period with the controller. The intended rule is to keep an application only as long as needed for recruitment and project matching, then delete the database record, notes, tests and private CV." },
+      { h: "4. Security and recipients", p: "CVs are stored outside public web access. Access to applications, notes, tests and CVs requires admin authentication. SMTP and MongoDB providers may process data only to provide the configured service; no data is sold." },
+      { h: "5. Your rights", p: "You may request access, correction or deletion of your data, or withdraw consent, by writing to hello@thewealthywalk.com. We will verify the request and delete the application data where permitted." },
+      { h: "6. Cookies and analytics", p: "This site uses only a language preference cookie and analytics only when consent is given. No advertising cookies are set." }
     ]
   }
 };

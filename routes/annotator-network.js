@@ -1,6 +1,9 @@
 const express = require('express');
 const { mailer, contactEmail } = require('../lib/mailer');
 const { multipartForm } = require('../lib/multipart');
+const { applicationRateLimit } = require('../lib/rate-limit');
+const { databaseReady, saveApplication } = require('../lib/application-store');
+const { detectResumeType } = require('../lib/private-files');
 
 const router = express.Router();
 const route = '/join-annotator-network';
@@ -77,35 +80,45 @@ function render(req, res, { values = {}, languages = [], skills = [], tools = []
 
 router.get(route, (req, res) => render(req, res));
 
-router.post(route, multipartForm, async (req, res) => {
+router.post(route, applicationRateLimit, multipartForm, async (req, res) => {
   const application = valuesFromRequest(req);
   const { values, languages, skills, tools } = application;
   const form = { values, languages, skills, tools, consent: values.consent === 'yes' };
-  if (application.honeypot || !validateApplication(application)) {
+  const resumeType = application.cv ? detectResumeType(application.cv) : null;
+  if (application.honeypot) return render(req, res, { sent: true });
+  if (!validateApplication(application) || (application.cv && !resumeType)) {
     return render(req, res, { ...form, status: 400, error: req.t.annotatorNetwork.invalid });
   }
-  if (!mailer) return render(req, res, { ...form, status: 503, error: req.t.annotatorNetwork.unavailable });
+  if (!databaseReady()) return render(req, res, { ...form, status: 503, error: req.t.annotatorNetwork.unavailable });
 
   try {
-    await mailer.sendMail({
-      from: process.env.SMTP_USER,
-      to: contactEmail,
-      replyTo: { address: values.email },
-      subject: 'The Wealthy Walk | ' + req.t.annotatorNetwork.subject,
-      text: [
-        ...Object.entries(values).filter(([, value]) => value).map(([field, value]) => field + ': ' + value),
-        'Languages: ' + languages.map(language => language.language + ' (' + language.readLevel + '/' + language.writtenLevel + '/' + language.spokenLevel + ')').join(', '),
-        'Skills: ' + skills.join(', '),
-        'Tools: ' + tools.join(', '),
-        application.cv ? 'CV: ' + application.cv.originalname : 'CV: none',
-        '',
-        req.t.annotatorNetwork.consentDetails
-      ].join('\n'),
-      attachments: application.cv ? [{ filename: application.cv.originalname, content: application.cv.buffer }] : []
-    });
+    const saved = await saveApplication(application, resumeType);
+    if (saved.duplicate) return render(req, res, { sent: true });
+    if (mailer) {
+      try {
+        await mailer.sendMail({
+          from: process.env.SMTP_USER,
+          to: process.env.ADMIN_ALERT_EMAIL || contactEmail,
+          replyTo: { address: values.email },
+          subject: 'The Wealthy Walk | New annotator application',
+          text: [
+            'A new application is available in /admin.',
+            'Name: ' + values.name,
+            'Email: ' + values.email,
+            'Country: ' + values.country,
+            'Languages: ' + languages.map(language => language.language).join(', '),
+            'Skills: ' + skills.join(', '),
+            'Status: new',
+            'Score: ' + saved.applicant.score + ' / ' + saved.applicant.scoreMax
+          ].join('\n')
+        });
+      } catch (alertError) {
+        console.error('Annotator application alert failed:', alertError.code || 'unknown');
+      }
+    }
   } catch (error) {
-    console.error('Annotator application email failed:', error.code || 'unknown');
-    return render(req, res, { ...form, status: 503, error: req.t.contact.form.errSend });
+    console.error('Annotator application persistence failed:', error.message);
+    return render(req, res, { ...form, status: 503, error: req.t.annotatorNetwork.unavailable });
   }
   return render(req, res, { sent: true });
 });

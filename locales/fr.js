@@ -652,6 +652,50 @@ module.exports = {
     "invalid": "Vérifiez les champs obligatoires, les niveaux de langue, les spécialités, le CV et le consentement.",
     "subject": "Candidature au réseau d’annotateurs"
   },
+  admin: {
+    title: "Candidatures d’annotateurs",
+    description: "Espace d’administration privé",
+    loginRequired: "L’authentification admin est requise.",
+    databaseUnavailable: "La base de données n’est pas connectée. Définissez MONGODB_URI avant d’utiliser cet espace.",
+    filters: "Filtres",
+    language: "Langue",
+    specialty: "Spécialité",
+    level: "Niveau",
+    country: "Pays",
+    availability: "Disponibilité",
+    status: "Statut",
+    all: "Tous",
+    apply: "Filtrer",
+    clear: "Effacer",
+    count: "candidatures",
+    score: "Score",
+    partial: "score partiel sur 60",
+    full: "sur 100",
+    details: "Voir la fiche",
+    back: "Retour à la liste",
+    identity: "Identité",
+    contact: "Contact",
+    languages: "Langues",
+    specialties: "Spécialités",
+    experience: "Expérience",
+    availabilityDetails: "Disponibilité et matériel",
+    cv: "CV",
+    downloadCv: "Télécharger le CV",
+    noCv: "Pas de CV",
+    notes: "Notes admin",
+    addNote: "Ajouter une note",
+    notePlaceholder: "Note interne",
+    update: "Mettre à jour",
+    delete: "Supprimer définitivement le candidat",
+    deleteConfirm: "Supprimer définitivement ce candidat et toutes ses données ?",
+    export: "Exporter en CSV",
+    statusOptions: [["new", "Nouveau"], ["tested", "Testé"], ["validated", "Validé"], ["reserve", "En réserve"], ["rejected", "Refusé"]],
+    noResults: "Aucune candidature ne correspond à ces filtres.",
+    saved: "Enregistré.",
+    scoreBreakdown: "Détail du score",
+    test: "Test",
+    noTest: "Pas encore de test"
+  },
   projectFields: {
     "video": [
       {
@@ -1217,14 +1261,16 @@ module.exports = {
   privacy: {
     eyebrow: "Légal",
     title: "Politique de confidentialité",
-    lastUpdated: "Dernière mise à jour : décembre 2026",
+    lastUpdated: "Dernière mise à jour : décembre 2026 · À FAIRE RELIRE JURIDIQUEMENT",
     sections: [
-      {"h": "Demandes et candidatures", "p": "Les demandes clients et les candidatures au réseau sont envoyées par e-mail à The Wealthy Walk. Les coordonnées et détails d’un projet servent à répondre à la demande. Les informations transmises dans une candidature servent à examiner le profil et à contacter la personne au sujet de futurs projets. Pour toute question sur ces informations, écrivez à hello@thewealthywalk.com."},
-      { h: "1. Éditeur du site", p: "Le présent site est édité par The Wealthy Walk. Directeur de la publication : Benabderrahmane Lahouari. Email : hello@thewealthywalk.com." },
-      { h: "2. Hébergement", p: "Ce site est hébergé par Hostinger International Ltd, 61 Lordou Vironos, 6023 Larnaca, Chypre." },
-      { h: "3. Propriété intellectuelle", p: "L'ensemble des contenus du site (textes, graphiques, logos, code) est la propriété de The Wealthy Walk ou de ses ayants droit. Toute reproduction sans autorisation écrite préalable est interdite." },
-      { h: "4. Responsabilité", p: "The Wealthy Walk s'efforce d'assurer l'exactitude des informations publiées mais ne peut en garantir l'exhaustivité. L'utilisation du site se fait sous votre propre responsabilité." },
-      { h: "5. Droit applicable", p: "Les présentes mentions sont soumises au droit français. Tout relèvera de la compétence des tribunaux du ressort du siège de l'éditeur." }
+      {"h": "À FAIRE RELIRE JURIDIQUEMENT", "p": "Ce texte de confidentialité doit être relu avant une utilisation en production."},
+      {"h": "Demandes et candidatures", "p": "Nous collectons les informations saisies dans une demande ou une candidature d’annotateur : identité et coordonnées, pays et fuseau horaire, niveaux de langue, spécialités, expérience, disponibilité, matériel, tarif souhaité et lien portfolio ou CV facultatif. Nous ne demandons ni pièce d’identité ni coordonnées bancaires."},
+      { h: "1. Finalités", p: "Les données de candidature servent à examiner les profils, calculer un score interne avant test, inviter les profils pertinents à un test ou à une mission, répondre aux demandes et envoyer une alerte lorsqu’une nouvelle candidature arrive. Le CV sert uniquement à l’examen du recrutement." },
+      { h: "2. Base légale", p: "Le traitement de la candidature repose sur le consentement. L’inscription est volontaire et gratuite ; elle ne garantit ni mission ni revenu." },
+      { h: "3. Conservation", p: "À FAIRE CONFIRMER par le responsable du traitement. La règle prévue est de conserver une candidature seulement le temps nécessaire au recrutement et à la mise en relation, puis de supprimer la fiche, les notes, les tests et le CV privé." },
+      { h: "4. Sécurité et destinataires", p: "Les CV sont stockés hors de l’accès public du site. L’accès aux candidatures, notes, tests et CV exige une authentification admin. Les services SMTP et MongoDB configurés peuvent traiter les données uniquement pour fournir le service ; aucune donnée n’est vendue." },
+      { h: "5. Vos droits", p: "Vous pouvez demander l’accès, la correction ou la suppression de vos données, ou retirer votre consentement, en écrivant à hello@thewealthywalk.com. Nous vérifierons la demande et supprimerons les données lorsque cela est permis." },
+      { h: "6. Cookies et statistiques", p: "Le site utilise uniquement un cookie de préférence de langue et des statistiques seulement après consentement. Aucun cookie publicitaire n’est installé." }
     ]
   }
 };

@@ -1,0 +1,27 @@
+# Administration et configuration
+
+## Compte administrateur
+
+1. Depuis le dossier siteweb, lancer node scripts/hash-admin-password.js.
+2. Saisir le mot de passe dans le terminal. Le script affiche une valeur ADMIN_PASSWORD_HASH=scrypt$... et ne l’écrit dans aucun fichier.
+3. Définir ces variables d’environnement sur l’hébergement, sans les committer :
+
+    MONGODB_URI=mongodb+srv://...
+    ADMIN_USERNAME=...
+    ADMIN_PASSWORD_HASH=scrypt$...
+    PRIVATE_UPLOAD_DIR=/chemin/privé/hors/public
+    ADMIN_ALERT_EMAIL=...
+    SMTP_HOST=...
+    SMTP_PORT=465
+    SMTP_USER=...
+    SMTP_PASS=...
+
+ADMIN_ALERT_EMAIL reçoit une alerte pour chaque nouvelle candidature si SMTP est configuré. Par défaut, l’alerte va à l’adresse de contact du site. Une erreur d’alerte ne supprime pas la candidature déjà enregistrée ; elle est journalisée côté serveur.
+
+## Connexion
+
+Ouvrir /admin (ou /fr/admin) et utiliser ADMIN_USERNAME et le mot de passe correspondant à ADMIN_PASSWORD_HASH. L’authentification HTTP Basic protège aussi les CV, l’export et les actions de statut/note/suppression. /admin est exclu du robots.txt et reçoit noindex.
+
+MongoDB doit être connecté pour enregistrer une candidature et afficher la liste. Sans MONGODB_URI, les pages publiques restent disponibles et le formulaire indique que le service est momentanément indisponible.
+
+Les CV sont stockés dans PRIVATE_UPLOAD_DIR, jamais sous public/. Le type réel est vérifié par signature PDF ou par la structure ZIP minimale d’un DOCX avant écriture.

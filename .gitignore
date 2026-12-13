@@ -1,12 +1,3 @@
-# Dependencies
-node_modules/
-
-# Environment
+private_uploads/
 .env
-
-# Logs
-*.pid
-*.log
-
-# OS
-.DS_Store
+node_modules/
