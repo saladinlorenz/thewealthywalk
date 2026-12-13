@@ -53,6 +53,7 @@
               <div class="language-row">
                 <div class="form-group"><label><%= t.annotatorNetwork.language %> *</label><input name="language" value="<%= language.language || '' %>" required maxlength="80"></div>
                 <div class="form-group"><label><%= t.annotatorNetwork.dialect %></label><input name="dialect" value="<%= language.dialect || '' %>" maxlength="80"></div>
+                <div class="form-group"><label><%= t.annotatorNetwork.nativeLanguage %> *</label><select name="native" required><option value="">—</option><option value="yes" <%= language.native ? 'selected' : '' %>><%= t.annotatorNetwork.yes %></option><option value="no" <%= language.native === false ? 'selected' : '' %>><%= t.annotatorNetwork.no %></option></select></div>
                 <% [['readLevel', 'readLevel'], ['writtenLevel', 'writtenLevel'], ['spokenLevel', 'spokenLevel']].forEach(function(item) { %>
                   <div class="form-group"><label><%= t.annotatorNetwork[item[1]] %> *</label><select name="<%= item[0] %>" required><option value="">—</option><% t.annotatorNetwork.levels.forEach(function(level) { %><option value="<%= level %>" <%= language[item[0]] === level ? 'selected' : '' %>><%= level %></option><% }) %></select></div>
                 <% }) %>
@@ -64,6 +65,7 @@
             <div class="language-row">
               <div class="form-group"><label><%= t.annotatorNetwork.language %> *</label><input name="language" required maxlength="80"></div>
               <div class="form-group"><label><%= t.annotatorNetwork.dialect %></label><input name="dialect" maxlength="80"></div>
+              <div class="form-group"><label><%= t.annotatorNetwork.nativeLanguage %> *</label><select name="native" required><option value="">—</option><option value="yes"><%= t.annotatorNetwork.yes %></option><option value="no"><%= t.annotatorNetwork.no %></option></select></div>
               <% [['readLevel', 'readLevel'], ['writtenLevel', 'writtenLevel'], ['spokenLevel', 'spokenLevel']].forEach(function(item) { %>
                 <div class="form-group"><label><%= t.annotatorNetwork[item[1]] %> *</label><select name="<%= item[0] %>" required><option value="">—</option><% t.annotatorNetwork.levels.forEach(function(level) { %><option value="<%= level %>"><%= level %></option><% }) %></select></div>
               <% }) %>
@@ -92,6 +94,8 @@
         <fieldset data-step hidden>
           <legend>4. <%= t.annotatorNetwork.stepLabels[3] %></legend>
           <div class="form-group"><label for="experience-level"><%= t.annotatorNetwork.experience.level %> *</label><select id="experience-level" name="experienceLevel" required><option value="">—</option><% t.annotatorNetwork.experience.levels.forEach(function(item) { %><option value="<%= item[0] %>" <%= values.experienceLevel === item[0] ? 'selected' : '' %>><%= item[1] %></option><% }) %></select></div>
+          <div class="form-group"><label for="worker-type"><%= t.annotatorNetwork.experience.workerType %> *</label><select id="worker-type" name="workerType" required><option value="">—</option><% t.annotatorNetwork.experience.workerTypes.forEach(function(item) { %><option value="<%= item[0] %>" <%= values.workerType === item[0] ? 'selected' : '' %>><%= item[1] %></option><% }) %></select></div>
+          <div class="form-group"><label for="instruction-following"><%= t.annotatorNetwork.experience.instructionFollowing %> *</label><select id="instruction-following" name="instructionFollowing" required><option value="">—</option><% t.annotatorNetwork.experience.instructionLevels.forEach(function(item) { %><option value="<%= item[0] %>" <%= values.instructionFollowing === item[0] ? 'selected' : '' %>><%= item[1] %></option><% }) %></select></div>
           <div class="form-group"><label for="annotation-volume"><%= t.annotatorNetwork.experience.annotationVolume %></label><input id="annotation-volume" name="annotationVolume" maxlength="300" value="<%= values.annotationVolume || '' %>" placeholder="<%= t.annotatorNetwork.experience.annotationVolumePh %>"></div>
           <div class="form-group"><label for="platforms"><%= t.annotatorNetwork.experience.platforms %></label><textarea id="platforms" name="platforms" maxlength="1000" rows="2"><%= values.platforms || '' %></textarea></div>
           <div class="form-group skill-group"><span class="form-label"><%= t.annotatorNetwork.experience.tools %></span><% t.annotatorNetwork.experience.toolOptions.forEach(function(tool) { %><label><input type="checkbox" name="tool" value="<%= tool %>"<% if (tools.includes(tool)) { %> checked<% } %>> <%= tool %></label><% }) %></div>
@@ -121,6 +125,7 @@
             <div class="form-group"><label for="availability-<%= item[0] %>"><%= t.annotatorNetwork.availability[item[0]] %><%= item[0] === 'hours' ? ' *' : '' %></label><input id="availability-<%= item[0] %>" name="<%= item[0] %>" type="<%= item[1] %>" min="<%= item[2] %>" max="<%= item[3] %>" maxlength="500" value="<%= values[item[0]] || '' %>"<%= item[0] === 'hours' ? ' required' : '' %>></div>
           <% }) %>
           <% [['computer', 'computer'], ['headset', 'headset']].forEach(function(item) { %><div class="form-group"><label for="availability-<%= item[0] %>"><%= t.annotatorNetwork.availability[item[1]] %><%= item[0] === 'computer' ? ' *' : '' %></label><select id="availability-<%= item[0] %>" name="<%= item[0] %>"<%= item[0] === 'computer' ? ' required' : '' %>><option value="">—</option><option value="yes" <%= values[item[0]] === 'yes' ? 'selected' : '' %>><%= t.annotatorNetwork.yes %></option><option value="no" <%= values[item[0]] === 'no' ? 'selected' : '' %>><%= t.annotatorNetwork.no %></option></select></div><% }) %>
+          <div class="form-group"><label for="payment-method"><%= t.annotatorNetwork.availability.paymentMethod %> *</label><select id="payment-method" name="paymentMethod" required><option value="">—</option><% t.annotatorNetwork.availability.paymentMethods.forEach(function(item) { %><option value="<%= item[0] %>" <%= values.paymentMethod === item[0] ? 'selected' : '' %>><%= item[1] %></option><% }) %></select><small><%= t.annotatorNetwork.availability.paymentNote %></small></div>
           <div class="form-actions"><button class="btn btn-outline" type="button" data-back><%= t.annotatorNetwork.back %></button><button class="btn" type="button" data-next><%= t.annotatorNetwork.next %></button></div>
         </fieldset>
 
@@ -130,6 +135,7 @@
           <div class="form-group"><label for="candidate-password"><%= t.annotatorNetwork.password %> *</label><input id="candidate-password" name="password" type="password" required minlength="12" maxlength="200" autocomplete="new-password" aria-describedby="candidate-password-rules"></div>
           <p id="candidate-password-rules" class="contact-note"><%= t.annotatorNetwork.passwordRules %></p>
           <div class="form-group"><label for="candidate-password-confirmation"><%= t.annotatorNetwork.passwordConfirmation %> *</label><input id="candidate-password-confirmation" name="passwordConfirmation" type="password" required minlength="12" maxlength="200" autocomplete="new-password"></div>
+          <p class="contact-note"><label><input name="sensitiveContentConsent" type="checkbox" value="yes" required> <%= t.annotatorNetwork.sensitiveContentConsent %> *</label></p>
           <p class="contact-note"><label><input name="consent" type="checkbox" value="yes" required<% if (consent) { %> checked<% } %>> <%= t.annotatorNetwork.privacyConsent %> <a href="<%= urlFor('/privacy') %>"><%= t.privacy.title %></a> *</label></p>
           <div class="form-actions"><button class="btn btn-outline" type="button" data-back><%= t.annotatorNetwork.back %></button><button class="btn" type="submit"><%= t.annotatorNetwork.submit %></button></div>
         </fieldset>

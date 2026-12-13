@@ -44,7 +44,7 @@ module.exports = {
       description: "La page que vous recherchez n'existe pas."
     }
   },
-  nav: { home: "Accueil", about: "À propos", services: "Services", dataLabeling: "Data Labeling", joinUs: "Nous rejoindre", blog: "Blog", contact: "Contact" },
+  nav: { home: "Accueil", about: "À propos", services: "Services", dataLabeling: "Data Labeling", security: "Sécurité & conformité", joinUs: "Nous rejoindre", blog: "Blog", contact: "Contact" },
   consent: {
     text: "Nous utilisons Google Analytics (avec votre consentement) pour comprendre l'usage du site. Aucun cookie publicitaire.",
     accept: "Accepter les statistiques",
@@ -581,7 +581,7 @@ module.exports = {
       { "title": "Disponibilité", "fields": {} },
       { "title": "Consentement", "fields": {} }
     ],
-    "language": "Langue", "dialect": "Dialecte", "readLevel": "Niveau lu", "writtenLevel": "Niveau écrit", "spokenLevel": "Niveau oral",
+    "language": "Langue", "dialect": "Dialecte", "nativeLanguage": "Langue maternelle ?", "readLevel": "Niveau lu", "writtenLevel": "Niveau écrit", "spokenLevel": "Niveau oral",
     "levelPlaceholder": "Choisir A1–C2 ou natif", "levels": ["A1", "A2", "B1", "B2", "C1", "C2", "Natif"],
     "specialties": {
       "image": "Image", "image_classification": "Classification", "image_boxes": "Boîtes englobantes", "image_polygons": "Polygones", "image_segmentation": "Segmentation", "image_keypoints": "Points clés",
@@ -596,12 +596,13 @@ module.exports = {
       "annotationVolume": "Volume approximatif annoté ou nombre d’éléments", "annotationVolumePh": "ex. 5 000 images, 300 heures audio ou pas encore applicable",
       "educationTitle": "Études et parcours professionnel", "educationLevel": "Niveau d’études le plus élevé", "educationLevels": [["none", "Aucun diplôme"], ["secondary", "Secondaire / lycée"], ["vocational", "Formation professionnelle ou technique"], ["bachelor", "Licence / bachelor"], ["master", "Master"], ["doctorate", "Doctorat"], ["other", "Autre"]],
       "diploma": "Diplôme, titre ou qualification", "diplomaPh": "ex. Licence en génie mécanique", "fieldOfStudy": "Domaine d’études ou spécialité technique", "fieldOfStudyPh": "ex. cardiologie, mécanique automobile, génie civil", "institution": "École, université ou centre de formation", "graduationYear": "Année d’obtention (facultatif)", "certifications": "Certifications ou licences professionnelles",
-      "professionalTitle": "Situation professionnelle actuelle", "professionalStatus": "Statut actuel", "professionalStatuses": [["student", "Étudiant(e)"], ["employed", "Salarié(e)"], ["self_employed", "Indépendant(e)"], ["freelancer", "Freelance"], ["job_seeking", "En recherche d’emploi"], ["other", "Autre"]],
+      "professionalTitle": "Situation professionnelle actuelle", "workerType": "Statut de travail", "workerTypes": [["individual", "Particulier"], ["freelancer_registered", "Freelance déclaré"], ["company", "Entreprise ou agence"], ["student", "Étudiant(e)"], ["other", "Autre"]], "instructionFollowing": "Capacité à suivre des consignes détaillées", "instructionLevels": [["basic", "J’ai besoin d’un accompagnement"], ["good", "Je suis des guidelines détaillées de façon autonome"], ["excellent", "J’applique des règles complexes et signale les ambiguïtés"]], "professionalStatus": "Statut actuel", "professionalStatuses": [["student", "Étudiant(e)"], ["employed", "Salarié(e)"], ["self_employed", "Indépendant(e)"], ["freelancer", "Freelance"], ["job_seeking", "En recherche d’emploi"], ["other", "Autre"]],
       "currentOccupation": "Quel est votre métier ou activité actuelle ?", "currentOccupationPh": "ex. infirmier, mécanicien, traducteur, ingénieur, étudiant", "industryExpertise": "Expertise métier et secteurs maîtrisés", "industryExpertisePh": "ex. médecine, mécanique automobile, génie civil, finance, droit, agriculture ; indiquez les sous-spécialités et années si utile", "professionalExperience": "Expérience professionnelle et secteurs", "professionalExperiencePh": "Décrivez vos emplois actuels ou passés, secteurs, responsabilités et années de pratique.", "qualityExperience": "Expérience en contrôle, revue ou vérification", "qualityExperiencePh": "ex. relecture, inspection, double contrôle, tâches de référence, revue par un pair, contrôles de sécurité", "projectExample": "Projet ou expertise métier pertinente", "projectExamplePh": "Décrivez un projet, type de document, procédure ou sujet technique que vous comprenez, même sans expérience en annotation.",
       "portfolio": "Lien portfolio (facultatif)", "cv": "CV (PDF ou DOCX, 5 Mo maximum)"
     },
-    "availability": { "hours": "Heures disponibles par semaine", "slots": "Créneaux préférés", "computer": "Ordinateur disponible", "internet": "Connexion internet", "headset": "Casque disponible", "rate": "Tarif horaire souhaité en USD" },
-    "consentDetails": "L’inscription est gratuite. Elle ne garantit ni mission ni revenu. Nous utiliserons ces informations pour examiner votre profil et vous contacter pour les projets pertinents. Créez un mot de passe pour vérifier votre e-mail et accéder à votre compte candidat.",
+    "availability": { "hours": "Heures disponibles par semaine", "slots": "Créneaux préférés", "computer": "Ordinateur disponible", "internet": "Connexion internet", "headset": "Casque disponible", "rate": "Tarif horaire souhaité en USD", "paymentMethod": "Mode de paiement préféré", "paymentMethods": [["paypal", "PayPal"], ["payoneer", "Payoneer"], ["tipalti", "Tipalti"], ["bank_transfer", "Virement bancaire"], ["other", "Autre"], ["not_yet", "Pas encore décidé"]], "paymentNote": "C’est seulement une préférence. N’écrivez aucun numéro de compte ni coordonnée bancaire ici." },
+    "consentDetails": "L’inscription est gratuite et aucun frais n’est demandé aux candidats. Elle ne garantit ni mission ni revenu. Une invitation de projet indiquera le périmètre, la rémunération et les conditions avant votre acceptation. Nous utiliserons ces informations pour examiner votre profil et vous contacter pour les projets pertinents. Créez un mot de passe pour vérifier votre e-mail et accéder à votre compte candidat.",
+    "sensitiveContentConsent": "Je comprends que certains projets peuvent contenir des contenus sensibles ou réglementés. Je suivrai les consignes d’accès, de confidentialité et de traitement propres à chaque projet.",
     "password": "Mot de passe du compte",
     "passwordConfirmation": "Confirmer le mot de passe",
     "passwordRules": "Utilisez au moins 12 caractères avec une majuscule, une minuscule, un chiffre et un caractère spécial.",
@@ -732,10 +733,13 @@ module.exports = {
     notVerified: "Non vérifié",
     contact: "Contact",
     languages: "Langues",
+    native: "maternelle",
     specialties: "Spécialités",
     primarySpecialty: "Modalité principale",
     experience: "Expérience",
     annotationExperience: "Expérience en annotation",
+    workerType: "Statut de travail",
+    instructionFollowing: "Suivi des consignes",
     annotationVolume: "Volume annoté",
     platforms: "Plateformes",
     domains: "Domaines",
@@ -754,6 +758,10 @@ module.exports = {
     slots: "Créneaux préférés",
     internet: "Internet",
     equipment: "Matériel",
+    paymentMethod: "Mode de paiement",
+    sensitiveContent: "Accord contenus sensibles",
+    consented: "Accord donné",
+    notConsented: "Pas d’accord",
     cv: "CV",
     downloadCv: "Télécharger le CV",
     noCv: "Pas de CV",
@@ -1333,6 +1341,23 @@ module.exports = {
     services: "Services",
     rights: "Tous droits réservés."
   },
+  securityPage: {
+    eyebrow: "Pour les clients",
+    title: "Sécurité et conformité",
+    meta: { title: "Sécurité et conformité | The Wealthy Walk", description: "Notre approche du contrôle des accès, de la confidentialité, de la qualité et des opérations de données." },
+    intro: "Lorsque vous confiez des données sensibles, vous devez savoir qui y accède, comment le travail est contrôlé et ce que deviennent les fichiers. Nous cadrons ces contrôles avec vous avant le pilote.",
+    lastUpdated: "Page de travail · validation opérationnelle et juridique requise avant tout engagement de production",
+    sections: [
+      { h: "1. Cadrer les accès avant le travail", p: "Nous commençons par le jeu de données, la tâche, les utilisateurs, les livrables et la durée de conservation réellement nécessaires. Les données client ne doivent pas être envoyées via un formulaire public. Un NDA, un accord de traitement des données ou un addendum sécurité propre au projet peut être conclu avant l’accès. À FAIRE : publier les modèles contractuels et les sous-traitants définitifs après validation de la configuration de production." },
+      { h: "2. Contrôles d’accès pratiques", p: "L’application actuelle conserve les CV hors du répertoire public, protège l’administration par authentification, limitation de débit et protection CSRF, et ne stocke pas les mots de passe dans la fiche candidat. En production, l’accès doit utiliser HTTPS, des secrets privés et le moindre privilège nécessaire à la tâche. À FAIRE : documenter l’hébergement, la base, le stockage, les sauvegardes et la revue des accès de production." },
+      { h: "3. Qualification des candidats", p: "Nous recueillons les langues, la langue maternelle, l’expertise métier, l’expérience, la capacité à suivre des consignes détaillées, la disponibilité et les éléments d’adéquation au projet avant le test. La vérification de l’e-mail confirme le contrôle de l’adresse ; elle ne remplace pas une vérification d’identité. Si un projet l’exige, l’identité ou le paiement doivent être vérifiés par un parcours sécurisé séparé, pas par ce formulaire public." },
+      { h: "4. Contenus sensibles ou réglementés", p: "Les candidats reconnaissent explicitement que certains projets peuvent contenir des contenus sensibles ou réglementés et doivent suivre les règles d’accès, de confidentialité et de traitement fournies pour le projet. L’accès doit être limité aux personnes qualifiées qui acceptent ces consignes. À FAIRE : définir la procédure finale d’escalade et de notification d’incident dans chaque contrat client." },
+      { h: "5. Qualité et revue", p: "Un pilote peut définir le schéma, les exemples, les cas limites, les éléments de référence, les étapes de revue et le format d’export avant un lot plus important. Nous pouvons appliquer une seconde revue et signaler l’incertitude plutôt que deviner. Le site n’invente ni précision, ni délai, ni taille d’équipe, ni certification ; toute preuve de projet doit être réelle et approuvée avant publication." },
+      { h: "6. Livraison, conservation et suppression", p: "Le format de livraison et le mode de transfert doivent être convenus par écrit. Évitez les liens publics pour les jeux de données client. Les fichiers, fiches candidats et supports de test doivent être conservés uniquement pour la finalité et la durée approuvées, puis supprimés. À FAIRE : confirmer le calendrier de suppression, la suppression des sauvegardes et la preuve de suppression destinée au client." },
+      { h: "7. Position de conformité", p: "Les contrôles décrits ici sont des mesures opérationnelles ; ils ne constituent pas une déclaration de certification RGPD, CCPA, ISO ou SOC. Le droit applicable, les rôles responsable/sous-traitant, les transferts internationaux et les garanties contractuelles doivent être examinés pour chaque mission. À FAIRE : terminer la revue juridique avant toute promesse formelle de conformité." },
+      { h: "8. Discuter de vos exigences", p: "Indiquez-nous ce que contiennent les données, où elles peuvent être traitées, qui doit y accéder, combien de temps elles doivent être conservées et quelles preuves votre revue exige. Nous pourrons alors cadrer un pilote et les contrôles contractuels nécessaires." }
+    ]
+  },
   legal: {
     eyebrow: "Légal",
     title: "Mentions légales",
@@ -1356,7 +1381,7 @@ module.exports = {
     sections: [
       { h: "Projet et responsable du traitement", p: "Cette politique est un projet et doit être relue selon les pays dans lesquels The Wealthy Walk exerce avant sa publication en production. Le responsable identifié pour ce site est The Wealthy Walk. Contact : hello@thewealthywalk.com. À FAIRE CONFIRMER : entité juridique, adresse et nécessité d’un contact ou représentant chargé de la protection des données." },
       { h: "1. Périmètre", p: "Cette politique concerne les visiteurs du site, les personnes qui contactent le studio, les prospects ou clients qui envoient une demande de projet et les personnes qui candidatent au réseau d’annotateurs. Elle ne remplace pas un accord de traitement spécifique pour les données que The Wealthy Walk annote sur instruction d’un client." },
-      { h: "2. Données collectées", p: "Une demande de contact peut contenir nom, e-mail, sujet, message et détails du projet. Une candidature peut contenir nom, e-mail, WhatsApp, pays, ville, fuseau horaire, confirmation d’âge, langues et niveaux, modalité principale et spécialités, plateformes, outils, domaines, volume annoté, niveau d’études, diplôme, domaine d’études, établissement, année d’obtention, certifications, statut professionnel, activité actuelle, expertise métier, expérience professionnelle, expérience de contrôle qualité, exemples de projets, portfolio, CV, disponibilité, matériel, détails de connexion, tarif horaire souhaité, réponses et résultats de test, statut et notes internes. Un compte candidat contient aussi l’adresse e-mail, un hash de mot de passe, les hash des jetons de vérification e-mail et de réinitialisation avec leurs dates d’expiration, le statut de vérification et un cookie de session signé à durée limitée. Nous recevons aussi des informations techniques comme l’adresse IP, l’heure de la requête, le navigateur ou l’appareil et les signaux de sécurité ou d’antispam. Nous ne demandons pas de pièce d’identité ni de coordonnées bancaires dans cette candidature." },
+      { h: "2. Données collectées", p: "Une demande de contact peut contenir nom, e-mail, sujet, message et détails du projet. Une candidature peut contenir nom, e-mail, WhatsApp, pays, ville, fuseau horaire, confirmation d’âge, langues, déclarations de langue maternelle et niveaux, modalité principale et spécialités, plateformes, outils, domaines, volume annoté, niveau d’études, diplôme, domaine d’études, établissement, année d’obtention, certifications, statut de travail, statut professionnel, activité actuelle, expertise métier, auto-évaluation du suivi des consignes, expérience professionnelle, expérience de contrôle qualité, exemples de projets, portfolio, CV, disponibilité, matériel, détails de connexion, mode de paiement préféré, reconnaissance des contenus sensibles, tarif horaire souhaité, réponses et résultats de test, statut et notes internes. Un compte candidat contient aussi l’adresse e-mail, un hash de mot de passe, les hash des jetons de vérification e-mail et de réinitialisation avec leurs dates d’expiration, le statut de vérification et un cookie de session signé à durée limitée. Nous recevons aussi des informations techniques comme l’adresse IP, l’heure de la requête, le navigateur ou l’appareil et les signaux de sécurité ou d’antispam. Nous ne demandons pas de pièce d’identité ni de coordonnées bancaires dans cette candidature." },
       { h: "3. Finalités et bases", p: "Les données de contact servent à répondre à une demande et préparer une éventuelle discussion de projet. Les données de candidature servent à examiner un profil, rapprocher langues et compétences des projets futurs, organiser un test volontaire, calculer un score interne, contacter la personne et gérer le réseau. Le compte candidat sert à vérifier l’adresse e-mail, permettre la connexion et traiter les demandes de réinitialisation du mot de passe. Les données de sécurité servent à protéger les formulaires et l’administration. Les bases envisagées sont les démarches à la demande de la personne pour une demande, le consentement pour la candidature et le test, et l’intérêt légitime pour la sécurité et l’administration du service. À FAIRE CONFIRMER : la qualification juridique définitive." },
       { h: "4. Score et revue humaine", p: "Le score de candidature applique le barème publié pour les tests, les langues, l’expérience, la disponibilité et le matériel. Il sert au tri, ne promet ni mission ni revenu et ne constitue pas une décision prise uniquement par un traitement automatisé. Une personne doit examiner le profil avant toute invitation, mise en réserve ou décision de refus. La personne peut demander une explication ou une revue humaine du score." },
       { h: "5. Destinataires et transferts", p: "L’accès est limité aux administrateurs autorisés du studio. Les données peuvent être traitées par les prestataires d’hébergement, de base de données, d’envoi d’e-mails, de stockage de fichiers et de sécurité configurés pour le site, selon leur rôle. À FAIRE CONFIRMER : noms définitifs, pays, mécanismes de transfert et garanties contractuelles après choix des comptes de production. Les données de candidature ne sont pas vendues." },

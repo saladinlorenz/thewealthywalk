@@ -12,12 +12,12 @@ function applicationForm() {
     country: 'Test Country', city: 'Test City', timezone: 'Africa/Lagos', adult: 'yes', primarySpecialty: 'image',
     educationLevel: 'bachelor', diploma: 'Bachelor of Engineering', fieldOfStudy: 'Mechanical engineering', institution: 'Test University', graduationYear: '2020',
     professionalStatus: 'employed', currentOccupation: 'Mechanical engineer', industryExpertise: 'Automotive mechanics and industrial maintenance', professionalExperience: 'Industrial maintenance and inspection', annotationVolume: '5,000 images', qualityExperience: 'Peer review and inspection', projectExample: 'Technical drawings and machine parts',
-    experienceLevel: 'over5', platforms: 'CVAT projects', domains: 'Language and image data',
+    experienceLevel: 'over5', workerType: 'individual', instructionFollowing: 'excellent', platforms: 'CVAT projects', domains: 'Language and image data',
     education: 'University', hours: '20', computer: 'yes', internet: '100 Mbps', headset: 'yes',
-    rate: '10', password: 'StrongPassword!12', passwordConfirmation: 'StrongPassword!12', consent: 'yes'
+    rate: '10', paymentMethod: 'paypal', sensitiveContentConsent: 'yes', password: 'StrongPassword!12', passwordConfirmation: 'StrongPassword!12', consent: 'yes'
   })) form.append(key, value);
   for (const [key, value] of Object.entries({
-    language: 'French', dialect: 'Standard', readLevel: 'C1', writtenLevel: 'C1', spokenLevel: 'C1'
+    language: 'French', dialect: 'Standard', native: 'yes', readLevel: 'C1', writtenLevel: 'C1', spokenLevel: 'C1'
   })) form.append(key, value);
   for (const skill of ['image_boxes', 'text_ner', 'audio_transcription']) form.append('skill', skill);
   form.append('tool', 'CVAT');

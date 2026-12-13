@@ -18,6 +18,9 @@ const experienceLevels = new Set(['beginner', 'under2', '2to5', 'over5']);
 const primarySpecialties = new Set(['image', 'text', 'audio']);
 const educationLevels = new Set(['none', 'secondary', 'vocational', 'bachelor', 'master', 'doctorate', 'other']);
 const professionalStatuses = new Set(['student', 'employed', 'self_employed', 'freelancer', 'job_seeking', 'other']);
+const workerTypes = new Set(['individual', 'freelancer_registered', 'company', 'student', 'other']);
+const instructionLevels = new Set(['basic', 'good', 'excellent']);
+const paymentMethods = new Set(['paypal', 'payoneer', 'tipalti', 'bank_transfer', 'other', 'not_yet']);
 const emailEnabled = Boolean(mailer) && process.env.DISABLE_OUTBOUND_EMAIL !== '1';
 
 function stringValue(value) {
@@ -31,15 +34,16 @@ function arrayValue(value) {
 function valuesFromRequest(req) {
   const body = req.body || {};
   const names = [
-    'name', 'email', 'whatsapp', 'country', 'city', 'timezone', 'adult', 'primarySpecialty', 'experienceLevel',
+    'name', 'email', 'whatsapp', 'country', 'city', 'timezone', 'adult', 'primarySpecialty', 'experienceLevel', 'workerType', 'instructionFollowing',
     'platforms', 'domains', 'educationLevel', 'diploma', 'fieldOfStudy', 'institution', 'graduationYear',
     'certifications', 'professionalStatus', 'currentOccupation', 'industryExpertise', 'professionalExperience', 'annotationVolume',
-    'qualityExperience', 'projectExample', 'portfolio', 'hours', 'slots', 'computer', 'internet', 'headset', 'rate', 'password', 'passwordConfirmation', 'consent'
+    'qualityExperience', 'projectExample', 'portfolio', 'hours', 'slots', 'computer', 'internet', 'headset', 'rate', 'paymentMethod', 'sensitiveContentConsent', 'password', 'passwordConfirmation', 'consent'
   ];
   const values = Object.fromEntries(names.map(name => [name, stringValue(body[name])]));
   const languages = arrayValue(body.language).map((language, index) => ({
     language,
     dialect: arrayValue(body.dialect)[index] || '',
+    native: arrayValue(body.native)[index] === 'yes',
     readLevel: arrayValue(body.readLevel)[index] || '',
     writtenLevel: arrayValue(body.writtenLevel)[index] || '',
     spokenLevel: arrayValue(body.spokenLevel)[index] || ''
@@ -69,10 +73,10 @@ function validPassword(value) {
 
 function validateApplication(application) {
   const { values, languages, skills, cv } = application;
-  const required = ['name', 'email', 'country', 'timezone', 'adult', 'primarySpecialty', 'experienceLevel', 'hours', 'computer'];
+  const required = ['name', 'email', 'country', 'timezone', 'adult', 'primarySpecialty', 'experienceLevel', 'workerType', 'instructionFollowing', 'hours', 'computer', 'paymentMethod', 'sensitiveContentConsent'];
   const validEmail = /^[^\s@<>]+@[^\s@<>]+\.[^\s@<>]+$/.test(values.email) && values.email.length <= 254;
   const validLanguages = languages.length > 0 && languages.every(language =>
-    language.language.length >= 2 && language.language.length <= 80 &&
+    language.language.length >= 2 && language.language.length <= 80 && typeof language.native === 'boolean' &&
     allowedLevels.has(language.readLevel) && allowedLevels.has(language.writtenLevel) && allowedLevels.has(language.spokenLevel)
   );
   const validHours = Number.isInteger(Number(values.hours)) && Number(values.hours) >= 1 && Number(values.hours) <= 168;
@@ -83,7 +87,7 @@ function validateApplication(application) {
     values.name.length >= 2 && values.name.length <= 120 &&
     validEmail && values.adult === 'yes' && values.consent === 'yes' &&
     validLanguages && skills.length > 0 && primarySpecialties.has(values.primarySpecialty) && experienceLevels.has(values.experienceLevel) &&
-    (!values.educationLevel || educationLevels.has(values.educationLevel)) &&
+    (!values.educationLevel || educationLevels.has(values.educationLevel)) && workerTypes.has(values.workerType) && instructionLevels.has(values.instructionFollowing) && paymentMethods.has(values.paymentMethod) && values.sensitiveContentConsent === 'yes' &&
     (!values.professionalStatus || professionalStatuses.has(values.professionalStatus)) && validGraduationYear &&
     validOptionalText(values.platforms, 1000) && validOptionalText(values.domains, 1500) && validOptionalText(values.diploma, 200) &&
     validOptionalText(values.fieldOfStudy, 200) && validOptionalText(values.institution, 200) && validOptionalText(values.certifications, 1000) &&

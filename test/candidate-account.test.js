@@ -10,11 +10,11 @@ function application(email) {
     locale: 'en',
     values: {
       name: 'Candidate Account Test', email, country: 'Nigeria', timezone: 'Africa/Lagos', adult: 'yes', primarySpecialty: 'text',
-      experienceLevel: 'beginner', hours: '10', computer: 'yes', consent: 'yes', password: 'StrongPassword!12', passwordConfirmation: 'StrongPassword!12',
+      experienceLevel: 'beginner', workerType: 'individual', instructionFollowing: 'good', hours: '10', computer: 'yes', paymentMethod: 'paypal', sensitiveContentConsent: 'yes', consent: 'yes', password: 'StrongPassword!12', passwordConfirmation: 'StrongPassword!12',
       platforms: '', domains: '', educationLevel: '', diploma: '', fieldOfStudy: '', institution: '', graduationYear: '', certifications: '',
       professionalStatus: '', currentOccupation: '', industryExpertise: '', professionalExperience: '', annotationVolume: '', qualityExperience: '', projectExample: '', portfolio: '', slots: '', internet: '', headset: '', rate: ''
     },
-    languages: [{ language: 'English', readLevel: 'C1', writtenLevel: 'C1', spokenLevel: 'C1' }],
+    languages: [{ language: 'English', native: false, readLevel: 'C1', writtenLevel: 'C1', spokenLevel: 'C1' }],
     skills: ['text_classification'],
     cv: null
   };

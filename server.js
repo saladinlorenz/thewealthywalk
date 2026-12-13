@@ -75,9 +75,10 @@ app.use('/', require('./routes/services'));
 app.use('/contact', require('./routes/contact'));
 app.use('/blog', require('./routes/blog'));
 app.use('/', require('./routes/legal'));
+app.use('/', require('./routes/security'));
 
 // 🤖 SEO
-const PAGES = ['/', '/about', '/services', '/contact', '/website-audit', '/ai-lab', '/portfolio', '/project-brief', '/blog', '/legal', '/privacy', '/join-annotator-network'];
+const PAGES = ['/', '/about', '/services', '/contact', '/website-audit', '/ai-lab', '/portfolio', '/project-brief', '/blog', '/legal', '/privacy', '/security', '/join-annotator-network'];
 
 app.get('/robots.txt', (req, res) => {
   res.type('text/plain').send(

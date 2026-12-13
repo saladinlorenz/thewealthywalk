@@ -44,7 +44,7 @@ module.exports = {
       description: "The page you are looking for does not exist."
     }
   },
-  nav: { home: "Home", about: "About", services: "Services", dataLabeling: "Data Labeling", joinUs: "Join us", blog: "Blog", contact: "Contact" },
+  nav: { home: "Home", about: "About", services: "Services", dataLabeling: "Data Labeling", security: "Security & compliance", joinUs: "Join us", blog: "Blog", contact: "Contact" },
   consent: {
     text: "We use Google Analytics (with your consent) to understand how the site is used. No advertising cookies.",
     accept: "Accept analytics",
@@ -593,6 +593,7 @@ module.exports = {
     ],
     "language": "Language",
     "dialect": "Dialect",
+    "nativeLanguage": "Mother tongue?",
     "readLevel": "Reading level",
     "writtenLevel": "Writing level",
     "spokenLevel": "Speaking level",
@@ -643,6 +644,10 @@ module.exports = {
       "graduationYear": "Graduation year (optional)",
       "certifications": "Professional certifications or licences",
       "professionalTitle": "Current professional situation",
+      "workerType": "Working status",
+      "workerTypes": [["individual", "Individual / private person"], ["freelancer_registered", "Registered freelancer"], ["company", "Company or agency"], ["student", "Student"], ["other", "Other"]],
+      "instructionFollowing": "Ability to follow detailed instructions",
+      "instructionLevels": [["basic", "I need some guidance"], ["good", "I follow detailed guidelines independently"], ["excellent", "I can apply complex rules and flag ambiguities"]],
       "professionalStatus": "Current status",
       "professionalStatuses": [["student", "Student"], ["employed", "Employed"], ["self_employed", "Self-employed"], ["freelancer", "Freelancer"], ["job_seeking", "Looking for work"], ["other", "Other"]],
       "currentOccupation": "What is your current job or activity?",
@@ -664,9 +669,13 @@ module.exports = {
       "computer": "Computer available",
       "internet": "Internet connection",
       "headset": "Headset available",
-      "rate": "Desired hourly rate in USD"
+      "rate": "Desired hourly rate in USD",
+      "paymentMethod": "Preferred payment method",
+      "paymentMethods": [["paypal", "PayPal"], ["payoneer", "Payoneer"], ["tipalti", "Tipalti"], ["bank_transfer", "Bank transfer"], ["other", "Other"], ["not_yet", "Not decided yet"]],
+      "paymentNote": "This is only a preference. Do not enter account numbers or banking details here."
     },
-    "consentDetails": "Registration is free. It does not guarantee a project, mission or income. We will use this information to review your profile and contact you about relevant projects. Create a password to verify your email and access your candidate account.",
+    "consentDetails": "Registration is free and no fee is requested from candidates. It does not guarantee a project, mission or income. A project invitation will state the scope, pay and conditions before you accept. We will use this information to review your profile and contact you about relevant projects. Create a password to verify your email and access your candidate account.",
+    "sensitiveContentConsent": "I understand that some projects may contain sensitive or regulated content. I will follow the access, confidentiality and handling instructions provided for each project.",
     "password": "Account password",
     "passwordConfirmation": "Confirm password",
     "passwordRules": "Use at least 12 characters with an uppercase letter, a lowercase letter, a number and a special character.",
@@ -797,10 +806,13 @@ module.exports = {
     notVerified: "Not verified",
     contact: "Contact",
     languages: "Languages",
+    native: "native",
     specialties: "Specialties",
     primarySpecialty: "Primary modality",
     experience: "Experience",
     annotationExperience: "Annotation experience",
+    workerType: "Working status",
+    instructionFollowing: "Instruction following",
     annotationVolume: "Annotation volume",
     platforms: "Platforms",
     domains: "Domains",
@@ -819,6 +831,10 @@ module.exports = {
     slots: "Preferred slots",
     internet: "Internet",
     equipment: "Equipment",
+    paymentMethod: "Payment method",
+    sensitiveContent: "Sensitive content consent",
+    consented: "Consented",
+    notConsented: "Not consented",
     cv: "CV",
     downloadCv: "Download CV",
     noCv: "No CV",
@@ -1398,6 +1414,23 @@ module.exports = {
     services: "Services",
     rights: "All rights reserved."
   },
+  securityPage: {
+    eyebrow: "For clients",
+    title: "Security & compliance",
+    meta: { title: "Security & compliance | The Wealthy Walk", description: "How The Wealthy Walk approaches access control, confidentiality, quality and secure data operations." },
+    intro: "When you share sensitive data, you should know who can access it, how work is reviewed and what happens to the files. We scope these controls with you before a pilot.",
+    lastUpdated: "Working page · operational and legal review required before production commitments",
+    sections: [
+      { h: "1. Scope access before work starts", p: "We start with the dataset, task, users, deliverables and retention period that are actually needed. Client data should not be sent through a public form. A project-specific NDA, data-processing agreement or security addendum can be agreed before access. TODO: publish the final contract templates and subprocessors after the production setup is approved." },
+      { h: "2. Practical access controls", p: "The current application keeps candidate CVs outside the public directory, protects the admin area with authentication, rate limits and CSRF protection, and never stores passwords in the application record. Production access should use HTTPS, private credentials and the least privilege needed for the task. TODO: document the final production hosting, database, storage, backup and access-review procedure." },
+      { h: "3. Candidate qualification", p: "We collect languages, mother tongue, domain expertise, experience, ability to follow detailed instructions, availability and project-fit information before a test. Candidate email verification helps confirm control of the address; it is not a substitute for identity verification. Identity or payment verification, if required for a project, should happen through a separate secure process and not through this public form." },
+      { h: "4. Sensitive and regulated content", p: "Candidates explicitly acknowledge that some projects may contain sensitive or regulated material and must follow the access, confidentiality and handling rules supplied for that project. Access should be limited to qualified people who accept the instructions. TODO: define the final escalation and incident-notification process for each client contract." },
+      { h: "5. Quality and review", p: "A pilot can define the label schema, examples, edge cases, reference items, review steps and export format before a larger batch. We can use a second review pass and flag uncertainty rather than guessing. The site does not publish invented accuracy, speed, team-size or certification claims; project evidence should be shared only when it is real and approved for publication." },
+      { h: "6. Delivery, retention and deletion", p: "The delivery format and transfer method should be agreed in writing. Avoid public links for client datasets. Files, candidate records and test materials should be retained only for the agreed purpose and deleted when the approved retention period ends. TODO: confirm the production deletion schedule, backup deletion process and client-facing evidence of deletion." },
+      { h: "7. Compliance position", p: "The controls described here are operational safeguards, not a claim of GDPR, CCPA, ISO or SOC certification. The applicable law, controller/processor roles, international transfers and contractual safeguards must be reviewed for each engagement. TODO: complete the legal review before making a formal compliance promise." },
+      { h: "8. Discuss your requirements", p: "Tell us what the data contains, where it may be processed, who needs access, how long it should be kept and what evidence your review requires. We can then scope a pilot and the required contractual controls." }
+    ]
+  },
   legal: {
     eyebrow: "Legal",
     title: "Legal Notice",
@@ -1421,7 +1454,7 @@ module.exports = {
     sections: [
       { h: "Draft status and controller", p: "This policy is a working draft and must be reviewed against the countries in which The Wealthy Walk operates before production publication. The controller identified for this site is The Wealthy Walk. Contact: hello@thewealthywalk.com. TODO: confirm the legal entity, address and whether a data-protection contact or representative is required." },
       { h: "1. Who and what this covers", p: "This policy covers visitors to the website, people who contact the studio, clients or prospects who submit a project enquiry, and people who apply to the annotator network. It does not replace a client-specific data-processing agreement for data that The Wealthy Walk labels on a client's instructions." },
-      { h: "2. Personal data we collect", p: "A contact request may include your name, email, subject, message and project details. An annotator application may include name, email, WhatsApp, country, city, time zone, age-confirmation, languages and levels, primary modality and specialties, platforms, tools, domains, annotation volume, education level, diploma, field of study, institution, graduation year, certifications, professional status, current occupation, subject-matter expertise, professional experience, quality-review experience, project examples, portfolio link, CV, availability, equipment, internet details, desired hourly rate, test answers, test results, status and internal admin notes. A candidate account also stores the email address, a password hash, email-verification and password-reset token hashes with expiry dates, verification status and a short-lived signed session cookie. We also receive technical information such as IP address, request time, browser/device information and security or anti-spam signals. We do not ask for identity documents or bank details in this application." },
+      { h: "2. Personal data we collect", p: "A contact request may include your name, email, subject, message and project details. An annotator application may include name, email, WhatsApp, country, city, time zone, age-confirmation, languages, mother-tongue declarations and levels, primary modality and specialties, platforms, tools, domains, annotation volume, education level, diploma, field of study, institution, graduation year, certifications, worker status, professional status, current occupation, subject-matter expertise, instruction-following self-assessment, professional experience, quality-review experience, project examples, portfolio link, CV, availability, equipment, internet details, preferred payment method, sensitive-content acknowledgement, desired hourly rate, test answers, test results, status and internal admin notes. A candidate account also stores the email address, a password hash, email-verification and password-reset token hashes with expiry dates, verification status and a short-lived signed session cookie. We also receive technical information such as IP address, request time, browser/device information and security or anti-spam signals. We do not ask for identity documents or bank details in this application." },
       { h: "3. Purposes and legal bases", p: "We use contact data to respond to a request and prepare a possible project discussion. We use application data to review a profile, match languages and skills to future projects, administer a voluntary test, calculate an internal score, contact the applicant and manage the network. We use the candidate account to verify the email address, provide login access and process password resets. We use security data to protect the forms and admin area. The intended legal bases are taking steps at the person's request for an enquiry, consent for the application and test, and legitimate interests for security and service administration. TODO: confirm the final legal-basis mapping with legal counsel." },
       { h: "4. Scoring and human review", p: "The application score combines the published weighting for tests, languages, experience, availability and equipment. It is a triage aid, not a promise of work and not a decision made solely by automated means. A person must review the profile before a project invitation, reserve or refusal. Applicants may ask for clarification or human review of a score." },
       { h: "5. Recipients and international transfers", p: "Access is limited to authorised studio administrators. Data may be processed by hosting, database, email delivery, file-storage and security providers configured for the site, acting as service providers where applicable. TODO: list the final provider names, locations, transfer mechanisms and contractual safeguards after production accounts are chosen. We do not sell application data." },

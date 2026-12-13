@@ -6,13 +6,13 @@ function application(overrides = {}) {
   return {
     values: {
       name: 'Test Applicant', email: 'test@example.com', country: 'Nigeria', timezone: 'Africa/Lagos', adult: 'yes',
-      primarySpecialty: 'text', experienceLevel: 'beginner', hours: '10', computer: 'yes', consent: 'yes',
+      primarySpecialty: 'text', experienceLevel: 'beginner', workerType: 'individual', instructionFollowing: 'good', hours: '10', computer: 'yes', paymentMethod: 'paypal', sensitiveContentConsent: 'yes', consent: 'yes',
       educationLevel: 'bachelor', graduationYear: '2020', professionalStatus: 'employed', currentOccupation: 'Engineer',
       platforms: '', domains: 'Engineering documentation', diploma: 'BEng', fieldOfStudy: 'Mechanical engineering', institution: 'Test University',
       certifications: '', professionalExperience: 'Maintenance', annotationVolume: '', qualityExperience: 'Inspection', projectExample: 'Technical manuals',
       portfolio: '', rate: '', slots: '', internet: '', headset: '', password: 'StrongPassword!12', passwordConfirmation: 'StrongPassword!12'
     },
-    languages: [{ language: 'English', readLevel: 'C1', writtenLevel: 'C1', spokenLevel: 'C1' }],
+    languages: [{ language: 'English', native: false, readLevel: 'C1', writtenLevel: 'C1', spokenLevel: 'C1' }],
     skills: ['text_classification'],
     cv: null,
     ...overrides
