@@ -1,0 +1,17 @@
+<%- include('partials/header') %>
+
+<section class="page-hero">
+  <div class="container">
+    <nav class="breadcrumbs" aria-label="<%= t.studio.breadcrumb %>"><a href="<%= urlFor('/services/data') %>"><%= t.nav.dataLabeling %></a> <span>›</span> <span aria-current="page"><%= page.title %></span></nav>
+    <span class="eyebrow"><%= page.eyebrow %></span>
+    <h1><%= page.title %></h1>
+    <p><%= page.promise %></p>
+    <div class="hero-actions"><a class="btn" href="<%= urlFor('/contact?service=data') %>"><%= page.cta %></a><a class="btn btn-outline" href="<%= urlFor('/samples#' + modality) %>"><%= page.sampleLink %></a></div>
+  </div>
+</section>
+
+<section class="container section"><div class="tool-grid"><div class="service-card"><h2><%= page.useCasesTitle %></h2><ul class="feature-list"><% page.useCases.forEach(function(item) { %><li><%= item %></li><% }) %></ul></div><div class="service-card"><h2><%= page.tasksTitle %></h2><ul class="feature-list"><% page.tasks.forEach(function(item) { %><li><%= item %></li><% }) %></ul></div></div></section>
+<section class="container section"><div class="tool-grid"><div class="service-card"><h2><%= page.controlsTitle %></h2><ul class="feature-list"><% page.controls.forEach(function(item) { %><li><%= item %></li><% }) %></ul></div><div class="service-card"><h2><%= page.formatsTitle %></h2><ul class="feature-list"><% page.formats.forEach(function(item) { %><li><%= item %></li><% }) %></ul></div></div></section>
+<section class="container section"><div class="service-card"><h2><%= page.faqTitle %></h2><div class="faq-list"><% page.faq.forEach(function(item) { %><details class="faq-item"><summary><%= item.q %></summary><p><%= item.a %></p></details><% }) %></div></div></section>
+<section class="cta-band"><div class="container"><h2><%= page.ctaTitle %></h2><p><%= page.ctaText %></p><a class="btn" href="<%= urlFor('/contact?service=data') %>"><%= page.cta %></a></div></section>
+<%- include('partials/footer') %>

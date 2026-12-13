@@ -24,7 +24,7 @@ router.get('/', (req, res) => {
 router.get('/150-video-quote-batch', (req, res) => res.redirect(301, res.locals.serviceUrl('video')));
 router.get('/:slug', (req, res, next) => {
   const article = req.t.blog.articles.find(a => a.slug === req.params.slug);
-  if (!article) return next();
+  if (!article || article.published === false) return next();
 
   res.render('blog-post', {
     meta: { title: article.title, description: article.excerpt },

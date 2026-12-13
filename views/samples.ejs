@@ -1,0 +1,66 @@
+<%- include('partials/header') %>
+
+<section class="page-hero">
+  <div class="container">
+    <nav class="breadcrumbs" aria-label="<%= t.studio.breadcrumb %>">
+      <a href="<%= urlFor('/') %>"><%= t.nav.home %></a> <span>›</span> <span aria-current="page"><%= t.samples.title %></span>
+    </nav>
+    <span class="eyebrow"><%= t.samples.eyebrow %></span>
+    <h1><%= t.samples.title %></h1>
+    <p><%= t.samples.intro %></p>
+    <div class="hero-actions">
+      <a class="btn" href="<%= urlFor('/contact?service=data') %>"><%= t.samples.cta %></a>
+      <a class="btn btn-outline" href="<%= urlFor('/services/data') %>"><%= t.samples.serviceLink %></a>
+    </div>
+  </div>
+</section>
+
+<section class="container section" aria-labelledby="sample-modalities-title">
+  <div class="section-head"><h2 id="sample-modalities-title"><%= t.samples.modalitiesTitle %></h2><p><%= t.samples.modalitiesIntro %></p></div>
+  <div class="services-grid">
+    <% ['image', 'text', 'audio'].forEach(function(id) { const page = t.dataAnnotation.modalityPages[id]; %>
+    <article class="service-card">
+      <p class="demo-label"><%= t.samples.demoLabel %></p>
+      <h3><%= page.title %></h3>
+      <p><%= page.promise %></p>
+      <a class="card-link" href="<%= urlFor('/services/data/' + id) %>"><%= t.samples.viewDetail %> →</a>
+    </article>
+    <% }) %>
+  </div>
+</section>
+
+<section id="text" class="container section annotation-form" aria-labelledby="text-sample-title">
+  <div class="section-head"><span class="section-head-label"><%= t.samples.demoLabel %></span><h2 id="text-sample-title"><%= t.annotationPortfolio.sampleTitle %></h2><p><%= t.annotationPortfolio.sampleIntro %></p></div>
+  <div class="tool-grid annotation-quality">
+    <div class="service-card">
+      <h2><%= t.annotationPortfolio.rulesTitle %></h2>
+      <p class="card-lead"><%= t.annotationPortfolio.oneLabel %></p>
+      <ul class="annotation-steps"><% t.annotationPortfolio.rules.forEach(function(rule) { %><li><h3><code><%= rule.label %></code></h3><p><%= rule.text %></p></li><% }) %></ul>
+    </div>
+    <div class="service-card">
+      <h2><%= t.annotationPortfolio.downloadTitle %></h2>
+      <p class="card-lead"><%= t.annotationPortfolio.downloadText %></p>
+      <a class="card-link" href="<%= urlFor('/services/data/sample.csv') %>" download><%= t.annotationPortfolio.csv %> →</a>
+      <div><a class="card-link" href="<%= urlFor('/services/data/sample.jsonl') %>" download><%= t.annotationPortfolio.jsonl %> →</a></div>
+    </div>
+  </div>
+  <div class="tool-grid">
+    <% records.forEach(function(record) { %>
+    <article class="service-card"><h3><%= record.id %> · <%= t.annotationPortfolio.languages[record.language] %></h3><blockquote lang="<%= record.language %>" dir="auto"><%= record.text %></blockquote><p><code><%= record.label %></code><% if (record.review_required) { %> · <strong><%= t.annotationPortfolio.review %></strong><% } %></p><p><%= t.annotationPortfolio.reasons[record.id] %></p></article>
+    <% }) %>
+  </div>
+</section>
+
+<section id="image" class="container section" aria-labelledby="image-sample-title">
+  <div class="section-head"><span class="section-head-label"><%= t.samples.demoLabel %></span><h2 id="image-sample-title"><%= t.dataAnnotation.modalityPages.image.exampleTitle %></h2><p><%= t.dataAnnotation.modalityPages.image.exampleText %></p></div>
+  <div class="service-card"><svg class="image-label-demo" viewBox="0 0 520 260" role="img" aria-label="<%= t.dataAnnotation.imageDemoAlt %>"><rect width="520" height="260" rx="14" fill="#182640"/><rect x="65" y="55" width="160" height="125" fill="none" stroke="#a6bbff" stroke-width="4"/><polygon points="300,60 450,90 415,205 280,180" fill="none" stroke="#6ee7b7" stroke-width="4"/><text x="65" y="42" fill="#a6bbff" font-size="16">vehicle · box</text><text x="280" y="225" fill="#6ee7b7" font-size="16">region · polygon</text></svg><p><%= t.dataAnnotation.imageDemoText %></p></div>
+</section>
+
+<section id="audio" class="container section" aria-labelledby="audio-sample-title">
+  <div class="section-head"><span class="section-head-label"><%= t.samples.demoLabel %></span><h2 id="audio-sample-title"><%= t.dataAnnotation.modalityPages.audio.exampleTitle %></h2><p><%= t.dataAnnotation.modalityPages.audio.exampleText %></p></div>
+  <div class="service-card"><p class="demo-label"><%= t.dataAnnotation.demoLabel %></p><p><%= t.dataAnnotation.audioDemoSynthetic %></p><audio controls preload="none" data-audio-demo></audio><table class="demo-transcript"><thead><tr><th><%= t.samples.start %></th><th><%= t.samples.end %></th><th><%= t.samples.speaker %></th><th><%= t.samples.transcript %></th></tr></thead><tbody><tr><td>00:00.0</td><td>00:03.2</td><td>Speaker 1</td><td lang="fr">Bonjour, je confirme la commande.</td></tr><tr><td>00:03.3</td><td>00:05.1</td><td>Speaker 2</td><td lang="ar-DZ">صح، نراجعها الآن.</td></tr></tbody></table></div>
+</section>
+<script src="/js/audio-demo.js" defer></script>
+
+<section class="cta-band"><div class="container"><h2><%= t.samples.ctaTitle %></h2><p><%= t.samples.ctaText %></p><a class="btn" href="<%= urlFor('/contact?service=data') %>"><%= t.samples.cta %></a></div></section>
+<%- include('partials/footer') %>

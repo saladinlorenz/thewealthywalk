@@ -61,7 +61,7 @@ router.get('/', (req, res) => {
 router.post('/', async (req, res) => {
   const f = req.t.contact.form;
   const values = {};
-  for (const field of ['name', 'email', 'subject', 'message', 'service', 'stage', 'offer', 'intent', 'format', 'cadence']) {
+  for (const field of ['name', 'email', 'subject', 'message', 'service', 'stage', 'offer', 'intent', 'format', 'cadence', 'company', 'dataType', 'volume', 'languages', 'outputFormat', 'timeline']) {
     values[field] = typeof req.body?.[field] === 'string' ? req.body[field].trim() : '';
   }
 
@@ -76,6 +76,9 @@ router.post('/', async (req, res) => {
     return renderContact(req, res, values, 400, f.errRequired);
   }
   if (fields.some(({ name }) => values[name].length > 300)) {
+    return renderContact(req, res, values, 400, f.errFieldLength);
+  }
+  if (['company', 'dataType', 'volume', 'languages', 'outputFormat', 'timeline'].some(name => values[name].length > 300)) {
     return renderContact(req, res, values, 400, f.errFieldLength);
   }
   if (email.length > 254 || !/^[^\s@<>]+@[^\s@<>]+\.[^\s@<>]+$/.test(email)) {
@@ -94,7 +97,13 @@ router.post('/', async (req, res) => {
       text: [
         f.name.replace(' *', '') + ': ' + name,
         f.email.replace(' *', '') + ': ' + email,
+        ...(values.company ? [f.company + ': ' + values.company] : []),
         f.service + ': ' + (selected?.name || f.serviceOptional),
+        ...(values.dataType ? [f.dataType + ': ' + values.dataType] : []),
+        ...(values.volume ? [f.volume + ': ' + values.volume] : []),
+        ...(values.languages ? [f.languages + ': ' + values.languages] : []),
+        ...(values.outputFormat ? [f.outputFormat + ': ' + values.outputFormat] : []),
+        ...(values.timeline ? [f.timeline + ': ' + values.timeline] : []),
         ...(offer ? [req.t.studio.offerLabel + ': ' + offer.name] : []),
         ...(stageLabel ? [req.t.studio.stage + ': ' + stageLabel] : []),
         ...videoContext(req, values),

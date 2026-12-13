@@ -33,8 +33,8 @@
 <section class="container section" aria-labelledby="modalities-title">
   <div class="section-head"><h2 id="modalities-title"><%= t.dataAnnotation.modalitiesTitle %></h2></div>
   <div class="services-grid">
-    <% t.dataAnnotation.modalities.forEach(function(modality) { %>
-    <article class="service-card"><h3><%= modality.title %></h3><p><%= modality.text %></p></article>
+    <% t.dataAnnotation.modalities.forEach(function(modality, index) { %>
+    <article class="service-card"><h3><%= modality.title %></h3><p><%= modality.text %></p><a class="card-link" href="<%= urlFor('/services/data/' + ['image', 'text', 'audio'][index]) %>"><%= t.samples.viewDetail %> →</a></article>
     <% }) %>
   </div>
 </section>
@@ -112,7 +112,7 @@
   <div class="section-head"><h2 id="tasks-title"><%= t.dataAnnotation.tasksTitle %></h2></div>
   <div class="services-grid">
     <% t.dataAnnotation.tasks.forEach(function(task, index) { %>
-    <article class="service-card"><h3><%= task.title %></h3><p><%= task.text %></p><a class="card-link" href="<%= urlFor('/annotator-test?specialty=' + ['image', 'text', 'audio'][index]) %>"><%= t.dataAnnotation.miniTest %> →</a></article>
+    <article class="service-card"><h3><%= task.title %></h3><p><%= task.text %></p><a class="card-link" href="<%= urlFor('/services/data/' + ['image', 'text', 'audio'][index]) %>"><%= t.samples.viewDetail %> →</a></article>
     <% }) %>
   </div>
   <div class="contact-note">
@@ -148,7 +148,7 @@
         <tr><td>00:00.0</td><td>00:03.2</td><td>Speaker 1</td><td lang="fr">Bonjour, je confirme la commande.</td></tr>
         <tr><td>00:03.3</td><td>00:05.1</td><td>Speaker 2</td><td lang="ar-DZ">صح، نراجعها الآن.</td></tr>
       </tbody></table>
-      <p><a class="card-link" href="<%= urlFor('/annotator-test?specialty=audio') %>"><%= t.dataAnnotation.audioTestCta %> →</a></p>
+      <p><a class="card-link" href="<%= urlFor('/services/data/audio') %>"><%= t.samples.viewDetail %> →</a></p>
     </article>
   </div>
 </section>
@@ -159,9 +159,6 @@
     <h2><%= t.dataAnnotation.pilotTitle %></h2>
     <p><%= t.dataAnnotation.pilotText %></p>
     <a href="<%= urlFor('/contact?service=data') %>" class="btn"><%= t.annotationPortfolio.contact %></a>
-    <div id="form-annotator" class="annotation-form">
-      <a href="<%= urlFor('/for-annotators') %>" class="card-link"><%= t.dataAnnotation.joinCta %> →</a>
-    </div>
   </div>
 </section>
 

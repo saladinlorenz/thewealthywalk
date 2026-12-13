@@ -43,11 +43,26 @@
   </div>
 </section>
 
+<section class="container section">
+  <div class="tool-grid">
+    <div class="service-card"><h2><%= t.forAnnotators.paymentTitle %></h2><p><%= t.forAnnotators.paymentText %></p><a class="btn btn-outline" href="<%= urlFor('/join-annotator-network') %>"><%= t.forAnnotators.apply %></a></div>
+    <div class="service-card"><h2><%= t.forAnnotators.requirementsTitle %></h2><ul class="feature-list"><% t.forAnnotators.requirements.forEach(function(item) { %><li><%= item %></li><% }) %></ul></div>
+  </div>
+</section>
+
+<section class="container section" aria-labelledby="annotator-tests-title">
+  <div class="section-head"><span class="section-head-label"><%= t.forAnnotators.testsLabel %></span><h2 id="annotator-tests-title"><%= t.forAnnotators.testsTitle %></h2><p><%= t.forAnnotators.testsIntro %></p></div>
+  <div class="services-grid">
+    <% ['image', 'text', 'audio'].forEach(function(id) { %><article class="service-card"><h3><%= t.annotatorTests.specialties[id] %></h3><p><%= t.forAnnotators.testCardText %></p><a class="card-link" href="<%= urlFor('/annotator-test?specialty=' + id) %>"><%= t.forAnnotators.testCta %> →</a></article><% }) %>
+  </div>
+</section>
+
 <section class="container section annotator-landing-note">
   <div class="service-card">
     <h2><%= t.forAnnotators.transparencyTitle %></h2>
     <p><%= t.forAnnotators.transparencyText %></p>
     <p><%= t.forAnnotators.securityText %></p>
+    <p><a class="btn" href="<%= urlFor('/join-annotator-network') %>"><%= t.forAnnotators.apply %></a></p>
   </div>
 </section>
 

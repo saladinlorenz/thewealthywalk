@@ -44,7 +44,7 @@ module.exports = {
       description: "La page que vous recherchez n'existe pas."
     }
   },
-  nav: { home: "Accueil", about: "À propos", services: "Services", dataLabeling: "Data Labeling", security: "Sécurité & conformité", joinUs: "Pour les annotateurs", workWithUs: "Travailler avec nous", blog: "Blog", contact: "Contact" },
+  nav: { home: "Accueil", about: "À propos", services: "Services", dataLabeling: "Data Labeling", samples: "Exemples", security: "Qualité & sécurité", joinUs: "Pour les annotateurs", workWithUs: "Travailler avec nous", blog: "Blog", contact: "Demander un pilote" },
   consent: {
     text: "Nous utilisons Google Analytics (avec votre consentement) pour comprendre l'usage du site. Aucun cookie publicitaire.",
     accept: "Accepter les statistiques",
@@ -947,6 +947,41 @@ module.exports = {
     audioDemoTitle: "Transcription audio, locuteurs et horodatage",
     audioDemoSynthetic: "Audio de repérage synthétique généré par cette page ; il contient des tonalités, pas de voix humaine ni de données client.",
     audioTestCta: "Essayer le mini-test audio",
+    modalityPages: {
+      image: {
+        meta: { title: "Annotation d’images | The Wealthy Walk", description: "Classification d’images, boîtes, polygones, segmentation et points clés avec pilote cadré et exports revus." },
+        eyebrow: "Annotation d’images", title: "Annotation d’images pour les workflows de vision", promise: "Préparez vos jeux d’images avec des classes, règles géométriques et points de contrôle convenus avant livraison.",
+        useCasesTitle: "Cas d’usage", useCases: ["Classification d’images", "Boîtes englobantes", "Polygones et segmentation", "Points clés lorsque le brief le prévoit"],
+        tasksTitle: "Tâches à cadrer", tasks: ["Définir ou appliquer un référentiel", "Annoter des lots représentatifs", "Signaler les images ambiguës ou incomplètes", "Vérifier les champs obligatoires et identifiants"],
+        controlsTitle: "Contrôles", controls: ["Les omissions et chevauchements de classes sont signalés", "Les contours des boîtes et polygones suivent la règle écrite", "Les cas incertains sont séparés pour revue"],
+        formatsTitle: "Formats de livraison", formats: ["COCO", "YOLO", "CSV ou JSONL si convenu", "Export de l’outil d’annotation choisi"],
+        exampleTitle: "Boîtes et polygones : exemple synthétique", exampleText: "L’image ci-dessous est une démonstration créée pour ce site. Ce ne sont pas des données client ni une promesse de performance.",
+        faqTitle: "Questions sur l’annotation d’images", faq: [{ q: "Pouvez-vous utiliser notre référentiel ?", a: "Oui. Nous partons des classes, exclusions et exemples fournis, puis testons les règles sur un échantillon représentatif." }, { q: "Comment démarrer ?", a: "Envoyez une description de la tâche et un échantillon sûr via la demande de pilote. Nous convenons du périmètre et de l’export avant un lot plus important." }],
+        cta: "Demander un pilote", sampleLink: "Voir l’exemple image", ctaTitle: "Vous avez des images à annoter ?", ctaText: "Indiquez la tâche, les classes et l’export attendu pour cadrer un pilote représentatif."
+      },
+      text: {
+        meta: { title: "Annotation de texte | The Wealthy Walk", description: "Classification de texte, entités, sentiment, évaluation de réponses IA et traduction avec règles documentées et exports revus." },
+        eyebrow: "Annotation de texte", title: "Annotation de texte pour vos jeux de données langage et IA", promise: "Appliquez un référentiel documenté au texte en conservant la source, les langues et les marqueurs d’incertitude.",
+        useCasesTitle: "Cas d’usage", useCases: ["Classification d’intention et de catégorie", "Reconnaissance d’entités", "Sentiment", "Évaluation de réponses IA et traduction"],
+        tasksTitle: "Tâches à cadrer", tasks: ["Définir les étiquettes et exemples", "Conserver les champs sources obligatoires", "Marquer les ambiguïtés pour une seconde revue", "Préparer des exports CSV ou JSONL"],
+        controlsTitle: "Contrôles", controls: ["Une étiquette ou la règle multi-étiquette convenue par ligne", "Les changements de langue et le texte source sont conservés", "Champs manquants, doublons et incertitudes repérables"],
+        formatsTitle: "Formats de livraison", formats: ["CSV", "JSONL", "Texte source avec étiquettes et marqueurs de revue", "Format défini dans le brief"],
+        exampleTitle: "Français et darija algérienne : exemple synthétique", exampleText: "L’exemple de texte utilise des messages fictifs de support client pour montrer une règle, une étiquette et un marqueur de revue.",
+        faqTitle: "Questions sur l’annotation de texte", faq: [{ q: "Pouvez-vous travailler sur du français et de la darija ?", a: "La démonstration publique montre le français et la darija algérienne. Pour un projet, nous confirmons les règles, les relecteurs et les champs attendus pendant le pilote." }, { q: "La traduction est-elle incluse par défaut ?", a: "Non. La traduction est une tâche séparée, incluse lorsque le brief définit la langue cible et les critères d’acceptation." }],
+        cta: "Demander un pilote", sampleLink: "Voir l’exemple texte", ctaTitle: "Vous avez du texte à annoter ?", ctaText: "Indiquez les langues, les étiquettes et les champs de sortie. Nous proposerons un pilote représentatif."
+      },
+      audio: {
+        meta: { title: "Annotation audio | The Wealthy Walk", description: "Transcription audio, locuteurs et horodatages avec conventions convenues et formats de livraison revus." },
+        eyebrow: "Annotation audio", title: "Annotation audio pour les jeux de données vocaux", promise: "Structurez l’audio avec transcription, tours de parole, horodatages et conventions propres au projet.",
+        useCasesTitle: "Cas d’usage", useCases: ["Transcription verbatim ou nettoyée", "Identification des locuteurs", "Horodatages et segments", "Enregistrements multilingues ou mixtes"],
+        tasksTitle: "Tâches à cadrer", tasks: ["Transcrire un échantillon représentatif", "Marquer les passages inaudibles ou incertains", "Séparer locuteurs et limites de segments", "Préparer des exports TXT, SRT ou JSON"],
+        controlsTitle: "Contrôles", controls: ["Les limites de segments et horodatages sont vérifiés", "Les noms ou IDs des locuteurs suivent la convention", "L’audio incertain est signalé plutôt que deviné"],
+        formatsTitle: "Formats de livraison", formats: ["TXT", "SRT", "JSON", "CSV ou autre format convenu dans le brief"],
+        exampleTitle: "Transcription, locuteurs et horodatages : exemple synthétique", exampleText: "L’exemple audio du site utilise des tonalités synthétiques et une transcription fictive. Ce n’est ni une voix humaine ni un audio client.",
+        faqTitle: "Questions sur l’annotation audio", faq: [{ q: "Gérez-vous le code-switching ?", a: "Oui, lorsque le brief définit les langues et la convention. Les passages incertains restent visibles pour revue." }, { q: "Fournissez-vous des fichiers audio ?", a: "L’exemple public est synthétique. Pour un pilote client, vous fournissez un échantillon autorisé et le format attendu." }],
+        cta: "Demander un pilote", sampleLink: "Voir l’exemple audio", ctaTitle: "Vous avez de l’audio à annoter ?", ctaText: "Partagez un échantillon autorisé, les langues et la convention d’horodatage via une demande de pilote."
+      }
+    },
     miniTest: "Passer le mini-test",
     ctaClient: "Je cherche des annotateurs",
     ctaAnnotator: "Je veux annoter",
@@ -1192,15 +1227,39 @@ module.exports = {
       }
     ]
   },
+  samples: {
+    meta: { title: "Exemples d’annotation de données", description: "Démonstrations de formats d’annotation d’image, de texte et audio. Tous les exemples sont synthétiques, fictifs ou autorisés pour la démonstration." },
+    eyebrow: "Démonstrations",
+    title: "Voir comment un lot revu peut être livré",
+    intro: "Découvrez de petits exemples image, texte et audio avant de demander un pilote. Chaque exemple est identifié et n’utilise pas de données client non déclarées.",
+    modalitiesTitle: "Image, texte et audio",
+    modalitiesIntro: "Chaque modalité possède ses règles, ses points de revue et ses formats de livraison.",
+    demoLabel: "Démonstration",
+    viewDetail: "Voir le détail",
+    start: "Début", end: "Fin", speaker: "Locuteur", transcript: "Transcription",
+    ctaTitle: "Vous avez un jeu de données à annoter ?",
+    ctaText: "Envoyez la tâche, un échantillon représentatif sûr et l’export attendu. Nous cadrerons un pilote avant un lot plus important.",
+    cta: "Demander un pilote",
+    serviceLink: "Découvrir le service data"
+  },
   home: {
     slogan: "Where technology meets ambition",
-    titleA: "Annotation d’images, de texte et audio",
+    titleA: "Annotation d’images, de texte et audio pour les équipes IA",
     titleAccent: "",
-    sub: "Un service d’agence pour les jeux de données image, texte et audio, avec pilote cadré, contrôles qualité et formats de livraison convenus.",
+    sub: "Des consignes claires, des lots revus et des exports propres pour vos jeux de données image, texte et audio.",
     dataAnnotationTitle: "Annotation d’images, de texte et audio",
     dataAnnotationSub: "Commencez par un échantillon représentatif, validez les règles et convenez de l’export avant un lot plus important.",
-    ctaPrimary: "Démarrer un pilote",
-    ctaSecondary: "Rejoindre le réseau",
+    ctaPrimary: "Demander un pilote",
+    ctaSecondary: "Voir les exemples",
+    processTitle: "Un parcours clair du brief à la livraison",
+    process: [
+      { title: "Brief", text: "Partagez la tâche, les langues, des exemples et le résultat attendu." },
+      { title: "Pilote", text: "Nous testons les règles sur un échantillon représentatif avant d’élargir." },
+      { title: "Revue", text: "Nous vérifions les étiquettes, les incertitudes, les champs et les contrôles convenus." },
+      { title: "Livraison", text: "Vous recevez le lot revu dans le format défini dans le brief." }
+    ],
+    qualityTitle: "Qualité et confidentialité sont cadrées en amont",
+    qualityText: "Les consignes écrites, les marqueurs d’incertitude et les points de seconde revue sont définis avec la tâche. Les accès, transferts, conservation et suppression sont discutés avant tout transfert de données client.",
     work: {
       heading: "Réalisations",
       title: "The Wealthy Walk",
@@ -1294,7 +1353,16 @@ module.exports = {
     ],
     transparencyTitle: "Des attentes claires",
     transparencyText: "L’inscription est gratuite. Nous ne demandons ni pièce d’identité ni coordonnées bancaires dans ce formulaire, et aucun frais n’est nécessaire pour être considéré.",
-    securityText: "Les données des candidats et les CV sont traités dans l’espace de recrutement protégé. Consultez la politique de confidentialité pour la collecte, l’usage, la conservation et la suppression."
+    securityText: "Les données des candidats et les CV sont traités dans l’espace de recrutement protégé. Consultez la politique de confidentialité pour la collecte, l’usage, la conservation et la suppression.",
+    paymentTitle: "Comment la rémunération fonctionne",
+    paymentText: "Une invitation précise le périmètre, la charge attendue, le tarif et les conditions de paiement avant votre acceptation. Vous pouvez refuser une invitation. Les missions et revenus dépendent des projets disponibles et de la qualification.",
+    requirementsTitle: "Ce qu’il faut prévoir",
+    requirements: ["Un ordinateur adapté à la tâche", "Une connexion internet fiable", "Un casque pour les tâches audio", "La capacité à suivre des consignes écrites et protéger les données du projet"],
+    testsLabel: "Voir le format",
+    testsTitle: "Courtes démonstrations par spécialité",
+    testsIntro: "Ces mini-tests montrent le type de qualification possible. Ils sont corrigés côté serveur et ne garantissent pas une mission.",
+    testCardText: "Répondez à quelques questions sur la tâche. Le résultat reste une démonstration tant qu’aucun test lié à un projet réel n’est proposé.",
+    testCta: "Ouvrir le mini-test"
   },
   services: {
     eyebrow: "Services",
@@ -1356,6 +1424,20 @@ module.exports = {
       namePh: "Votre nom",
       email: "Email *",
       emailPh: "vous@entreprise.com",
+      company: "Entreprise (facultatif)",
+      companyPh: "Votre entreprise ou équipe",
+      dataType: "Type de données",
+      dataTypeOptional: "Choisissez un type",
+      dataTypeOptions: ["Image", "Texte", "Audio", "Vidéo", "Mixte ou autre"],
+      volume: "Volume estimé",
+      volumePh: "ex. 5 000 images ou 300 heures audio",
+      languages: "Langues",
+      languagesPh: "ex. français, darija algérienne",
+      outputFormat: "Format attendu",
+      outputFormatPh: "ex. CSV, JSONL, COCO, SRT",
+      timeline: "Calendrier",
+      timelinePh: "Date cible ou fenêtre de livraison",
+      sensitiveNote: "N’envoyez pas de données sensibles via ce formulaire. Partagez uniquement un échantillon sûr et autorisé après accord du périmètre.",
       subject: "Sujet",
       subjectPh: "De quoi s'agit-il ?",
       message: "Message *",
@@ -1394,47 +1476,47 @@ module.exports = {
     intro: "Lorsque vous confiez des données sensibles, vous devez savoir qui y accède, comment le travail est contrôlé et ce que deviennent les fichiers. Nous cadrons ces contrôles avec vous avant le pilote.",
     lastUpdated: "Page de travail · validation opérationnelle et juridique requise avant tout engagement de production",
     sections: [
-      { h: "1. Cadrer les accès avant le travail", p: "Nous commençons par le jeu de données, la tâche, les utilisateurs, les livrables et la durée de conservation réellement nécessaires. Les données client ne doivent pas être envoyées via un formulaire public. Un NDA, un accord de traitement des données ou un addendum sécurité propre au projet peut être conclu avant l’accès. À FAIRE : publier les modèles contractuels et les sous-traitants définitifs après validation de la configuration de production." },
-      { h: "2. Contrôles d’accès pratiques", p: "L’application actuelle conserve les CV hors du répertoire public, protège l’administration par authentification, limitation de débit et protection CSRF, et ne stocke pas les mots de passe dans la fiche candidat. En production, l’accès doit utiliser HTTPS, des secrets privés et le moindre privilège nécessaire à la tâche. À FAIRE : documenter l’hébergement, la base, le stockage, les sauvegardes et la revue des accès de production." },
+      { h: "1. Cadrer les accès avant le travail", p: "Nous commençons par le jeu de données, la tâche, les utilisateurs, les livrables et la durée de conservation réellement nécessaires. Les données client ne doivent pas être envoyées via un formulaire public. Un NDA, un accord de traitement des données ou un addendum sécurité propre au projet peut être conclu avant l’accès. Point à documenter avant de s’appuyer sur ce contrôle : publier les modèles contractuels et les sous-traitants définitifs après validation de la configuration de production." },
+      { h: "2. Contrôles d’accès pratiques", p: "L’application actuelle conserve les CV hors du répertoire public, protège l’administration par authentification, limitation de débit et protection CSRF, et ne stocke pas les mots de passe dans la fiche candidat. En production, l’accès doit utiliser HTTPS, des secrets privés et le moindre privilège nécessaire à la tâche. Point à documenter avant de s’appuyer sur ce contrôle : documenter l’hébergement, la base, le stockage, les sauvegardes et la revue des accès de production." },
       { h: "3. Qualification des candidats", p: "Nous recueillons les langues, la langue maternelle, l’expertise métier, l’expérience, la capacité à suivre des consignes détaillées, la disponibilité et les éléments d’adéquation au projet avant le test. La vérification de l’e-mail confirme le contrôle de l’adresse ; elle ne remplace pas une vérification d’identité. Si un projet l’exige, l’identité ou le paiement doivent être vérifiés par un parcours sécurisé séparé, pas par ce formulaire public." },
-      { h: "4. Contenus sensibles ou réglementés", p: "Les candidats reconnaissent explicitement que certains projets peuvent contenir des contenus sensibles ou réglementés et doivent suivre les règles d’accès, de confidentialité et de traitement fournies pour le projet. L’accès doit être limité aux personnes qualifiées qui acceptent ces consignes. À FAIRE : définir la procédure finale d’escalade et de notification d’incident dans chaque contrat client." },
+      { h: "4. Contenus sensibles ou réglementés", p: "Les candidats reconnaissent explicitement que certains projets peuvent contenir des contenus sensibles ou réglementés et doivent suivre les règles d’accès, de confidentialité et de traitement fournies pour le projet. L’accès doit être limité aux personnes qualifiées qui acceptent ces consignes. Point à documenter avant de s’appuyer sur ce contrôle : définir la procédure finale d’escalade et de notification d’incident dans chaque contrat client." },
       { h: "5. Qualité et revue", p: "Un pilote peut définir le schéma, les exemples, les cas limites, les éléments de référence, les étapes de revue et le format d’export avant un lot plus important. Nous pouvons appliquer une seconde revue et signaler l’incertitude plutôt que deviner. Le site n’invente ni précision, ni délai, ni taille d’équipe, ni certification ; toute preuve de projet doit être réelle et approuvée avant publication." },
-      { h: "6. Livraison, conservation et suppression", p: "Le format de livraison et le mode de transfert doivent être convenus par écrit. Évitez les liens publics pour les jeux de données client. Les fichiers, fiches candidats et supports de test doivent être conservés uniquement pour la finalité et la durée approuvées, puis supprimés. À FAIRE : confirmer le calendrier de suppression, la suppression des sauvegardes et la preuve de suppression destinée au client." },
-      { h: "7. Position de conformité", p: "Les contrôles décrits ici sont des mesures opérationnelles ; ils ne constituent pas une déclaration de certification RGPD, CCPA, ISO ou SOC. Le droit applicable, les rôles responsable/sous-traitant, les transferts internationaux et les garanties contractuelles doivent être examinés pour chaque mission. À FAIRE : terminer la revue juridique avant toute promesse formelle de conformité." },
+      { h: "6. Livraison, conservation et suppression", p: "Le format de livraison et le mode de transfert doivent être convenus par écrit. Évitez les liens publics pour les jeux de données client. Les fichiers, fiches candidats et supports de test doivent être conservés uniquement pour la finalité et la durée approuvées, puis supprimés. Point à documenter avant de s’appuyer sur ce contrôle : confirmer le calendrier de suppression, la suppression des sauvegardes et la preuve de suppression destinée au client." },
+      { h: "7. Position de conformité", p: "Les contrôles décrits ici sont des mesures opérationnelles ; ils ne constituent pas une déclaration de certification RGPD, CCPA, ISO ou SOC. Le droit applicable, les rôles responsable/sous-traitant, les transferts internationaux et les garanties contractuelles doivent être examinés pour chaque mission. Point à documenter avant de s’appuyer sur ce contrôle : terminer la revue juridique avant toute promesse formelle de conformité." },
       { h: "8. Discuter de vos exigences", p: "Indiquez-nous ce que contiennent les données, où elles peuvent être traitées, qui doit y accéder, combien de temps elles doivent être conservées et quelles preuves votre revue exige. Nous pourrons alors cadrer un pilote et les contrôles contractuels nécessaires." }
     ]
   },
   legal: {
     eyebrow: "Légal",
     title: "Mentions légales",
-    lastUpdated: "Projet mis à jour en décembre 2026 · Relecture juridique requise",
+    lastUpdated: "Version publiée en décembre 2026 · Relecture juridique requise",
     sections: [
-      { h: "1. Éditeur et contact", p: "Le présent site est exploité par The Wealthy Walk. Directeur de la publication : Benabderrahmane Lahouari. Contact : hello@thewealthywalk.com. À FAIRE CONFIRMER : forme juridique, adresse officielle, numéro d’immatriculation et représentant éventuel selon les pays concernés." },
-      { h: "2. Hébergement", p: "Le site est hébergé par Hostinger International Ltd, 61 Lordou Vironos, 6023 Larnaca, Chypre, selon les informations d’hébergement actuellement enregistrées pour ce projet. À FAIRE VÉRIFIER : l’entité et l’adresse de l’hébergement de production." },
+      { h: "1. Éditeur et contact", p: "Le présent site est exploité par The Wealthy Walk. Directeur de la publication : Benabderrahmane Lahouari. Contact : hello@thewealthywalk.com. Point à confirmer avant de s’appuyer sur cette page : forme juridique, adresse officielle, numéro d’immatriculation et représentant éventuel selon les pays concernés." },
+      { h: "2. Hébergement", p: "Le site est hébergé par Hostinger International Ltd, 61 Lordou Vironos, 6023 Larnaca, Chypre, selon les informations d’hébergement actuellement enregistrées pour ce projet. Point à vérifier avant de s’appuyer sur cette page : l’entité et l’adresse de l’hébergement de production." },
       { h: "3. Objet du site", p: "Le site présente des services numériques, des démonstrations de data labeling, un parcours de contact et une candidature volontaire au réseau d’annotateurs. Les descriptions et démonstrations sont générales ; le périmètre, le prix, le délai ou la mission n’existent qu’après confirmation écrite." },
       { h: "4. Propriété intellectuelle", p: "Sauf source ou licence indiquée, les textes, l’identité visuelle, la mise en page et le code du site appartiennent à The Wealthy Walk ou sont utilisés avec autorisation. Toute reproduction, adaptation ou réutilisation commerciale nécessite une autorisation écrite préalable. Les noms et outils de tiers restent la propriété de leurs titulaires." },
       { h: "5. Contenus transmis", p: "Ne transmettez que des informations que vous êtes autorisé à partager et qui sont nécessaires à votre demande ou candidature. N’envoyez pas de données client confidentielles, de pièce d’identité ou de coordonnées bancaires via les formulaires publics. La politique de confidentialité explique le traitement des données personnelles transmises." },
       { h: "6. Liens externes et disponibilité", p: "Le site peut renvoyer vers des services, outils ou ressources de tiers. The Wealthy Walk ne contrôle pas ces sites et ne répond pas de leurs contenus ni de leurs politiques de confidentialité. Nous faisons des efforts raisonnables pour maintenir le site disponible et exact, sans garantir une disponibilité ininterrompue." },
       { h: "7. Responsabilité", p: "Dans la mesure permise par le droit applicable, The Wealthy Walk ne répond pas des pertes indirectes liées à l’utilisation du site, à la confiance accordée à une information générale ou à une interruption indépendante de sa volonté. Rien dans cette section ne limite une responsabilité qui ne peut légalement l’être." },
-      { h: "8. Droit applicable et juridiction", p: "À FAIRE CONFIRMER : droit applicable, juridictions compétentes et règles impératives de protection des consommateurs ou des données avant publication en production. Cette section ne constitue pas encore un choix définitif de juridiction." },
-      { h: "9. Mises à jour", p: "Ces mentions peuvent évoluer lorsque le site, les services ou les informations légales changent. La date affichée identifie la version actuellement publiée comme projet." }
+      { h: "8. Droit applicable et juridiction", p: "Point à confirmer avant de s’appuyer sur cette page : droit applicable, juridictions compétentes et règles impératives de protection des consommateurs ou des données avant publication en production. Cette section ne constitue pas encore un choix définitif de juridiction." },
+      { h: "9. Mises à jour", p: "Ces mentions peuvent évoluer lorsque le site, les services ou les informations légales changent. La date affichée identifie la version actuellement publiée." }
     ]
   },
   privacy: {
     eyebrow: "Légal",
     title: "Politique de confidentialité",
-    lastUpdated: "Projet mis à jour en décembre 2026 · Relecture juridique requise",
+    lastUpdated: "Version publiée en décembre 2026 · Relecture juridique requise",
     sections: [
-      { h: "Projet et responsable du traitement", p: "Cette politique est un projet et doit être relue selon les pays dans lesquels The Wealthy Walk exerce avant sa publication en production. Le responsable identifié pour ce site est The Wealthy Walk. Contact : hello@thewealthywalk.com. À FAIRE CONFIRMER : entité juridique, adresse et nécessité d’un contact ou représentant chargé de la protection des données." },
+      { h: "Responsable du traitement et relecture juridique", p: "Cette politique doit être relue selon les pays dans lesquels The Wealthy Walk exerce avant sa publication en production. Le responsable identifié pour ce site est The Wealthy Walk. Contact : hello@thewealthywalk.com. Point à confirmer avant de s’appuyer sur cette page : entité juridique, adresse et nécessité d’un contact ou représentant chargé de la protection des données." },
       { h: "1. Périmètre", p: "Cette politique concerne les visiteurs du site, les personnes qui contactent le studio, les prospects ou clients qui envoient une demande de projet et les personnes qui candidatent au réseau d’annotateurs. Elle ne remplace pas un accord de traitement spécifique pour les données que The Wealthy Walk annote sur instruction d’un client." },
       { h: "2. Données collectées", p: "Une demande de contact peut contenir nom, e-mail, sujet, message et détails du projet. Une candidature peut contenir nom, e-mail, WhatsApp, pays, ville, fuseau horaire, confirmation d’âge, langues, déclarations de langue maternelle et niveaux, modalité principale et spécialités, plateformes, outils, domaines, volume annoté, niveau d’études, diplôme, domaine d’études, établissement, année d’obtention, certifications, statut de travail, statut professionnel, activité actuelle, expertise métier, auto-évaluation du suivi des consignes, expérience professionnelle, expérience de contrôle qualité, exemples de projets, portfolio, CV, disponibilité, matériel, détails de connexion, mode de paiement préféré, reconnaissance des contenus sensibles, tarif horaire souhaité, réponses et résultats de test, statut et notes internes. Un compte candidat contient aussi l’adresse e-mail, un hash de mot de passe, les hash des jetons de vérification e-mail et de réinitialisation avec leurs dates d’expiration, le statut de vérification et un cookie de session signé à durée limitée. Nous recevons aussi des informations techniques comme l’adresse IP, l’heure de la requête, le navigateur ou l’appareil et les signaux de sécurité ou d’antispam. Nous ne demandons pas de pièce d’identité ni de coordonnées bancaires dans cette candidature." },
-      { h: "3. Finalités et bases", p: "Les données de contact servent à répondre à une demande et préparer une éventuelle discussion de projet. Les données de candidature servent à examiner un profil, rapprocher langues et compétences des projets futurs, organiser un test volontaire, calculer un score interne, contacter la personne et gérer le réseau. Le compte candidat sert à vérifier l’adresse e-mail, permettre la connexion et traiter les demandes de réinitialisation du mot de passe. Les données de sécurité servent à protéger les formulaires et l’administration. Les bases envisagées sont les démarches à la demande de la personne pour une demande, le consentement pour la candidature et le test, et l’intérêt légitime pour la sécurité et l’administration du service. À FAIRE CONFIRMER : la qualification juridique définitive." },
+      { h: "3. Finalités et bases", p: "Les données de contact servent à répondre à une demande et préparer une éventuelle discussion de projet. Les données de candidature servent à examiner un profil, rapprocher langues et compétences des projets futurs, organiser un test volontaire, calculer un score interne, contacter la personne et gérer le réseau. Le compte candidat sert à vérifier l’adresse e-mail, permettre la connexion et traiter les demandes de réinitialisation du mot de passe. Les données de sécurité servent à protéger les formulaires et l’administration. Les bases envisagées sont les démarches à la demande de la personne pour une demande, le consentement pour la candidature et le test, et l’intérêt légitime pour la sécurité et l’administration du service. Point à confirmer avant de s’appuyer sur cette page : la qualification juridique définitive." },
       { h: "4. Score et revue humaine", p: "Le score de candidature applique le barème publié pour les tests, les langues, l’expérience, la disponibilité et le matériel. Il sert au tri, ne promet ni mission ni revenu et ne constitue pas une décision prise uniquement par un traitement automatisé. Une personne doit examiner le profil avant toute invitation, mise en réserve ou décision de refus. La personne peut demander une explication ou une revue humaine du score." },
-      { h: "5. Destinataires et transferts", p: "L’accès est limité aux administrateurs autorisés du studio. Les données peuvent être traitées par les prestataires d’hébergement, de base de données, d’envoi d’e-mails, de stockage de fichiers et de sécurité configurés pour le site, selon leur rôle. À FAIRE CONFIRMER : noms définitifs, pays, mécanismes de transfert et garanties contractuelles après choix des comptes de production. Les données de candidature ne sont pas vendues." },
-      { h: "6. Conservation et suppression", p: "Les données doivent être conservées uniquement pendant la durée nécessaire à leur finalité. Les jetons de vérification expirent après 24 heures, les jetons de réinitialisation après 1 heure et le cookie de session candidat signé après 7 jours. L’application permet actuellement la suppression manuelle de la fiche, du compte, des langues, compétences, tests, notes admin et du CV privé. À FAIRE CONFIRMER : durées exactes et calendrier de suppression automatique avant production. Une personne peut demander une suppression anticipée, sous réserve des obligations légales et d’une vérification proportionnée." },
+      { h: "5. Destinataires et transferts", p: "L’accès est limité aux administrateurs autorisés du studio. Les données peuvent être traitées par les prestataires d’hébergement, de base de données, d’envoi d’e-mails, de stockage de fichiers et de sécurité configurés pour le site, selon leur rôle. Point à confirmer avant de s’appuyer sur cette page : noms définitifs, pays, mécanismes de transfert et garanties contractuelles après choix des comptes de production. Les données de candidature ne sont pas vendues." },
+      { h: "6. Conservation et suppression", p: "Les données doivent être conservées uniquement pendant la durée nécessaire à leur finalité. Les jetons de vérification expirent après 24 heures, les jetons de réinitialisation après 1 heure et le cookie de session candidat signé après 7 jours. L’application permet actuellement la suppression manuelle de la fiche, du compte, des langues, compétences, tests, notes admin et du CV privé. Point à confirmer avant de s’appuyer sur cette page : durées exactes et calendrier de suppression automatique avant production. Une personne peut demander une suppression anticipée, sous réserve des obligations légales et d’une vérification proportionnée." },
       { h: "7. Sécurité", p: "Les CV sont stockés hors du répertoire web public et leur signature est vérifiée avant stockage. Les formulaires utilisent une validation serveur, un honeypot et une limite de débit. L’administration, les téléchargements de CV, les exports et les actions sur les candidats exigent une authentification. Ces mesures réduisent les risques sans garantir une sécurité absolue." },
-      { h: "8. Droits et réclamation", p: "Sous réserve du droit applicable, vous pouvez demander l’accès, la rectification, l’effacement, la limitation, la portabilité ou des informations sur le traitement ; vous opposer lorsque la base le permet ; et retirer votre consentement sans remettre en cause les traitements antérieurs licites. Écrivez à hello@thewealthywalk.com. Des informations proportionnées peuvent être demandées pour vérifier votre identité. Vous pouvez aussi saisir l’autorité compétente. À FAIRE CONFIRMER : autorité compétente et délais de réponse applicables." },
-      { h: "9. Cookies et statistiques", p: "Le site utilise un cookie de préférence de langue nécessaire au changement de langue et un cookie de session candidat HttpOnly strictement nécessaire après la connexion. Les statistiques facultatives ne sont chargées qu’après le choix de consentement prévu par le site. Aucun cookie publicitaire n’est volontairement installé. À FAIRE CONFIRMER : prestataire, noms des cookies et durée si les statistiques sont activées en production." },
+      { h: "8. Droits et réclamation", p: "Sous réserve du droit applicable, vous pouvez demander l’accès, la rectification, l’effacement, la limitation, la portabilité ou des informations sur le traitement ; vous opposer lorsque la base le permet ; et retirer votre consentement sans remettre en cause les traitements antérieurs licites. Écrivez à hello@thewealthywalk.com. Des informations proportionnées peuvent être demandées pour vérifier votre identité. Vous pouvez aussi saisir l’autorité compétente. Point à confirmer avant de s’appuyer sur cette page : autorité compétente et délais de réponse applicables." },
+      { h: "9. Cookies et statistiques", p: "Le site utilise un cookie de préférence de langue nécessaire au changement de langue et un cookie de session candidat HttpOnly strictement nécessaire après la connexion. Les statistiques facultatives ne sont chargées qu’après le choix de consentement prévu par le site. Aucun cookie publicitaire n’est volontairement installé. Point à confirmer avant de s’appuyer sur cette page : prestataire, noms des cookies et durée si les statistiques sont activées en production." },
       { h: "10. Modifications et contact", p: "Cette politique peut évoluer lorsque le site, les services, les prestataires ou les obligations légales changent. La version applicable sera identifiée par sa date de mise à jour. Les questions et demandes de confidentialité doivent être envoyées à hello@thewealthywalk.com." }
     ]
   }
