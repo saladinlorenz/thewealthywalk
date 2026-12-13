@@ -1441,8 +1441,9 @@ module.exports = {
       description: "Learn how The Wealthy Walk reviews annotator profiles, skills and availability for future data projects."
     },
     eyebrow: "Annotator network",
-    title: "A separate space for annotators",
-    intro: "Share your languages, subject-matter knowledge, experience and availability. We review profiles before inviting candidates to a project-specific test.",
+    title: "Your expertise can help shape AI.",
+    intro: "Put your languages and professional knowledge to work on paid image, text and audio projects. Join our network to be considered for assignments that match your skills.",
+    signupNote: "Free to join. Projects depend on demand and qualification; earnings are not guaranteed.",
     apply: "Sign up as an annotator",
     account: "Candidate login",
     processLabel: "The selection path",

@@ -9,17 +9,7 @@
       <div class="hero-actions hero-actions-left"><a href="<%= urlFor('/contact?service=data') %>" class="btn"><%= t.home.ctaPrimary %> <span aria-hidden="true">↗</span></a><a href="<%= urlFor('/samples') %>" class="btn btn-outline"><%= t.home.ctaSecondary %></a></div>
       <p class="hero-note"><%= t.home.visual.text %></p>
     </div>
-    <aside class="hero-board" aria-label="<%= t.home.visual.title %>">
-      <div class="board-top"><span><%= t.home.visual.eyebrow %></span><span class="board-dot"></span></div>
-      <div class="board-title"><%= t.home.visual.title %></div>
-      <div class="board-stack">
-        <div class="board-row board-row-image"><span class="board-badge"><%= t.home.visual.image %></span><span class="board-line board-line-long"></span><span class="board-check">✓</span></div>
-        <div class="board-row board-row-text"><span class="board-badge"><%= t.home.visual.textLabel %></span><span class="board-line board-line-mid"></span><span class="board-check">✓</span></div>
-        <div class="board-row board-row-audio"><span class="board-badge"><%= t.home.visual.audio %></span><span class="board-line board-line-short"></span><span class="board-check">✓</span></div>
-      </div>
-      <div class="board-status"><div><small><%= t.home.visual.status %></small><strong><%= t.home.visual.statusValue %></strong></div><span class="status-pill">100%</span></div>
-      <ul class="board-fields"><% t.home.visual.fields.forEach(function(field) { %><li><span>+</span><code><%= field %></code></li><% }) %></ul>
-    </aside>
+    <%- include('partials/annotation-scene') %>
   </div>
 </section>
 
@@ -38,4 +28,5 @@
 
 <section class="cta-band home-final-cta"><div class="container"><span class="section-head-label"><%= t.home.visual.eyebrow %></span><h2><%= t.samples.ctaTitle %></h2><p><%= t.samples.ctaText %></p><a href="<%= urlFor('/contact?service=data') %>" class="btn"><%= t.home.ctaPrimary %> <span aria-hidden="true">↗</span></a></div></section>
 
+<script src="/js/annotation-scene.js" defer></script>
 <%- include('partials/footer') %>

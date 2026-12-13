@@ -1344,8 +1344,9 @@ module.exports = {
       description: "Découvrez comment The Wealthy Walk examine les profils, compétences et disponibilités pour ses futurs projets data."
     },
     eyebrow: "Réseau d’annotateurs",
-    title: "Un espace séparé pour les annotateurs",
-    intro: "Présentez vos langues, vos connaissances métier, votre expérience et vos disponibilités. Nous examinons les profils avant d’inviter les candidats à un test lié à un projet.",
+    title: "Vos compétences font avancer l’IA.",
+    intro: "Mettez vos langues et votre expertise métier au service de projets rémunérés en image, texte et audio. Rejoignez notre réseau pour être considéré pour les missions adaptées à votre profil.",
+    signupNote: "Inscription gratuite. Les missions dépendent des besoins et de votre qualification ; aucun revenu n’est garanti.",
     apply: "S’inscrire comme annotateur",
     account: "Connexion candidat",
     processLabel: "Le parcours de sélection",

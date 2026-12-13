@@ -1,0 +1,38 @@
+<figure class="annotation-scene">
+  <div class="scene-toolbar"><span><%= locale === 'fr' ? 'L’annotation en pratique' : 'Annotation in practice' %></span><span class="scene-demo"><%= locale === 'fr' ? 'Scène illustrée' : 'Illustrated scene' %></span></div>
+  <svg class="scene-art" viewBox="0 0 640 440" role="img" aria-label="<%= locale === 'fr' ? 'Illustration originale : une voiture et un piéton entourés de boîtes, un passage piéton délimité par un polygone.' : 'Original illustration: a car and pedestrian marked with boxes, a crossing outlined with a polygon.' %>">
+    <defs>
+      <linearGradient id="scene-sky" x2="0" y2="1"><stop stop-color="#a5bce5"/><stop offset="1" stop-color="#edf2fa"/></linearGradient>
+      <linearGradient id="scene-road" x2="0" y2="1"><stop stop-color="#46556c"/><stop offset="1" stop-color="#1d293d"/></linearGradient>
+      <pattern id="scene-windows" width="34" height="40" patternUnits="userSpaceOnUse"><rect width="15" height="24" x="9" y="8" fill="#8295af"/></pattern>
+    </defs>
+    <rect width="640" height="440" fill="url(#scene-sky)"/>
+    <circle cx="490" cy="70" r="42" fill="#f4f7ff" opacity=".65"/>
+    <path d="M0 55h124v225H0z" fill="#bfccde"/><path d="M9 70h105v190H9z" fill="url(#scene-windows)"/>
+    <path d="M122 100h110v177H122z" fill="#dce3ec"/><path d="M132 110h90v140H132z" fill="url(#scene-windows)"/>
+    <path d="M427 106h77v170h-77z" fill="#b9c8da"/><path d="M504 38h136v245H504z" fill="#d9e0ea"/><path d="M517 50h123v210H517z" fill="url(#scene-windows)"/>
+    <path d="M0 263h640v177H0z" fill="url(#scene-road)"/>
+    <path d="M0 257h640v20H0z" fill="#dce3ed"/><path d="M0 277h640" stroke="#8c9bb0" stroke-width="3"/>
+    <path d="M0 370h74m45 0h70m45 0h70m45 0h70m45 0h70m45 0h70" stroke="#91a0b7" stroke-width="4"/>
+    <g fill="#e1e7ef"><path d="M401 293h23l-37 54h-29z"/><path d="M440 293h23l-24 54h-29z"/><path d="M479 293h23l-11 54h-29z"/><path d="M518 293h23l2 54h-29z"/><path d="M557 293h23l15 54h-29z"/></g>
+    <ellipse cx="209" cy="323" rx="135" ry="15" fill="#101a2e" opacity=".4"/>
+    <path d="M81 294l19-25 54-12 29-42h84l42 45 30 12 8 36H79z" fill="#f6f8fc"/>
+    <path d="M167 257l23-32h33v32zm66 0v-32h29l30 32z" fill="#294768"/>
+    <path d="M82 293h262v14H82z" fill="#c3d0e1"/><rect x="90" y="278" width="27" height="9" rx="3" fill="#edce86"/>
+    <circle cx="134" cy="308" r="24" fill="#1b2739"/><circle cx="134" cy="308" r="12" fill="#a9b9cc"/><circle cx="298" cy="308" r="24" fill="#1b2739"/><circle cx="298" cy="308" r="12" fill="#a9b9cc"/>
+    <path d="M376 168v104" stroke="#7d8b9f" stroke-width="5"/><rect x="365" y="141" width="23" height="49" rx="7" fill="#34455e"/><circle cx="376" cy="153" r="5" fill="#db6967"/><circle cx="376" cy="178" r="5" fill="#92d5b7"/>
+    <ellipse cx="475" cy="285" rx="25" ry="6" fill="#293b54" opacity=".3"/>
+    <circle cx="475" cy="183" r="12" fill="#c89d82"/><path d="M462 178q3-20 21-4v8l-9-5-12 6z" fill="#27314a"/>
+    <path d="M464 199q10-8 23 2l5 43h-32z" fill="#6979bd"/><path d="M465 240l-8 38h10l10-33 7 34h10l-6-40z" fill="#25374e"/><path d="M463 206l-16 26m39-26l17 22" stroke="#c89d82" stroke-width="8" stroke-linecap="round"/>
+    <g class="scene-overlays" fill="none" stroke-width="2">
+      <rect x="72" y="204" width="283" height="135" rx="3" stroke="#72a6ff"/>
+      <rect x="437" y="160" width="71" height="128" rx="3" stroke="#72a6ff"/>
+      <path d="M396 289h188l20 63H348z" stroke="#63e1d0" fill="#63e1d0" fill-opacity=".12"/>
+      <g fill="#2863e5" stroke="none"><rect x="72" y="182" width="98" height="22" rx="3"/><rect x="437" y="138" width="98" height="22" rx="3"/></g>
+      <g fill="#fff" stroke="none" font-family="Inter, sans-serif" font-size="12"><text x="80" y="197"><%= locale === 'fr' ? 'voiture · 01' : 'car · 01' %></text><text x="445" y="153"><%= locale === 'fr' ? 'piéton · 02' : 'person · 02' %></text></g>
+      <g fill="#132d3c" stroke="none" font-family="Inter, sans-serif" font-size="12"><rect x="405" y="354" width="180" height="24" rx="3" fill="#63e1d0"/><text x="414" y="371"><%= locale === 'fr' ? 'passage piéton · polygone' : 'crossing · polygon' %></text></g>
+    </g>
+  </svg>
+  <figcaption><span><%= locale === 'fr' ? 'Exemple fictif · boîtes et polygone' : 'Fictional example · boxes and polygon' %></span><button type="button" class="scene-toggle" aria-pressed="true" data-scene-toggle><%= locale === 'fr' ? 'Annotations' : 'Labels' %> <span aria-hidden="true">◉</span></button></figcaption>
+  <div class="scene-text"><span class="scene-type">TEXT / NLP</span><p>« Où en est ma commande ? »</p><code>intent: track_order</code></div>
+</figure>

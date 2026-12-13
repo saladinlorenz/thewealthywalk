@@ -3,8 +3,9 @@
 <section class="page-hero annotator-landing-hero">
   <div class="container annotator-hero-grid">
     <div><span class="eyebrow"><%= t.forAnnotators.eyebrow %></span><h1><%= t.forAnnotators.title %></h1><p><%= t.forAnnotators.intro %></p><div class="hero-actions hero-actions-left"><a href="<%= urlFor('/join-annotator-network') %>" class="btn"><%= t.forAnnotators.apply %> <span aria-hidden="true">↗</span></a><a href="<%= urlFor('/candidate-login') %>" class="btn btn-outline"><%= t.forAnnotators.account %></a></div></div>
-    <aside class="annotator-hero-panel"><span class="panel-label">02 / YOUR PROFILE</span><h2><%= t.forAnnotators.heroPanelTitle %></h2><p><%= t.forAnnotators.heroPanelText %></p><ul><% t.forAnnotators.heroPanelItems.forEach(function(item) { %><li><span>+</span><%= item %></li><% }) %></ul></aside>
+    <%- include('partials/annotation-scene') %>
   </div>
+  <div class="container"><p class="signup-note"><%= t.forAnnotators.signupNote %></p></div>
 </section>
 
 <section class="container section">
@@ -61,4 +62,5 @@
   </div>
 </section>
 
+<script src="/js/annotation-scene.js" defer></script>
 <%- include('partials/footer') %>
