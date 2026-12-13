@@ -561,6 +561,40 @@ module.exports = {
   },
   annotatorNetwork: {
     "intro": "Proposez votre profil pour être considéré pour de futurs projets d’annotation ou de transcription.",
+    "progress": "Étape",
+    "stepLabels": ["Identité", "Langues", "Spécialités", "Expérience", "Disponibilité", "Consentement"],
+    "next": "Suivant",
+    "back": "Retour",
+    "submit": "Envoyer ma candidature",
+    "addLanguage": "Ajouter une langue",
+    "removeLanguage": "Supprimer",
+    "requiredHint": "* Obligatoire",
+    "yes": "Oui",
+    "no": "Non",
+    "fileTooLarge": "Le CV doit faire 5 Mo ou moins.",
+    "stepsForm": [
+      { "title": "Identité", "fields": { "name": ["Nom complet", "Votre nom complet"], "email": ["Adresse e-mail", "vous@exemple.com"], "whatsapp": ["WhatsApp", "+00 000 000 000"], "country": ["Pays", "Votre pays"], "city": ["Ville", "Votre ville"], "timezone": ["Fuseau horaire", "Africa/Lagos ou UTC+1"] } },
+      { "title": "Langues", "fields": {} },
+      { "title": "Spécialités", "fields": {} },
+      { "title": "Expérience", "fields": {} },
+      { "title": "Disponibilité", "fields": {} },
+      { "title": "Consentement", "fields": {} }
+    ],
+    "language": "Langue", "dialect": "Dialecte", "readLevel": "Niveau lu", "writtenLevel": "Niveau écrit", "spokenLevel": "Niveau oral",
+    "levelPlaceholder": "Choisir A1–C2 ou natif", "levels": ["A1", "A2", "B1", "B2", "C1", "C2", "Natif"],
+    "specialties": {
+      "image": "Image", "image_classification": "Classification", "image_boxes": "Boîtes englobantes", "image_polygons": "Polygones", "image_segmentation": "Segmentation", "image_keypoints": "Points clés",
+      "text": "Texte", "text_classification": "Classification", "text_ner": "NER", "text_sentiment": "Sentiment", "text_ai_evaluation": "Évaluation de réponses IA", "text_translation": "Traduction",
+      "audio": "Audio", "audio_transcription": "Transcription", "audio_timestamps": "Horodatage", "audio_speakers": "Identification des locuteurs"
+    },
+    "experience": {
+      "level": "Niveau d’expérience", "levels": [["beginner", "Débutant"], ["under2", "Moins de 2 ans"], ["2to5", "2 à 5 ans"], ["over5", "Plus de 5 ans"]],
+      "platforms": "Plateformes utilisées", "tools": "Outils", "toolOptions": ["CVAT", "Label Studio", "Labelbox", "Autre"], "domains": "Domaines ou jeux de données traités", "education": "Niveau d’études", "portfolio": "Lien portfolio (facultatif)", "cv": "CV (PDF ou DOCX, 5 Mo maximum)"
+    },
+    "availability": { "hours": "Heures disponibles par semaine", "slots": "Créneaux préférés", "computer": "Ordinateur disponible", "internet": "Connexion internet", "headset": "Casque disponible", "rate": "Tarif horaire souhaité en USD" },
+    "consentDetails": "L’inscription est gratuite. Elle ne garantit ni mission ni revenu. Nous utiliserons ces informations pour examiner votre profil et vous contacter pour les projets pertinents.",
+    "privacyConsent": "J’accepte la politique de confidentialité et le traitement des données de ma candidature.",
+    "honeypot": "Laissez ce champ vide",
     "stepsTitle": "Comment les profils sont examinés",
     "steps": [
       "Envoyez votre profil.",
@@ -615,7 +649,7 @@ module.exports = {
     "privacy": "Ces informations servent à l’examen des profils et à la prise de contact.",
     "unavailable": "Le formulaire est indisponible pour le moment. Écrivez au studio pour connaître la marche à suivre.",
     "success": "Votre candidature a bien été transmise.",
-    "invalid": "Vérifiez les champs obligatoires, le lien de portfolio éventuel et votre consentement.",
+    "invalid": "Vérifiez les champs obligatoires, les niveaux de langue, les spécialités, le CV et le consentement.",
     "subject": "Candidature au réseau d’annotateurs"
   },
   projectFields: {

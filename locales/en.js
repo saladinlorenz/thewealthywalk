@@ -561,6 +561,87 @@ module.exports = {
   },
   annotatorNetwork: {
     "intro": "Submit your profile to be considered for future annotation or transcription projects.",
+    "progress": "Step",
+    "stepLabels": ["Identity", "Languages", "Specialties", "Experience", "Availability", "Consent"],
+    "next": "Next",
+    "back": "Back",
+    "submit": "Submit application",
+    "addLanguage": "Add a language",
+    "removeLanguage": "Remove",
+    "requiredHint": "* Required",
+    "yes": "Yes",
+    "no": "No",
+    "fileTooLarge": "The CV must be 5 MB or smaller.",
+    "stepsForm": [
+      {
+        "title": "Identity",
+        "fields": {
+          "name": ["Full name", "Your full name"],
+          "email": ["Email address", "you@example.com"],
+          "whatsapp": ["WhatsApp", "+00 000 000 000"],
+          "country": ["Country", "Your country"],
+          "city": ["City", "Your city"],
+          "timezone": ["Time zone", "Africa/Lagos or UTC+1"]
+        }
+      },
+      { "title": "Languages", "fields": {} },
+      { "title": "Specialties", "fields": {} },
+      { "title": "Experience", "fields": {} },
+      { "title": "Availability", "fields": {} },
+      { "title": "Consent", "fields": {} }
+    ],
+    "language": "Language",
+    "dialect": "Dialect",
+    "readLevel": "Reading level",
+    "writtenLevel": "Writing level",
+    "spokenLevel": "Speaking level",
+    "levelPlaceholder": "Choose A1–C2 or native",
+    "levels": ["A1", "A2", "B1", "B2", "C1", "C2", "Native"],
+    "specialties": {
+      "image": "Image",
+      "image_classification": "Classification",
+      "image_boxes": "Bounding boxes",
+      "image_polygons": "Polygons",
+      "image_segmentation": "Segmentation",
+      "image_keypoints": "Keypoints",
+      "text": "Text",
+      "text_classification": "Classification",
+      "text_ner": "NER",
+      "text_sentiment": "Sentiment",
+      "text_ai_evaluation": "AI response evaluation",
+      "text_translation": "Translation",
+      "audio": "Audio",
+      "audio_transcription": "Transcription",
+      "audio_timestamps": "Timestamps",
+      "audio_speakers": "Speaker labeling"
+    },
+    "experience": {
+      "level": "Experience level",
+      "levels": [
+        ["beginner", "Beginner"],
+        ["under2", "Less than 2 years"],
+        ["2to5", "2 to 5 years"],
+        ["over5", "More than 5 years"]
+      ],
+      "platforms": "Platforms used",
+      "tools": "Tools",
+      "toolOptions": ["CVAT", "Label Studio", "Labelbox", "Other"],
+      "domains": "Domains or datasets worked on",
+      "education": "Education level",
+      "portfolio": "Portfolio link (optional)",
+      "cv": "CV (PDF or DOCX, 5 MB maximum)"
+    },
+    "availability": {
+      "hours": "Hours available per week",
+      "slots": "Preferred time slots",
+      "computer": "Computer available",
+      "internet": "Internet connection",
+      "headset": "Headset available",
+      "rate": "Desired hourly rate in USD"
+    },
+    "consentDetails": "Registration is free. It does not guarantee a project, mission or income. We will use this information to review your profile and contact you about relevant projects.",
+    "privacyConsent": "I accept the privacy policy and the processing of my application data.",
+    "honeypot": "Leave this field empty",
     "stepsTitle": "How profiles are reviewed",
     "steps": [
       "Submit your profile.",
@@ -614,8 +695,8 @@ module.exports = {
     "consent": "I agree that The Wealthy Walk may use this information to review my profile and contact me about future projects.",
     "privacy": "We use this information to review profiles and contact applicants.",
     "unavailable": "The form is currently unavailable. Email the studio to ask about next steps.",
-    "success": "Your application was sent.",
-    "invalid": "Check the required fields, any portfolio link and your consent.",
+    "success": "Your application was received. We will review your profile if a relevant project comes up.",
+    "invalid": "Check the required fields, language levels, specialties, CV format and consent.",
     "subject": "Annotator network application"
   },
   projectFields: {
