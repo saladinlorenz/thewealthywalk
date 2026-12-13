@@ -44,7 +44,7 @@ module.exports = {
       description: "The page you are looking for does not exist."
     }
   },
-  nav: { home: "Home", about: "About", services: "Services", dataLabeling: "Data Labeling", security: "Security & compliance", joinUs: "Join us", blog: "Blog", contact: "Contact" },
+  nav: { home: "Home", about: "About", services: "Services", dataLabeling: "Data Labeling", security: "Security & compliance", joinUs: "For annotators", blog: "Blog", contact: "Contact" },
   consent: {
     text: "We use Google Analytics (with your consent) to understand how the site is used. No advertising cookies.",
     accept: "Accept analytics",
@@ -1301,6 +1301,19 @@ module.exports = {
       title: "Ready to move faster?",
       sub: "Tell us about the project. We'll discuss the scope and timeline with you.",
       btn: "Start a project"
+    },
+    audience: {
+      label: "Choose your path",
+      title: "One site, two clear journeys",
+      intro: "Clients can explore services and start a pilot. Annotators can review the selection process, create an account and submit a profile.",
+      clientTitle: "I need a data or digital service",
+      clientText: "Explore data labeling, security, video, web and automation services, then send a project brief or pilot request.",
+      clientLink: "Explore client services",
+      clientCta: "Start a pilot",
+      annotatorTitle: "I want to work as an annotator",
+      annotatorText: "Learn what information we review, complete the detailed profile and access your candidate account.",
+      annotatorLink: "Go to annotator space",
+      accountLink: "Open candidate login"
     }
   },
   about: {
@@ -1322,6 +1335,28 @@ module.exports = {
       { t: "A handover that fits your tools", d: "We prepare the handover so you can use and build on the work." }
     ],
     cta: { title: "Let's talk about your project", sub: "Tell us what you want to achieve and where you need support.", btn: "Contact us" }
+  },
+  forAnnotators: {
+    meta: {
+      title: "For annotators",
+      description: "Learn how The Wealthy Walk reviews annotator profiles, skills and availability for future data projects."
+    },
+    eyebrow: "Annotator network",
+    title: "A separate space for annotators",
+    intro: "Share your languages, subject-matter knowledge, experience and availability. We review profiles before inviting candidates to a project-specific test.",
+    apply: "Complete your profile",
+    account: "Candidate login",
+    processLabel: "The selection path",
+    processTitle: "From profile to project invitation",
+    steps: [
+      { title: "Tell us about your skills", text: "The profile covers languages, dialects, education, professional experience, domains and tools — including expertise outside annotation." },
+      { title: "We review the profile", text: "We look at the information provided, availability, equipment and the type of work that may fit. A profile is not a promise of a mission or income." },
+      { title: "Complete a relevant test", text: "When a project is suitable, we can invite you to a short qualification test. The project invitation states its scope, conditions and remuneration before acceptance." },
+      { title: "Join a scoped project", text: "Selected annotators receive project instructions, access rules and quality expectations before working on client data." }
+    ],
+    transparencyTitle: "Clear expectations",
+    transparencyText: "Registration is free. We never ask for identity documents or bank details in this application, and no fee is required to be considered.",
+    securityText: "Candidate data and CVs are handled in the protected recruitment area. See the privacy policy for collection, use, retention and deletion information."
   },
   services: {
     eyebrow: "Services",

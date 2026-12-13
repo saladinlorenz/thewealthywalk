@@ -1,0 +1,39 @@
+<%- include('partials/header') %>
+
+<section class="page-hero annotator-landing-hero">
+  <div class="container">
+    <span class="eyebrow"><%= t.forAnnotators.eyebrow %></span>
+    <h1><%= t.forAnnotators.title %></h1>
+    <p><%= t.forAnnotators.intro %></p>
+    <div class="hero-actions">
+      <a href="<%= urlFor('/join-annotator-network') %>" class="btn"><%= t.forAnnotators.apply %></a>
+      <a href="<%= urlFor('/candidate-login') %>" class="btn btn-outline"><%= t.forAnnotators.account %></a>
+    </div>
+  </div>
+</section>
+
+<section class="container section">
+  <div class="section-head">
+    <span class="section-head-label"><%= t.forAnnotators.processLabel %></span>
+    <h2><%= t.forAnnotators.processTitle %></h2>
+  </div>
+  <div class="audience-grid">
+    <% t.forAnnotators.steps.forEach(function(step, index) { %>
+    <article class="audience-card">
+      <span class="audience-number">0<%= index + 1 %></span>
+      <h3><%= step.title %></h3>
+      <p><%= step.text %></p>
+    </article>
+    <% }) %>
+  </div>
+</section>
+
+<section class="container section annotator-landing-note">
+  <div class="service-card">
+    <h2><%= t.forAnnotators.transparencyTitle %></h2>
+    <p><%= t.forAnnotators.transparencyText %></p>
+    <p><%= t.forAnnotators.securityText %></p>
+  </div>
+</section>
+
+<%- include('partials/footer') %>

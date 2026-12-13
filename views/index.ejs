@@ -14,6 +14,32 @@
 
 <%- include('partials/annotation-spotlight') %>
 
+<section class="container section audience-section">
+  <div class="section-head">
+    <span class="section-head-label"><%= t.home.audience.label %></span>
+    <h2><%= t.home.audience.title %></h2>
+    <p><%= t.home.audience.intro %></p>
+  </div>
+  <div class="audience-grid">
+    <article class="audience-card audience-card-client">
+      <h3><%= t.home.audience.clientTitle %></h3>
+      <p><%= t.home.audience.clientText %></p>
+      <div class="audience-actions">
+        <a href="<%= urlFor('/services/data') %>" class="card-link"><%= t.home.audience.clientLink %> →</a>
+        <a href="<%= urlFor('/contact?service=data') %>" class="card-link"><%= t.home.audience.clientCta %> →</a>
+      </div>
+    </article>
+    <article class="audience-card audience-card-annotator">
+      <h3><%= t.home.audience.annotatorTitle %></h3>
+      <p><%= t.home.audience.annotatorText %></p>
+      <div class="audience-actions">
+        <a href="<%= urlFor('/for-annotators') %>" class="card-link"><%= t.home.audience.annotatorLink %> →</a>
+        <a href="<%= urlFor('/candidate-login') %>" class="card-link"><%= t.home.audience.accountLink %> →</a>
+      </div>
+    </article>
+  </div>
+</section>
+
 <section id="services" class="container section">
   <div class="section-head"><h2><%= t.siteOrganization.afterVideo %></h2></div>
   <%- include('partials/service-cards', { serviceIds: ['video', 'web', 'automation'], showFeatures: false }) %>

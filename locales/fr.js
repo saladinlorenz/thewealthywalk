@@ -44,7 +44,7 @@ module.exports = {
       description: "La page que vous recherchez n'existe pas."
     }
   },
-  nav: { home: "Accueil", about: "À propos", services: "Services", dataLabeling: "Data Labeling", security: "Sécurité & conformité", joinUs: "Nous rejoindre", blog: "Blog", contact: "Contact" },
+  nav: { home: "Accueil", about: "À propos", services: "Services", dataLabeling: "Data Labeling", security: "Sécurité & conformité", joinUs: "Pour les annotateurs", blog: "Blog", contact: "Contact" },
   consent: {
     text: "Nous utilisons Google Analytics (avec votre consentement) pour comprendre l'usage du site. Aucun cookie publicitaire.",
     accept: "Accepter les statistiques",
@@ -1228,6 +1228,19 @@ module.exports = {
       title: "Prêt à accélérer ?",
       sub: "Parlez-nous du projet. Nous échangeons avec vous pour définir le périmètre et le calendrier.",
       btn: "Démarrer un projet"
+    },
+    audience: {
+      label: "Choisissez votre parcours",
+      title: "Un site, deux parcours clairs",
+      intro: "Les clients découvrent les services et démarrent un pilote. Les annotateurs consultent le processus, créent leur compte et déposent leur profil.",
+      clientTitle: "J’ai besoin d’un service data ou numérique",
+      clientText: "Découvrez l’annotation de données, la sécurité, la vidéo, le web et l’automatisation, puis envoyez un brief ou une demande de pilote.",
+      clientLink: "Voir l’espace clients",
+      clientCta: "Démarrer un pilote",
+      annotatorTitle: "Je veux travailler comme annotateur",
+      annotatorText: "Découvrez les informations examinées, remplissez le profil détaillé et accédez à votre compte candidat.",
+      annotatorLink: "Aller à l’espace annotateurs",
+      accountLink: "Ouvrir la connexion candidat"
     }
   },
   about: {
@@ -1249,6 +1262,28 @@ module.exports = {
       { t: "Livraison adaptée à vos outils", d: "Nous préparons la remise du projet pour que vous puissiez l’utiliser et le faire évoluer." }
     ],
     cta: { title: "Parlons de votre projet", sub: "Présentez votre objectif et ce que vous souhaitez améliorer.", btn: "Nous contacter" }
+  },
+  forAnnotators: {
+    meta: {
+      title: "Pour les annotateurs",
+      description: "Découvrez comment The Wealthy Walk examine les profils, compétences et disponibilités pour ses futurs projets data."
+    },
+    eyebrow: "Réseau d’annotateurs",
+    title: "Un espace séparé pour les annotateurs",
+    intro: "Présentez vos langues, vos connaissances métier, votre expérience et vos disponibilités. Nous examinons les profils avant d’inviter les candidats à un test lié à un projet.",
+    apply: "Compléter mon profil",
+    account: "Connexion candidat",
+    processLabel: "Le parcours de sélection",
+    processTitle: "Du profil à l’invitation projet",
+    steps: [
+      { title: "Présentez vos compétences", text: "Le profil couvre les langues, dialectes, études, expériences professionnelles, domaines et outils — y compris une expertise extérieure à l’annotation." },
+      { title: "Nous examinons le profil", text: "Nous regardons les informations fournies, les disponibilités, le matériel et les types de missions possibles. Un profil ne garantit ni mission ni revenu." },
+      { title: "Passez un test pertinent", text: "Lorsqu’un projet correspond, nous pouvons proposer un court test de qualification. L’invitation précise le périmètre, les conditions et la rémunération avant acceptation." },
+      { title: "Rejoignez un projet cadré", text: "Les annotateurs retenus reçoivent les consignes du projet, les règles d’accès et les attentes qualité avant tout travail sur les données client." }
+    ],
+    transparencyTitle: "Des attentes claires",
+    transparencyText: "L’inscription est gratuite. Nous ne demandons ni pièce d’identité ni coordonnées bancaires dans ce formulaire, et aucun frais n’est nécessaire pour être considéré.",
+    securityText: "Les données des candidats et les CV sont traités dans l’espace de recrutement protégé. Consultez la politique de confidentialité pour la collecte, l’usage, la conservation et la suppression."
   },
   services: {
     eyebrow: "Services",
