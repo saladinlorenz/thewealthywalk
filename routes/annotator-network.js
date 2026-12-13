@@ -52,7 +52,7 @@ function validPortfolio(value) {
 
 function validateApplication(application) {
   const { values, languages, skills, cv } = application;
-  const required = ['name', 'email', 'country', 'timezone', 'adult', 'experienceLevel', 'hours', 'slots', 'computer', 'internet', 'headset'];
+  const required = ['name', 'email', 'country', 'timezone', 'adult', 'experienceLevel', 'hours', 'computer'];
   const validEmail = /^[^\s@<>]+@[^\s@<>]+\.[^\s@<>]+$/.test(values.email) && values.email.length <= 254;
   const validLanguages = languages.length > 0 && languages.every(language =>
     language.language.length >= 2 && language.language.length <= 80 &&

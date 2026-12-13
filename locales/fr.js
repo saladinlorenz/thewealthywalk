@@ -569,6 +569,7 @@ module.exports = {
     "addLanguage": "Ajouter une langue",
     "removeLanguage": "Supprimer",
     "requiredHint": "* Obligatoire",
+    "adultLabel": "18 ans ou plus",
     "yes": "Oui",
     "no": "Non",
     "fileTooLarge": "Le CV doit faire 5 Mo ou moins.",
