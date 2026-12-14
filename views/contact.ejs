@@ -48,6 +48,8 @@
       <label for="company"><%= t.contact.form.company %></label>
       <input id="company" name="company" type="text" maxlength="300" autocomplete="organization" placeholder="<%= t.contact.form.companyPh %>" value="<%= values.company %>">
     </div>
+    <details class="contact-project-details"<% if (values.dataType || values.volume || values.languages || values.outputFormat || values.timeline || values.subject) { %> open<% } %>>
+    <summary><%= locale === 'fr' ? 'Précisions sur le projet (facultatif)' : 'Project details (optional)' %><span aria-hidden="true">+</span></summary>
     <div class="form-group">
       <label for="dataType"><%= t.contact.form.dataType %></label>
       <select id="dataType" name="dataType">
@@ -67,6 +69,7 @@
       <label for="subject"><%= t.contact.form.subject %></label>
       <input id="subject" name="subject" type="text" placeholder="<%= t.contact.form.subjectPh %>" maxlength="160" value="<%= values.subject %>">
     </div>
+    </details>
     <p class="contact-note"><%= t.contact.form.sensitiveNote %></p>
     <div class="form-group">
       <label for="message"><%= t.contact.form.message %></label>

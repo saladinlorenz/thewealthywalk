@@ -1,4 +1,5 @@
 module.exports = {
+  experience: require('./experience').fr,
   htmlLang: "fr",
   switchLabel: "English",
   switchTo: "en",
@@ -1464,7 +1465,7 @@ module.exports = {
     },
     info: [
       { h: "Types de mission", p: "Forfait projet, retainer ou équipe dédiée — ce qui correspond à l'objectif." },
-      { h: "Localisation", p: "Remote-first — avec des clients dans le monde entier." }
+      { h: "Organisation", p: "Collaboration à distance. Les accès, les échanges et la livraison sont définis pour chaque projet." }
     ]
   },
   sent: {

@@ -32,7 +32,7 @@
 
   <link rel="stylesheet" href="/css/fonts.css">
   <link rel="stylesheet" href="/css/style.css?v=202612133">
-  <link rel="stylesheet" href="/css/agency-preview.css?v=1">
+  <link rel="stylesheet" href="/css/agency-experience.css?v=2">
 
   <%
     // ---- Structured data (JSON-LD), differentiated per page ----
@@ -149,9 +149,9 @@
         ].forEach(function(item) { %>
         <a href="<%= urlFor(item.path) %>"<% if (pagePath === item.path || pagePath.startsWith(item.path + '/') || (item.path === '/services' && canonicalPath === serviceUrl('video'))) { %> aria-current="<%= pagePath === item.path ? 'page' : 'true' %>"<% } %>><%= item.title %></a>
         <% }) %>
-        <a href="<%= urlFor('/for-annotators') %>" class="btn btn-outline"><%= t.nav.workWithUs %></a>
+        <a href="<%= urlFor('/for-annotators') %>" class="nav-careers"<% if(pagePath === '/for-annotators') { %> aria-current="page"<% } %>><%= t.nav.workWithUs %> ↗</a>
         <a href="<%= switchPath %>" class="lang-switch" lang="<%= t.switchTo %>" hreflang="<%= t.switchTo %>"><%= t.switchLabel %></a>
-        <a href="<%= urlFor('/contact') %>" class="btn"><%= t.nav.contact %></a>
+        <a href="<%= urlFor('/contact?service=data') %>" class="btn"><%= t.nav.contact %></a>
       </nav>
     </div>
   </header>

@@ -1,4 +1,5 @@
 module.exports = {
+  experience: require('./experience').en,
   htmlLang: "en",
   switchLabel: "Français",
   switchTo: "fr",
@@ -1561,7 +1562,7 @@ module.exports = {
     },
     info: [
       { h: "Engagements", p: "Project-based, retainer or embedded team — whatever fits the goal." },
-      { h: "Location", p: "Remote-first — working with clients worldwide." }
+      { h: "Working arrangements", p: "Remote collaboration. Access, communication and delivery arrangements are agreed for each project." }
     ]
   },
   sent: {

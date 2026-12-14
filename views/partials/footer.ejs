@@ -10,22 +10,23 @@
         <a href="mailto:hello@thewealthywalk.com">hello@thewealthywalk.com</a>
       </div>
       <div>
-        <h4><%= t.footer.company %></h4>
-        <a href="<%= urlFor('/for-annotators') %>"><%= t.nav.workWithUs %></a>
-        <a href="<%= urlFor('/about') %>"><%= t.nav.about %></a>
-        <a href="<%= urlFor('/services') %>"><%= t.nav.services %></a>
+        <h4><%= t.experience.companies %></h4>
+        <a href="<%= urlFor('/services/data') %>"><%= t.nav.dataLabeling %></a>
         <a href="<%= urlFor('/samples') %>"><%= t.nav.samples %></a>
         <a href="<%= urlFor('/security') %>"><%= t.nav.security %></a>
-        <a href="<%= urlFor('/portfolio') %>"><%= t.studio.portfolio %></a>
-        <a href="<%= urlFor('/ai-lab') %>">AI Lab</a>
-        <a href="<%= urlFor('/blog') %>"><%= t.studio.insights %></a>
-        <a href="<%= urlFor('/contact') %>"><%= t.nav.contact %></a>
+        <a href="<%= urlFor('/contact?service=data') %>"><%= t.nav.contact %></a>
       </div>
       <div>
-        <h4><%= t.footer.services %></h4>
-        <% t.services.list.forEach(function(service) { %>
-        <a href="<%= serviceUrl(service.id) %>"><%= service.name %></a>
-        <% }) %>
+        <h4><%= t.experience.contributors %></h4>
+        <a href="<%= urlFor('/for-annotators') %>"><%= t.nav.workWithUs %></a>
+        <a href="<%= urlFor('/join-annotator-network') %>"><%= t.forAnnotators.apply %></a>
+        <a href="<%= urlFor('/candidate-login') %>"><%= t.experience.login %></a>
+      </div>
+      <div>
+        <h4><%= t.experience.company %></h4>
+        <a href="<%= urlFor('/about') %>"><%= t.nav.about %></a>
+        <a href="<%= urlFor('/services') %>"><%= t.experience.other %></a>
+        <a href="<%= urlFor('/blog') %>"><%= t.studio.insights %></a>
       </div>
     </div>
     <div class="footer-bottom">

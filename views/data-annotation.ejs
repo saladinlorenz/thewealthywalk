@@ -1,165 +1,23 @@
 <%- include('partials/header') %>
-
-<section class="page-hero studio-service-hero">
-  <div class="container">
-    <nav class="breadcrumbs" aria-label="<%= t.studio.breadcrumb %>">
-      <a href="<%= urlFor('/services') %>"><%= t.nav.services %></a> <span>›</span>
-      <span aria-current="page"><%= t.dataAnnotation.navLabel %></span>
-    </nav>
-    <div class="annotation-hero-layout">
-      <div class="annotation-hero">
-        <h1><%= t.dataAnnotation.title %></h1>
-        <p><%= t.dataAnnotation.intro %></p>
-        <p><strong><%= t.dataAnnotation.modalitiesTitle %></strong> · <%= Object.values(t.annotationPortfolio.languages).join(' · ') %></p>
-        <div class="hero-actions">
-          <a class="btn" href="#annotation-sample"><%= t.annotationPortfolio.view %></a>
-          <a class="btn btn-outline" href="<%= urlFor('/contact?service=data') %>"><%= t.dataAnnotation.pilotCta %></a>
-        </div>
-      </div>
-      <aside class="annotation-hero-panel">
-        <p class="panel-kicker"><%= t.dataAnnotation.heroPanelKicker %></p>
-        <h2><%= t.dataAnnotation.heroPanelTitle %></h2>
-        <p><%= t.dataAnnotation.heroPanelIntro %></p>
-        <ol>
-          <% t.dataAnnotation.heroPanelSteps.forEach(function(step) { %>
-          <li><span><%= step %></span></li>
-          <% }) %>
-        </ol>
-      </aside>
-      </div>
-  </div>
-</section>
-
-<section class="container section" aria-labelledby="modalities-title">
-  <div class="section-head"><h2 id="modalities-title"><%= t.dataAnnotation.modalitiesTitle %></h2></div>
-  <div class="services-grid">
-    <% t.dataAnnotation.modalities.forEach(function(modality, index) { %>
-    <article class="service-card"><h3><%= modality.title %></h3><p><%= modality.text %></p><a class="card-link" href="<%= urlFor('/services/data/' + ['image', 'text', 'audio'][index]) %>"><%= t.samples.viewDetail %> →</a></article>
-    <% }) %>
-  </div>
-</section>
-
-<section id="annotation-sample" class="container section annotation-form" aria-labelledby="annotation-sample-title">
-  <div class="section-head">
-    <h2 id="annotation-sample-title"><%= t.annotationPortfolio.sampleTitle %></h2>
-    <p><%= t.annotationPortfolio.sampleIntro %></p>
-  </div>
-  <div class="tool-grid annotation-quality">
-    <div class="service-card">
-      <h2><%= t.annotationPortfolio.rulesTitle %></h2>
-      <p class="card-lead"><%= t.annotationPortfolio.oneLabel %></p>
-      <ul class="annotation-steps">
-        <% t.annotationPortfolio.rules.forEach(function(rule) { %>
-        <li><h3><code><%= rule.label %></code></h3><p><%= rule.text %></p></li>
-        <% }) %>
-      </ul>
-    </div>
-    <div class="service-card">
-      <h2><%= t.annotationPortfolio.downloadTitle %></h2>
-      <p class="card-lead"><%= t.annotationPortfolio.downloadText %></p>
-      <a class="card-link" href="<%= urlFor('/services/data/sample.csv') %>" download><%= t.annotationPortfolio.csv %> →</a>
-      <div><a class="card-link" href="<%= urlFor('/services/data/sample.jsonl') %>" download><%= t.annotationPortfolio.jsonl %> →</a></div>
-    </div>
-  </div>
-</section>
-
-<section class="container section" aria-labelledby="annotation-records-title">
-  <div class="section-head"><h2 id="annotation-records-title"><%= t.annotationPortfolio.recordsTitle %></h2></div>
-  <div class="tool-grid">
-    <% records.forEach(function(record) { %>
-    <article class="service-card">
-      <h3><%= record.id %> · <%= t.annotationPortfolio.languages[record.language] %></h3>
-      <blockquote lang="<%= record.language %>" dir="auto"><%= record.text %></blockquote>
-      <p><code><%= record.label %></code><% if (record.review_required) { %> · <strong><%= t.annotationPortfolio.review %></strong><% } %></p>
-      <p><%= t.annotationPortfolio.reasons[record.id] %></p>
-    </article>
-    <% }) %>
-  </div>
-</section>
-
-<section class="container section annotation-quality" aria-labelledby="process-title">
-  <div class="tool-grid">
-    <div class="service-card">
-    <h2 id="process-title"><%= t.dataAnnotation.methodTitle %></h2>
-    <p class="card-lead"><%= t.dataAnnotation.methodIntro %></p>
-      <ol class="annotation-steps">
-        <% t.dataAnnotation.process.forEach(function(step) { %>
-        <li><h3><%= step.title %></h3><p><%= step.text %></p></li>
-        <% }) %>
-      </ol>
-    </div>
-    <div class="service-card">
-      <h2><%= t.dataAnnotation.qualityTitle %></h2>
-      <ul class="feature-list">
-        <% t.dataAnnotation.quality.forEach(function(item) { %><li><%= item %></li><% }) %>
-      </ul>
-    </div>
-  </div>
-</section>
-
-<section class="container section tool-grid" aria-labelledby="delivery-title">
-  <div class="service-card">
-    <h2 id="delivery-title"><%= t.dataAnnotation.deliveryTitle %></h2>
-    <ul class="feature-list"><% t.dataAnnotation.delivery.forEach(function(item) { %><li><%= item %></li><% }) %></ul>
-  </div>
-  <div class="service-card">
-    <h2><%= t.dataAnnotation.privacyTitle %></h2>
-    <p><%= t.dataAnnotation.privacy %></p>
-  </div>
-</section>
-
-<section class="container section" aria-labelledby="tasks-title">
-  <div class="section-head"><h2 id="tasks-title"><%= t.dataAnnotation.tasksTitle %></h2></div>
-  <div class="services-grid">
-    <% t.dataAnnotation.tasks.forEach(function(task, index) { %>
-    <article class="service-card"><h3><%= task.title %></h3><p><%= task.text %></p><a class="card-link" href="<%= urlFor('/services/data/' + ['image', 'text', 'audio'][index]) %>"><%= t.samples.viewDetail %> →</a></article>
-    <% }) %>
-  </div>
-  <div class="contact-note">
-    <h3><%= t.annotationPortfolio.transcriptionTitle %></h3>
-    <p><%= t.annotationPortfolio.transcriptionText %></p>
-  </div>
-</section>
-
-<section class="container section demos-section" aria-labelledby="demos-title">
-  <div class="section-head">
-    <h2 id="demos-title"><%= t.dataAnnotation.demosTitle %></h2>
-    <p><%= t.dataAnnotation.demosIntro %></p>
-  </div>
-  <div class="tool-grid">
-    <article class="service-card">
-      <h3><%= t.dataAnnotation.imageDemoTitle %></h3>
-      <p class="demo-label"><%= t.dataAnnotation.demoLabel %></p>
-      <svg class="image-label-demo" viewBox="0 0 520 260" role="img" aria-label="<%= t.dataAnnotation.imageDemoAlt %>">
-        <rect width="520" height="260" rx="14" fill="#182640"/>
-        <rect x="65" y="55" width="160" height="125" fill="none" stroke="#a6bbff" stroke-width="4"/>
-        <polygon points="300,60 450,90 415,205 280,180" fill="none" stroke="#6ee7b7" stroke-width="4"/>
-        <text x="65" y="42" fill="#a6bbff" font-size="16">vehicle · box</text>
-        <text x="280" y="225" fill="#6ee7b7" font-size="16">region · polygon</text>
-      </svg>
-      <p><%= t.dataAnnotation.imageDemoText %></p>
-    </article>
-    <article class="service-card">
-      <h3><%= t.dataAnnotation.audioDemoTitle %></h3>
-      <p class="demo-label"><%= t.dataAnnotation.demoLabel %></p>
-      <p class="audio-todo"><%= t.dataAnnotation.audioDemoSynthetic %></p>
-      <audio controls preload="none" data-audio-demo><%= t.dataAnnotation.audioDemoSynthetic %></audio>
-      <table class="demo-transcript"><thead><tr><th>Start</th><th>End</th><th>Speaker</th><th>Transcript</th></tr></thead><tbody>
-        <tr><td>00:00.0</td><td>00:03.2</td><td>Speaker 1</td><td lang="fr">Bonjour, je confirme la commande.</td></tr>
-        <tr><td>00:03.3</td><td>00:05.1</td><td>Speaker 2</td><td lang="ar-DZ">صح، نراجعها الآن.</td></tr>
-      </tbody></table>
-      <p><a class="card-link" href="<%= urlFor('/services/data/audio') %>"><%= t.samples.viewDetail %> →</a></p>
-    </article>
-  </div>
-</section>
-<script src="/js/audio-demo.js" defer></script>
-
-<section id="form-client" class="cta-band annotation-form">
-  <div class="container">
-    <h2><%= t.dataAnnotation.pilotTitle %></h2>
-    <p><%= t.dataAnnotation.pilotText %></p>
-    <a href="<%= urlFor('/contact?service=data') %>" class="btn"><%= t.annotationPortfolio.contact %></a>
-  </div>
-</section>
-
+<div class="agency-experience data-experience">
+  <section class="container data-intro">
+    <nav class="breadcrumbs" aria-label="<%= t.studio.breadcrumb %>"><a href="<%= urlFor('/') %>"><%= t.nav.home %></a><span> / </span><span aria-current="page"><%= t.nav.dataLabeling %></span></nav>
+    <p class="micro-label"><%= t.dataAnnotation.eyebrow %></p>
+    <h1><%= t.dataAnnotation.title %></h1>
+    <div class="data-intro-bottom"><p><%= t.dataAnnotation.intro %></p><a class="btn" href="<%= urlFor('/contact?service=data') %>"><%= t.dataAnnotation.pilotCta %> ↗</a></div>
+  </section>
+  <%- include('partials/annotation-workshop') %>
+  <section class="container data-task-list" aria-labelledby="tasks-title"><div><p class="micro-label"><%= t.dataAnnotation.modalitiesTitle %></p><h2 id="tasks-title"><%= t.dataAnnotation.tasksTitle %></h2></div><div><% t.dataAnnotation.tasks.forEach(function(task,i){ %><article><span class="step-index">0<%= i+1 %></span><div><h3><%= task.title %></h3><p><%= task.text %></p><a class="text-link" href="<%= urlFor('/services/data/'+['image','text','audio'][i]) %>"><%= t.samples.viewDetail %> ↗</a></div></article><% }) %></div></section>
+  <section id="annotation-sample" class="data-language-section"><div class="container">
+    <div class="language-heading"><div><p class="micro-label"><%= Object.values(t.annotationPortfolio.languages).join(' / ') %></p><h2><%= t.annotationPortfolio.sampleTitle %></h2></div><p><%= t.annotationPortfolio.sampleIntro %></p></div>
+    <div class="language-records"><% records.forEach(function(record){ %><article><span class="micro-label"><%= record.id %> / <%= t.annotationPortfolio.languages[record.language] %></span><blockquote lang="<%= record.language %>" dir="auto"><%= record.text %></blockquote><p><code><%= record.label %></code><% if(record.review_required){ %><strong> · <%= t.annotationPortfolio.review %></strong><% } %></p><p><%= t.annotationPortfolio.reasons[record.id] %></p></article><% }) %></div>
+    <details class="data-guidelines"><summary><%= t.annotationPortfolio.rulesTitle %><span aria-hidden="true">+</span></summary><p><%= t.annotationPortfolio.oneLabel %></p><ul><% t.annotationPortfolio.rules.forEach(function(rule){ %><li><strong><%= rule.label %></strong> — <%= rule.text %></li><% }) %></ul></details>
+    <div class="sample-downloads"><div><h3><%= t.annotationPortfolio.downloadTitle %></h3><p><%= t.annotationPortfolio.downloadText %></p></div><a class="btn btn-outline" href="<%= urlFor('/services/data/sample.csv') %>" download>CSV ↓</a><a class="btn btn-outline" href="<%= urlFor('/services/data/sample.jsonl') %>" download>JSONL ↓</a></div>
+  </div></section>
+  <section class="container editorial-method"><div class="method-heading"><p class="micro-label"><%= t.experience.methodLabel %></p><h2><%= t.dataAnnotation.methodTitle %></h2><p><%= t.dataAnnotation.methodIntro %></p></div><ol class="method-list"><% t.dataAnnotation.process.forEach(function(step,i){ %><li><span class="step-index">0<%= i+1 %></span><div><h3><%= step.title %></h3><p><%= step.text %></p></div></li><% }) %></ol></section>
+  <section class="container data-assurance"><article><p class="micro-label">01</p><h2><%= t.dataAnnotation.qualityTitle %></h2><ul><% t.dataAnnotation.quality.forEach(function(item){ %><li><%= item %></li><% }) %></ul></article><article><p class="micro-label">02</p><h2><%= t.dataAnnotation.deliveryTitle %></h2><ul><% t.dataAnnotation.delivery.forEach(function(item){ %><li><%= item %></li><% }) %></ul></article><article><p class="micro-label">03</p><h2><%= t.dataAnnotation.privacyTitle %></h2><p><%= t.dataAnnotation.privacy %></p><a class="text-link" href="<%= urlFor('/security') %>"><%= t.nav.security %> ↗</a></article></section>
+  <section id="form-client" class="editorial-close"><div class="container"><h2><%= t.dataAnnotation.pilotTitle %></h2><p><%= t.dataAnnotation.pilotText %></p><a class="btn" href="<%= urlFor('/contact?service=data') %>"><%= t.annotationPortfolio.contact %> ↗</a></div></section>
+</div>
+<script src="/js/annotation-scene.js" defer></script>
+<script src="/js/annotation-workshop.js" defer></script>
 <%- include('partials/footer') %>

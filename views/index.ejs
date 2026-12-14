@@ -1,32 +1,30 @@
 <%- include('partials/header') %>
-
-<section class="hero hero-home">
-  <div class="container hero-home-grid">
-    <div class="hero-home-copy">
-      <span class="eyebrow"><%= t.home.visual.eyebrow %></span>
-      <h1><%= t.home.titleA %></h1>
-      <p class="hero-sub"><%= t.home.sub %></p>
-      <div class="hero-actions hero-actions-left"><a href="<%= urlFor('/contact?service=data') %>" class="btn"><%= t.home.ctaPrimary %> <span aria-hidden="true">↗</span></a><a href="<%= urlFor('/samples') %>" class="btn btn-outline"><%= t.home.ctaSecondary %></a></div>
-      <p class="hero-note"><%= t.home.visual.text %></p>
-    </div>
-    <%- include('partials/annotation-scene') %>
-  </div>
-</section>
-
-<section class="container proof-strip" aria-label="<%= t.home.visual.eyebrow %>"><% t.home.proof.forEach(function(item) { %><div class="proof-item"><span class="proof-mark">✦</span><span><%= item %></span></div><% }) %></section>
-
-<section class="container section home-modalities" aria-labelledby="home-modalities-title">
-  <div class="section-head section-head-left"><span class="section-head-label"><%= t.dataAnnotation.eyebrow %></span><h2 id="home-modalities-title"><%= t.dataAnnotation.modalitiesTitle %></h2><p><%= t.dataAnnotation.methodIntro %></p></div>
-  <div class="modality-grid"><% t.dataAnnotation.modalities.forEach(function(modality, index) { const id = ['image', 'text', 'audio'][index]; %><a class="modality-card modality-card-<%= id %>" href="<%= urlFor('/services/data/' + id) %>"><span class="modality-index">0<%= index + 1 %></span><h3><%= modality.title %></h3><p><%= modality.text %></p><span class="modality-arrow" aria-hidden="true">↗</span></a><% }) %></div>
-</section>
-
-<section class="home-process-section"><div class="container section"><div class="section-head section-head-left"><span class="section-head-label"><%= t.home.processTitle %></span><h2><%= t.home.qualityTitle %></h2><p><%= t.home.qualityText %></p></div><div class="process-line"><% t.home.process.forEach(function(step, index) { %><article class="process-step"><span>0<%= index + 1 %></span><h3><%= step.title %></h3><p><%= step.text %></p></article><% }) %></div></div></section>
-
-<section class="container section home-audience" aria-labelledby="home-audience-title"><div class="section-head section-head-left"><span class="section-head-label"><%= t.home.audience.label %></span><h2 id="home-audience-title"><%= t.home.audience.title %></h2></div><div class="audience-grid"><article class="audience-card audience-card-client"><span class="audience-kicker">01 / CLIENTS</span><h3><%= t.home.audience.clientTitle %></h3><p><%= t.home.audience.clientText %></p><a href="<%= urlFor('/contact?service=data') %>" class="card-link"><%= t.home.audience.clientCta %> ↗</a></article><article class="audience-card audience-card-annotator"><span class="audience-kicker">02 / ANNOTATORS</span><h3><%= t.home.audience.annotatorTitle %></h3><p><%= t.home.audience.annotatorText %></p><a href="<%= urlFor('/for-annotators') %>" class="card-link"><%= t.home.audience.annotatorLink %> ↗</a></article></div></section>
-
-<section class="container section other-services-section"><div class="other-services-head"><div><span class="section-head-label"><%= t.siteOrganization.afterVideo %></span><h2><%= t.services.otherIntro %></h2></div><a class="card-link" href="<%= urlFor('/services') %>"><%= t.nav.services %> ↗</a></div><div class="other-services-row"><% t.services.list.filter(function(service) { return service.id !== 'data'; }).forEach(function(service) { %><a href="<%= serviceUrl(service.id) %>"><span><%= service.name %></span><span aria-hidden="true">↗</span></a><% }) %></div></section>
-
-<section class="cta-band home-final-cta"><div class="container"><span class="section-head-label"><%= t.home.visual.eyebrow %></span><h2><%= t.samples.ctaTitle %></h2><p><%= t.samples.ctaText %></p><a href="<%= urlFor('/contact?service=data') %>" class="btn"><%= t.home.ctaPrimary %> <span aria-hidden="true">↗</span></a></div></section>
-
+<% const c = t.experience; %>
+<div class="agency-experience">
+  <section class="editorial-hero container">
+    <p class="micro-label"><span class="status-dot" aria-hidden="true"></span><%= c.eyebrow %></p>
+    <h1><%= c.title %><br><em><%= c.emphasis %></em></h1>
+    <div class="editorial-intro"><p><%= c.intro %></p><a class="btn" href="<%= urlFor('/contact?service=data') %>"><%= t.home.ctaPrimary %> <span aria-hidden="true">↗</span></a></div>
+    <a class="explore-link" href="#annotation-workshop"><%= c.explore %> <span aria-hidden="true">↓</span></a>
+  </section>
+  <%- include('partials/annotation-workshop') %>
+  <section class="container editorial-method">
+    <div class="method-heading"><p class="micro-label"><%= c.methodLabel %></p><h2><%= c.methodTitle %></h2><p><%= c.methodText %></p><a class="text-link" href="<%= urlFor('/security') %>"><%= c.qualityLink %> ↗</a></div>
+    <ol class="method-list"><% t.home.process.forEach(function(step, i) { %><li><span class="step-index">0<%= i + 1 %></span><div><h3><%= step.title %></h3><p><%= step.text %></p></div></li><% }) %></ol>
+  </section>
+  <section class="delivery-section"><div class="container delivery-inner"><div><p class="micro-label">CSV / JSONL / COCO / SRT</p><h2><%= c.deliver %></h2><p><%= c.deliverText %></p><a class="text-link" href="<%= urlFor('/samples') %>"><%= t.home.ctaSecondary %> ↗</a></div><div class="export-visual" aria-label="<%= c.output %>"><div><span class="file-dot"></span> sample.json <span class="export-badge"><%= locale === 'fr' ? 'EXEMPLE' : 'SAMPLE' %></span></div><pre><code>{
+  "text": "Win rahi commande 2048?",
+  "language": "darija",
+  "intent": "track_order",
+  "entities": [{
+    "label": "order_id",
+    "value": "2048"
+  }]
+}</code></pre></div></div></section>
+  <section class="container people-ribbon"><div><p class="micro-label"><%= c.recruitLabel %></p><h2><%= c.recruitTitle %></h2><p><%= c.recruitText %></p></div><a class="round-link" href="<%= urlFor('/for-annotators') %>"><span><%= t.nav.workWithUs %></span><span aria-hidden="true">↗</span></a></section>
+  <section class="container studio-links"><p class="micro-label"><%= c.other %></p><h2><%= c.otherTitle %></h2><div><% t.services.list.filter(s => s.id !== 'data').forEach(function(service) { %><a href="<%= serviceUrl(service.id) %>"><%= service.name %><span aria-hidden="true">↗</span></a><% }) %></div></section>
+  <section class="editorial-close"><div class="container"><p class="micro-label">THE WEALTHY WALK</p><h2><%= c.close %></h2><p><%= c.closeText %></p><a class="btn" href="<%= urlFor('/contact?service=data') %>"><%= t.home.ctaPrimary %> ↗</a></div></section>
+</div>
 <script src="/js/annotation-scene.js" defer></script>
+<script src="/js/annotation-workshop.js" defer></script>
 <%- include('partials/footer') %>
