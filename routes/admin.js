@@ -95,6 +95,11 @@ router.get('/admin/cv/:id', async (req, res, next) => {
     if (!mongoose.isValidObjectId(req.params.id)) return res.status(404).send('Not found');
     const detail = await getApplicantBundle(req.params.id);
     if (!detail?.applicant.cv?.storedName) return res.status(404).send('Not found');
+    if (detail.applicant.cv.storedName === 'sqlite') {
+      const data = await require('../lib/application-store').getResume(req.params.id);
+      if (!data) return res.sendStatus(404);
+      return res.attachment(detail.applicant.cv.originalName).type(detail.applicant.cv.mimeType).send(Buffer.from(data));
+    }
     const filePath = path.join(privateDir, path.basename(detail.applicant.cv.storedName));
     res.download(filePath, detail.applicant.cv.originalName || 'cv');
   } catch (error) { next(error); }

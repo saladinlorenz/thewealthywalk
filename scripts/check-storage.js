@@ -7,7 +7,8 @@ async function check() {
   assert.ok(store.databaseReady());
   const email = 'probe@example.test';
   if (process.argv[2] === 'write') {
-    const saved = await store.saveApplication({values:{name:'Probe',email,password:'ExampleOnly!12', hours:'10',country:'Test',experienceLevel:'beginner',primarySpecialty:'image'}, languages:[],skills:['image_boxes'],locale:'fr'});
+    const saved = await store.saveApplication({values:{name:'Probe',email,password:'ExampleOnly!12', hours:'10',country:'Test',experienceLevel:'beginner',primarySpecialty:'image'}, languages:[],skills:['image_boxes'],locale:'fr',
+      cv:{originalname:'sample.pdf',size:5,buffer:Buffer.from('%PDF-')}},{extension:'pdf',mimeType:'application/pdf'});
     assert.ok(await store.verifyApplicantEmail(saved.verificationToken));
     assert.ok(await store.savePractice(saved.applicant._id,'image',2));
   } else {
@@ -15,7 +16,9 @@ async function check() {
     const bundle = await store.getApplicantBundle(account.applicantId);
     assert.equal(bundle.applicant.practice.image.correct,2);
     assert.equal(bundle.account.passwordHash,undefined);
+    assert.equal(Buffer.from(await store.getResume(account.applicantId)).toString(),'%PDF-');
     assert.ok(await store.deleteApplicant(account.applicantId));
+    assert.equal(await store.getResume(account.applicantId),undefined);
   }
   console.log('Isolated storage check passed',process.argv[2]);
 }

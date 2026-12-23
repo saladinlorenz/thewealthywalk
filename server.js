@@ -1,8 +1,10 @@
 require('dotenv').config();
 // Hostinger rotates the application folder on each build. Keep data and settings outside it.
-const recruitmentConfig = require('path').join(require('os').homedir(), 'domains', 'thewealthywalk.com', '.recruitment', 'settings.env');
-if (process.env.NODE_ENV === 'production' && require('fs').existsSync(recruitmentConfig)) {
-  require('dotenv').config({ path: recruitmentConfig, quiet: true });
+const releasePath = require('fs').realpathSync(__dirname);
+if (releasePath.includes('/domains/thewealthywalk.com/hbuilds/versions/')) {
+  const privateConfig = require('path').resolve(releasePath, '../../../../.recruitment/settings.env');
+  const { parsed } = require('dotenv').config({path:privateConfig,quiet:true});
+  if (parsed?.SMTP_PASS) process.env.SMTP_PASS = parsed.SMTP_PASS;
 }
 const express = require('express');
 const mongoose = require('mongoose');
@@ -65,6 +67,15 @@ app.use((req, res, next) => {
 });
 
 app.use(localeMiddleware);
+if (process.env.RECRUITMENT_DB) {
+  const store = require('./lib/application-store');
+  app.use(async (req, res, next) => {
+    if (/^\/(join-annotator-network|candidate|admin)/.test(req.path)) {
+      for (let i=0; i<40 && !store.databaseReady(); i++) await new Promise(resolve=>setTimeout(resolve,50));
+    }
+    next();
+  });
+}
 app.use(express.static(path.join(__dirname, 'public'), { redirect: false }));
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
