@@ -131,7 +131,7 @@
   <script async src="https://www.googletagmanager.com/gtag/js?id=<%= gaId %>"></script>
   <% } %>
   <% if (pagePath === '/join-annotator-network') { %><link rel="stylesheet" href="/css/recruit.css"><% } %>
-  <link rel="stylesheet" href="/css/interface.css?v=1">
+  <link rel="stylesheet" href="/css/interface.css?v=2">
 </head>
 <body class="<%= pagePath.startsWith('/candidate') || ['/for-annotators','/join-annotator-network','/annotator-test'].includes(pagePath) ? 'candidate-view' : 'agency-view' %>">
   <a class="skip-link" href="#main-content"><%= t.studio.skip %></a>

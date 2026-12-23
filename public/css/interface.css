@@ -183,3 +183,13 @@ a:not(.btn):focus-visible,button:focus-visible,summary:focus-visible {outline:3p
 .admin-page .admin-table tr:hover td {background:#f4faef}
 .admin-page :is(.admin-grid,.admin-table) {overflow-wrap:anywhere}
 @media(max-width:400px){.recruit-intro .recruit-top span {font-size:.63rem;letter-spacing:.045em}.recruit-top a {font-size:.81rem}}
+.recruit.contact-layout .contact-info .info-card:first-child {padding:clamp(1.25rem,2.4vw,2rem);border-radius:18px;margin:0}
+.recruit.contact-layout .contact-info .info-card:first-child h2 {margin:0 0 1.3rem;font-size:1.38rem}
+.recruit.contact-layout .contact-info .info-card:first-child ol {margin:0;padding-inline-start:1.3rem;gap:1.2rem}
+.recruit.contact-layout .contact-info .info-card:first-child li {padding-inline-start:.25rem}
+.recruit.contact-layout .contact-info .info-card:first-child strong {display:inline-block;margin-bottom:.2rem}
+@media(min-width:761px){
+ .recruit .form-step-list {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:1rem 0 1.6rem}
+ .recruit .form-step-list li {text-align:center;padding:.45rem .2rem}
+}
+@media(min-width:961px){.recruit-top a {display:none}.recruit-top {margin-bottom:1rem}}
