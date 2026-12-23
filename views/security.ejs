@@ -2,5 +2,6 @@
 <section class="page-hero"><div class="container"><span class="eyebrow"><%= t.securityPage.eyebrow %></span><h1><%= t.securityPage.title %></h1><p><%= t.securityPage.intro %></p><p class="contact-note"><%= t.securityPage.lastUpdated %></p></div></section>
 <section class="container section prose-page">
   <% t.securityPage.sections.forEach(function(section) { %><section class="service-card"><h2><%= section.h %></h2><p><%= section.p %></p></section><% }) %>
+  <a class="btn" href="<%= urlFor('/contact?service=data') %>"><%= locale === 'fr' ? 'Discuter de vos exigences' : 'Discuss your requirements' %> ↗</a>
 </section>
 <%- include('partials/footer') %>

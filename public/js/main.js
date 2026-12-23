@@ -6,6 +6,12 @@
     menu.addEventListener('click', function () {
       menu.setAttribute('aria-expanded', menu.getAttribute('aria-expanded') === 'true' ? 'false' : 'true');
     });
+    document.addEventListener('click', function (event) {
+      if (!event.target.closest('.nav') || event.target.closest('.nav-links a')) menu.setAttribute('aria-expanded','false');
+    });
+    document.querySelector('.nav').addEventListener('focusout', function(event) {
+      if (event.relatedTarget && !this.contains(event.relatedTarget)) menu.setAttribute('aria-expanded','false');
+    });
     document.querySelector('.nav').addEventListener('keydown', function (event) {
       if (event.key === 'Escape' && menu.getAttribute('aria-expanded') === 'true') {
         menu.setAttribute('aria-expanded', 'false');

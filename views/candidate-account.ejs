@@ -4,16 +4,19 @@ const status = t.admin.statusOptions.find(item => item[0] === applicant.status);
 const sentences = fr ? ['Awa part de Lomé pour Dakar.', 'Le colis envoyé de Paris arrive à Cotonou.', 'Depuis Accra, Koffi rejoindra Abidjan via Lomé.'] : ['Awa leaves Lomé for Dakar.', 'The parcel from Paris arrives in Cotonou.', 'Koffi will travel from Accra to Abidjan via Lomé.'];
 const shapes = ['osxoss','sooxso','ssxsos'];
 %>
-<section class="container section narrow-form">
+<section class="container section narrow-form account-overview">
   <h1><%= t.candidateAuth.accountTitle %></h1>
-  <p><%= applicant.name %> · <%= account.email %></p>
+  <p class="profile-identity"><%= applicant.name %> · <%= account.email %></p>
   <div class="service-card">
     <h2><%= t.candidateAuth.applicationStatus %></h2>
     <p><strong><%= status ? status[1] : applicant.status %></strong> · <%= account.verifiedAt ? t.candidateAuth.emailVerified : t.candidateAuth.emailNotVerified %></p>
     <p><%= t.annotatorTests.specialties[applicant.primarySpecialty] %> · <%= applicant.hours %> <%= fr ? 'h par semaine' : 'h per week' %></p>
     <p><%= fr ? 'Nous vous écrirons si une mission correspond à votre profil.' : 'We will email you if a project matches your profile.' %></p>
   </div>
-  <h2><%= fr ? 'Exercices pratiques' : 'Practice tasks' %></h2>
+  <div class="practice-heading">
+    <h2><%= fr ? 'Exercices pratiques' : 'Practice tasks' %></h2>
+    <span><%= ['image','text','audio'].filter(mode=>applicant.practice?.[mode]).length %> / 3 <%= fr ? 'essayés' : 'tried' %></span>
+  </div>
   <p><%= fr ? 'Entraînement facultatif. Votre dernier résultat est visible par l’équipe. Ces exercices ne modifient pas votre classement et ne valent pas certification.' : 'Optional practice. Our team can see your latest result. These tasks do not affect your ranking or certify your skills.' %></p>
   <% for (const mode of ['image','text','audio']) { const result = applicant.practice?.[mode]; %>
     <details class="service-card" id="<%= mode %>" <%= active === mode ? 'open' : '' %>>

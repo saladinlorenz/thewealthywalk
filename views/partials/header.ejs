@@ -131,8 +131,9 @@
   <script async src="https://www.googletagmanager.com/gtag/js?id=<%= gaId %>"></script>
   <% } %>
   <% if (pagePath === '/join-annotator-network') { %><link rel="stylesheet" href="/css/recruit.css"><% } %>
+  <link rel="stylesheet" href="/css/interface.css?v=1">
 </head>
-<body>
+<body class="<%= pagePath.startsWith('/candidate') || ['/for-annotators','/join-annotator-network','/annotator-test'].includes(pagePath) ? 'candidate-view' : 'agency-view' %>">
   <a class="skip-link" href="#main-content"><%= t.studio.skip %></a>
   <header class="site-header">
     <div class="container nav">
@@ -152,7 +153,11 @@
         <% }) %>
         <a href="<%= urlFor('/for-annotators') %>" class="nav-careers"<% if(pagePath === '/for-annotators') { %> aria-current="page"<% } %>><%= t.nav.workWithUs %> ↗</a>
         <a href="<%= switchPath %>" class="lang-switch" lang="<%= t.switchTo %>" hreflang="<%= t.switchTo %>"><%= t.switchLabel %></a>
-        <a href="<%= urlFor('/contact?service=data') %>" class="btn"><%= t.nav.contact %></a>
+        <% if (pagePath.startsWith('/candidate') || ['/for-annotators','/join-annotator-network','/annotator-test'].includes(pagePath)) { %>
+          <% if (pagePath === '/candidate-account') { %><a class="btn" href="<%= urlFor('/candidate-account') %>"><%= t.candidateAuth.accountTitle %></a>
+          <% } else if (pagePath === '/candidate-login') { %><a class="btn" href="<%= urlFor('/join-annotator-network') %>"><%= t.forAnnotators.apply %></a>
+          <% } else { %><a class="btn" href="<%= urlFor('/candidate-login') %>"><%= t.experience.login %></a><% } %>
+        <% } else { %><a href="<%= urlFor('/contact?service=data') %>" class="btn"><%= t.nav.contact %></a><% } %>
       </nav>
     </div>
   </header>

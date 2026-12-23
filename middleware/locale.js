@@ -1,5 +1,6 @@
-const en = require('../locales/en');
-const fr = require('../locales/fr');
+const editorial = require('../locales/editorial');
+const en = editorial(require('../locales/en'), false);
+const fr = editorial(require('../locales/fr'), true);
 const { servicePath } = require('../lib/servicePaths');
 
 const SITE_URL = (process.env.SITE_URL || 'http://localhost:3000').replace(/\/+$/, '');

@@ -76,6 +76,7 @@
   }
   let start = 0;
   const error = document.querySelector('.form-error');
+  if (error) error.scrollIntoView({block:'center'});
   try {
     const draft = JSON.parse(sessionStorage.getItem(key));
     if (draft && Date.now()-draft.time < 3600000 && draft.rows <= 20) {
@@ -94,8 +95,31 @@
   } catch {}
   if (!fields.timezone.value) fields.timezone.value = Intl.DateTimeFormat().resolvedOptions().timeZone || '';
   function languages() {
+    [...list.children].forEach((row,i)=>{
+      row.querySelectorAll('.form-group').forEach(group=>{
+        const field=group.querySelector('input,select');
+        const label=group.querySelector('label');
+        if (!field || !label) return;
+        field.id='language-'+i+'-'+field.name;
+        label.htmlFor=field.id;
+      });
+    });
     list.querySelectorAll('[data-remove-language]').forEach(b => b.hidden = list.children.length === 1);
     form.querySelector('[data-add-language]').disabled = list.children.length >= 20;
+  }
+  if (fields.city.value || fields.whatsapp.value) fields.city.closest('details').open = true;
+  for (const input of form.querySelectorAll('input[type=password]')) {
+    const toggle = document.createElement('button');
+    toggle.type = 'button';
+    toggle.className = 'see-password';
+    toggle.textContent = fr ? 'Afficher' : 'Show';
+    toggle.setAttribute('aria-controls',input.id);
+    toggle.addEventListener('click',()=>{
+      const reveal = input.type === 'password';
+      input.type = reveal ? 'text' : 'password';
+      toggle.textContent = reveal ? (fr ? 'Masquer' : 'Hide') : (fr ? 'Afficher' : 'Show');
+    });
+    input.after(toggle);
   }
   languages();
   show(start,false);

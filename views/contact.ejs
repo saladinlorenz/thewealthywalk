@@ -1,4 +1,5 @@
 <%- include('partials/header') %>
+<% const pilot = values.service === 'data'; const fr = locale === 'fr'; %>
 
 <section class="page-hero">
   <div class="container">
@@ -6,8 +7,8 @@
       <a href="<%= urlFor('/') %>"><%= t.nav.home %></a> <span>›</span> <span aria-current="page"><%= t.nav.contact %></span>
     </nav>
     <span class="eyebrow"><%= t.contact.eyebrow %></span>
-    <h1><%= t.contact.title %></h1>
-    <p><%= t.contact.sub %></p>
+    <h1><%= pilot ? (fr ? 'Préparons votre projet pilote' : 'Plan your annotation pilot') : t.contact.title %></h1>
+    <p><%= pilot ? (fr ? 'Décrivez la tâche et le résultat attendu. Nous vous répondrons par e-mail pour préciser le délai et le tarif.' : 'Tell us what to label and what you need back. We will email you to discuss timing and pricing.') : t.contact.sub %></p>
   </div>
 </section>
 
@@ -33,8 +34,8 @@
       <label for="email"><%= t.contact.form.email %></label>
       <input id="email" name="email" type="email" required placeholder="<%= t.contact.form.emailPh %>" maxlength="254" autocomplete="email" value="<%= values.email %>">
     </div>
-    <div class="form-group">
-      <label for="service"><%= t.contact.form.service %></label>
+    <% if (pilot) { %><input type="hidden" name="service" value="data">
+      <% } else { %><div class="form-group"><label for="service"><%= t.contact.form.service %></label>
       <select id="service" name="service">
         <option value=""<% if (!values.service) { %> selected<% } %>><%= t.contact.form.serviceOptional %></option>
         <% ['video', 'data', 'web', 'automation'].forEach(function(id) {
@@ -42,13 +43,12 @@
         %>
         <option value="<%= service.id %>"<% if (values.service === service.id) { %> selected<% } %>><%= service.name %></option>
         <% }) %>
-      </select>
-    </div>
+      </select></div><% } %>
     <div class="form-group">
       <label for="company"><%= t.contact.form.company %></label>
       <input id="company" name="company" type="text" maxlength="300" autocomplete="organization" placeholder="<%= t.contact.form.companyPh %>" value="<%= values.company %>">
     </div>
-    <details class="contact-project-details"<% if (values.dataType || values.volume || values.languages || values.outputFormat || values.timeline || values.subject) { %> open<% } %>>
+    <details class="contact-project-details"<% if (pilot || values.dataType || values.volume || values.languages || values.outputFormat || values.timeline || values.subject) { %> open<% } %>>
     <summary><%= locale === 'fr' ? 'Précisions sur le projet (facultatif)' : 'Project details (optional)' %><span aria-hidden="true">+</span></summary>
     <div class="form-group">
       <label for="dataType"><%= t.contact.form.dataType %></label>
@@ -73,7 +73,7 @@
     <p class="contact-note"><%= t.contact.form.sensitiveNote %></p>
     <div class="form-group">
       <label for="message"><%= t.contact.form.message %></label>
-      <textarea id="message" name="message" rows="5" required placeholder="<%= t.contact.form.messagePh %>" minlength="5" maxlength="5000"><%= values.message %></textarea>
+      <textarea id="message" name="message" rows="5" required placeholder="<%= pilot ? (fr ? 'Exemple : identifier les véhicules sur 500 images et livrer les boîtes au format COCO.' : 'Example: identify vehicles in 500 images and return the bounding boxes in COCO format.') : t.contact.form.messagePh %>" minlength="5" maxlength="5000"><%= values.message %></textarea>
     </div>
     <p class="contact-note"><%= t.studio.privacyNote %> <a href="<%= urlFor('/privacy') %>"><%= t.privacy.title %></a></p>
     <button type="submit" class="btn btn-block"><%= t.contact.form.submit %></button>
@@ -87,6 +87,7 @@
   <% } %>
 
   <aside class="contact-info">
+    <% if (pilot) { %><div class="info-card"><h2><%= fr ? 'Vous souhaitez postuler ?' : 'Looking for work?' %></h2><p><%= fr ? 'Ce formulaire est réservé aux entreprises. Pour une mission, créez votre profil candidat.' : 'This form is for client projects. For annotation work, create a candidate profile.' %></p><a class="card-link" href="<%= urlFor('/join-annotator-network') %>"><%= t.forAnnotators.apply %> →</a></div><% } %>
     <div class="info-card">
       <h2><%= t.studio.nextSteps %></h2>
       <p><%= t.studio.nextStepsText %></p>

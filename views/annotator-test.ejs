@@ -23,5 +23,9 @@
     <% }) %>
     <button class="btn" type="submit"><%= t.annotatorTests.submit %></button>
   </form>
+  <div class="practice-next">
+    <p><%= locale === 'fr' ? 'Envie de participer à un projet ?' : 'Interested in joining a project?' %></p>
+    <a class="btn" href="<%= urlFor('/join-annotator-network') %>"><%= t.forAnnotators.apply %> →</a>
+  </div>
 </section>
 <%- include('partials/footer') %>

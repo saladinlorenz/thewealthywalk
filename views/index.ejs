@@ -1,13 +1,31 @@
 <%- include('partials/header') %>
 <% const c = t.experience; %>
 <div class="agency-experience">
-  <section class="editorial-hero container">
-    <p class="micro-label"><span class="status-dot" aria-hidden="true"></span><%= c.eyebrow %></p>
-    <h1><%= c.title %><br><em><%= c.emphasis %></em></h1>
-    <div class="editorial-intro"><p><%= c.intro %></p><a class="btn" href="<%= urlFor('/contact?service=data') %>"><%= t.home.ctaPrimary %> <span aria-hidden="true">↗</span></a></div>
-    <a class="explore-link" href="#annotation-workshop"><%= c.explore %> <span aria-hidden="true">↓</span></a>
+  <% const french = locale === 'fr'; %>
+  <section class="container focus-hero">
+    <div class="focus-copy">
+      <p class="micro-label"><span class="status-dot" aria-hidden="true"></span><%= c.eyebrow %></p>
+      <h1><%= c.title %> <em><%= c.emphasis %></em></h1>
+      <p class="lead"><%= c.intro %></p>
+      <div class="focus-actions">
+        <a class="btn" href="<%= urlFor('/contact?service=data') %>"><%= t.nav.contact %> ↗</a>
+        <a class="text-link" href="<%= urlFor('/samples') %>"><%= t.home.ctaSecondary %> →</a>
+      </div>
+      <a class="apply-line" href="<%= urlFor('/for-annotators') %>"><%= french ? 'Vous cherchez une mission ?' : 'Looking for project work?' %> <strong><%= t.nav.workWithUs %> ↗</strong></a>
+    </div>
+    <%- include('partials/annotation-workshop') %>
   </section>
-  <%- include('partials/annotation-workshop') %>
+  <section class="container disciplines" aria-label="<%= t.nav.dataLabeling %>">
+    <% ['image','text','audio'].forEach(function(id,i){ %>
+      <a href="<%= urlFor('/services/data/'+id) %>">
+        <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+          <path d="<%= ['M3 11V3H11 M21 3H29V11 M29 21V29H21 M11 29H3V21 M9 9H23V23H9Z','M4 6H28 M4 13H19 M4 20H28 M4 27H15','M3 14V18 M8 8V24 M13 3V29 M18 11V21 M23 6V26 M28 14V18'][i] %>"/>
+        </svg>
+        <h2><%= c.tabs[i] %> <span aria-hidden="true">↗</span></h2>
+        <p><%= (french ? ['Localiser des objets et tracer leurs contours.','Classer les messages et repérer les noms, dates ou lieux.','Transcrire la parole et distinguer les intervenants.'] : ['Locate objects and trace their outlines.','Classify messages and identify names, dates or places.','Transcribe speech and distinguish speakers.'])[i] %></p>
+      </a>
+    <% }) %>
+  </section>
   <section class="container editorial-method">
     <div class="method-heading"><p class="micro-label"><%= c.methodLabel %></p><h2><%= c.methodTitle %></h2><p><%= c.methodText %></p><a class="text-link" href="<%= urlFor('/security') %>"><%= c.qualityLink %> ↗</a></div>
     <ol class="method-list"><% t.home.process.forEach(function(step, i) { %><li><span class="step-index">0<%= i + 1 %></span><div><h3><%= step.title %></h3><p><%= step.text %></p></div></li><% }) %></ol>
@@ -22,7 +40,12 @@
   }]
 }</code></pre></div></div></section>
   <section class="container people-ribbon"><div><p class="micro-label"><%= c.recruitLabel %></p><h2><%= c.recruitTitle %></h2><p><%= c.recruitText %></p></div><a class="round-link" href="<%= urlFor('/for-annotators') %>"><span><%= t.nav.workWithUs %></span><span aria-hidden="true">↗</span></a></section>
-  <section class="container studio-links"><p class="micro-label"><%= c.other %></p><h2><%= c.otherTitle %></h2><div><% t.services.list.filter(s => s.id !== 'data').forEach(function(service) { %><a href="<%= serviceUrl(service.id) %>"><%= service.name %><span aria-hidden="true">↗</span></a><% }) %></div></section>
+  <section class="talent-faq container client-faq">
+    <div><p class="micro-label"><%= c.companies %></p><h2><%= c.faqClient %></h2></div>
+    <div class="faq-list"><% c.questions.forEach(function(pair){ %>
+      <details><summary><%= pair[0] %><span aria-hidden="true">+</span></summary><p><%= pair[1] %></p></details>
+    <% }) %></div>
+  </section>
   <section class="editorial-close"><div class="container"><p class="micro-label">THE WEALTHY WALK</p><h2><%= c.close %></h2><p><%= c.closeText %></p><a class="btn" href="<%= urlFor('/contact?service=data') %>"><%= t.home.ctaPrimary %> ↗</a></div></section>
 </div>
 <script src="/js/annotation-scene.js" defer></script>

@@ -15,6 +15,9 @@
   </div>
 </section>
 
+<div class="agency-experience sample-lab"><%- include('partials/annotation-workshop') %></div>
+<script src="/js/annotation-scene.js" defer></script>
+<script src="/js/annotation-workshop.js" defer></script>
 <section class="container section" aria-labelledby="sample-modalities-title">
   <div class="section-head"><h2 id="sample-modalities-title"><%= t.samples.modalitiesTitle %></h2><p><%= t.samples.modalitiesIntro %></p></div>
   <div class="services-grid">
@@ -58,7 +61,7 @@
 
 <section id="audio" class="container section" aria-labelledby="audio-sample-title">
   <div class="section-head"><span class="section-head-label"><%= t.samples.demoLabel %></span><h2 id="audio-sample-title"><%= t.dataAnnotation.modalityPages.audio.exampleTitle %></h2><p><%= t.dataAnnotation.modalityPages.audio.exampleText %></p></div>
-  <div class="service-card"><p class="demo-label"><%= t.dataAnnotation.demoLabel %></p><p><%= t.dataAnnotation.audioDemoSynthetic %></p><audio controls preload="none" data-audio-demo></audio><table class="demo-transcript"><thead><tr><th><%= t.samples.start %></th><th><%= t.samples.end %></th><th><%= t.samples.speaker %></th><th><%= t.samples.transcript %></th></tr></thead><tbody><tr><td>00:00.0</td><td>00:03.2</td><td>Speaker 1</td><td lang="fr">Bonjour, je confirme la commande.</td></tr><tr><td>00:03.3</td><td>00:05.1</td><td>Speaker 2</td><td lang="ar-DZ">صح، نراجعها الآن.</td></tr></tbody></table></div>
+  <div class="service-card"><p class="demo-label"><%= t.dataAnnotation.demoLabel %></p><p><%= t.dataAnnotation.audioDemoSynthetic %></p><audio controls preload="none" data-audio-demo></audio><table class="demo-transcript"><thead><tr><th><%= t.samples.start %></th><th><%= t.samples.end %></th><th><%= t.samples.speaker %></th><th><%= t.samples.transcript %></th></tr></thead><tbody><tr><td>00:00.0</td><td>00:03.2</td><td><%= t.experience.speaker %> 1</td><td lang="fr">Bonjour, je confirme la commande.</td></tr><tr><td>00:03.3</td><td>00:05.1</td><td><%= t.experience.speaker %> 2</td><td lang="ar-DZ">صح، نراجعها الآن.</td></tr></tbody></table></div>
 </section>
 <script src="/js/audio-demo.js" defer></script>
 

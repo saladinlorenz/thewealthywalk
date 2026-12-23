@@ -2,9 +2,9 @@
 
 <% const fr = locale === 'fr'; const tt = typeof fromTikTok !== 'undefined' && fromTikTok; %>
 <section class="container recruit-intro">
-  <span><%= fr ? 'RÉSEAU D’ANNOTATEURS' : 'ANNOTATOR NETWORK' %> · 18+</span>
-  <h1><%= fr ? 'Rejoignez notre équipe d’annotation' : 'Join our annotation team' %></h1>
-  <p><%= fr ? 'Classez des images, évaluez des textes ou transcrivez des extraits audio. Débutants bienvenus.' : 'Classify images, review text or transcribe audio clips. Beginners welcome.' %></p>
+  <div class="recruit-top"><span><%= fr ? 'RÉSEAU D’ANNOTATEURS' : 'ANNOTATOR NETWORK' %> · 18+</span><a href="<%= urlFor('/candidate-login') %>"><%= fr ? 'Connexion' : 'Sign in' %> →</a></div>
+  <h1><%= fr ? 'Devenez annotateur de données' : 'Become a data annotator' %></h1>
+  <p><%= fr ? 'Images, textes ou audio. Les débutants peuvent postuler, même sans CV.' : 'Work with images, text or audio. Beginners are welcome. No CV required.' %></p>
   <p><strong><%= fr ? 'Inscription gratuite.' : 'Free to apply.' %></strong> <%= fr ? 'Nous vous écrirons si une mission rémunérée correspond à votre profil. Aucune mission ni rémunération garantie.' : 'We’ll email you if a paid project matches your profile. Work and income are not guaranteed.' %></p>
 </section>
 
@@ -36,12 +36,14 @@
 
         <fieldset data-step>
           <legend>1. <%= t.annotatorNetwork.stepLabels[0] %></legend>
-          <small><%= fr ? 'Les champs marqués * sont obligatoires. Brouillon temporaire dans cet onglet, hors CV, mots de passe et consentements.' : 'Fields marked * are required. Temporary draft in this tab, excluding CV, passwords and consent.' %></small>
-          <% Object.entries(t.annotatorNetwork.stepsForm[0].fields).forEach(function([field, label]) { %>
+          <small><%= fr ? 'Les champs avec * sont obligatoires. Brouillon disponible une heure dans cet onglet, hors CV, mots de passe et consentements.' : 'Fields marked * are required. Temporary draft in this tab, excluding CV, passwords and consent.' %></small>
+          <% ['name','email','country','timezone','city','whatsapp'].forEach(function(field) { const label=t.annotatorNetwork.stepsForm[0].fields[field]; %>
+            <% if (field === 'city') { %><details <%= values.city || values.whatsapp ? 'open' : '' %>><summary><%= fr ? 'Ajouter ma ville ou mon WhatsApp (facultatif)' : 'Add city or WhatsApp (optional)' %></summary><% } %>
             <div class="form-group">
               <label for="annotator-<%= field %>"><%= label[0] %><%= ['city','whatsapp'].includes(field) ? (fr ? ' (facultatif)' : ' (optional)') : ' *' %></label>
               <input id="annotator-<%= field %>" name="<%= field %>" type="<%= field === 'email' ? 'email' : field === 'whatsapp' ? 'tel' : 'text' %>" autocomplete="<%= ({name:'name',email:'email',country:'country-name',city:'address-level2',whatsapp:'tel'})[field] || 'off' %>" maxlength="<%= ({email:254,name:120,whatsapp:80})[field] || 100 %>" placeholder="<%= label[1] %>" value="<%= values[field] || '' %>" <%= ['city','whatsapp'].includes(field) ? '' : 'required' %>>
             </div>
+            <% if (field === 'whatsapp') { %></details><% } %>
           <% }) %>
           <div class="form-group">
             <label for="annotator-adult"><%= t.annotatorNetwork.adultLabel || '18 years or older' %> *</label>
@@ -153,11 +155,16 @@
   </div>
   <aside class="contact-info">
     <div class="info-card">
-      <h2><%= t.annotatorNetwork.stepsTitle %></h2>
-      <ol class="feature-list"><% t.annotatorNetwork.steps.forEach(function(step) { %><li><%= step %></li><% }) %></ol>
+      <h2><%= fr ? 'Après votre candidature' : 'After you apply' %></h2>
+      <ol><% t.forAnnotators.steps.slice(1).forEach(function(step) { %><li><strong><%= step.title %></strong><br><%= step.text %></li><% }) %></ol>
+    </div>
+    <div class="info-card">
+      <h2><%= fr ? 'Déjà inscrit ?' : 'Already applied?' %></h2>
+      <a class="card-link" href="<%= urlFor('/candidate-login') %>"><%= t.experience.login %> →</a>
+      <p><%= fr ? 'Sur la page de connexion, vous pouvez demander un nouveau lien de vérification ou réinitialiser votre mot de passe.' : 'On the sign-in page you can request another verification link or reset your password.' %></p>
     </div>
   </aside>
 </section>
 
-<script src="/js/annotator-form.js?v=24" defer></script>
+<script src="/js/annotator-form.js?v=25" defer></script>
 <%- include('partials/footer') %>
