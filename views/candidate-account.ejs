@@ -13,6 +13,10 @@ const shapes = ['osxoss','sooxso','ssxsos'];
     <p><%= t.annotatorTests.specialties[applicant.primarySpecialty] %> · <%= applicant.hours %> <%= fr ? 'h par semaine' : 'h per week' %></p>
     <p><%= fr ? 'Nous vous écrirons si une mission correspond à votre profil.' : 'We will email you if a project matches your profile.' %></p>
   </div>
+  <a class="learn-strip" href="<%= urlFor('/academy') %>">
+    <strong><%= fr ? 'Mon académie' : 'My academy' %> →</strong>
+    <span><%= Object.entries(applicant.academy || {}).filter(([id,s])=>s.best===(id==='final'?5:3)).length %> / 9 <%= fr ? 'étapes validées' : 'steps completed' %></span>
+  </a>
   <div class="practice-heading">
     <h2><%= fr ? 'Exercices pratiques' : 'Practice tasks' %></h2>
     <span><%= ['image','text','audio'].filter(mode=>applicant.practice?.[mode]).length %> / 3 <%= fr ? 'essayés' : 'tried' %></span>

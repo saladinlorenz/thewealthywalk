@@ -38,6 +38,7 @@ const applicantSchema = new mongoose.Schema({
   paymentMethod: { type: String, required: true, maxlength: 80 },
   sensitiveContentConsent: { type: Boolean, required: true },
   status: { type: String, enum: ['new', 'tested', 'validated', 'reserve', 'rejected'], default: 'new', index: true },
+  academy: { type: mongoose.Schema.Types.Mixed, default: {} },
   practice: { type: mongoose.Schema.Types.Mixed, default: {} },
   score: { type: Number, default: 0 },
   scoreMax: { type: Number, default: 60 },

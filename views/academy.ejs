@@ -1,0 +1,126 @@
+<%- include('partials/header') %>
+<% const L=(a,b)=>fr?a:b;
+const link=id=>urlFor('/academy'+(id?'/'+id:''));
+const number=n=>String(n).padStart(2,'0');
+const count=state.passed.length;
+const nextId=state.next || 'certificate';
+const accountUrl=learner ? urlFor('/candidate-account') : academyLogin; %>
+<div class="academy">
+<% if (certificate) { %>
+  <section class="container ac-record">
+    <div class="ac-paper">
+      <p class="ac-kicker">THE WEALTHY WALK · ACADEMY</p>
+      <h1><%= meta.title %></h1>
+      <p><%= L('Parcours d’initiation à l’annotation de données','Introduction to data annotation') %></p>
+      <h2><%= learner.name %></h2>
+      <p><%= L('a validé les huit leçons et le bilan de cette formation en ligne.','has completed all eight lessons and the online course assessment.') %></p>
+      <p><%= L('Image · Texte · Audio · Évaluation de réponses · Confidentialité · Qualité','Image · Text · Audio · Response evaluation · Privacy · Quality') %></p>
+      <small><%= L('Attestation interne de formation. Elle ne certifie ni une identité ni une qualification professionnelle et ne garantit aucune mission.','Internal learning record. It does not verify identity, certify a professional qualification or guarantee work.') %></small>
+    </div>
+    <div class="ac-actions"><button type="button" class="btn" data-print><%= L('Imprimer ou enregistrer en PDF','Print or save as PDF') %></button><a href="<%= link() %>"><%= L('Retour au parcours','Back to course') %></a></div>
+  </section>
+<% } else if (!lesson) { %>
+  <section class="container ac-hero">
+    <div>
+      <p class="ac-kicker"><span></span> THE WEALTHY WALK ACADEMY</p>
+      <h1><%= L('Apprenez à','Learn to') %> <em><%= L('annoter des données.','label data.') %></em></h1>
+      <p class="ac-lead"><%= L('Encadrez un oiseau, repérez une ville dans une phrase et transcrivez une voix. Chaque exercice vous explique comment vérifier votre travail.','Draw a box around a bird, find a city in a sentence and transcribe speech. Each exercise shows you how to check your work.') %></p>
+      <div class="ac-actions">
+        <a class="btn" href="<%= link(nextId) %>"><%= !state.next ? L('Mon attestation','My record') : count ? L('Reprendre le parcours','Resume course') : L('Commencer gratuitement','Start for free') %> →</a>
+        <a href="#programme"><%= L('Voir les leçons','View lessons') %> ↓</a>
+      </div>
+      <p class="ac-muted"><%= L('Niveau débutant · 8 leçons et un bilan · Accès gratuit','Beginner level · 8 lessons and an assessment · Free access') %></p>
+    </div>
+    <a class="ac-preview" href="<%= link('boxes') %>">
+      <%- include('partials/academy-bird',{preview:true,box:false}) %>
+      <span><b><%= L('03 / Cadrer un objet','03 / Frame an object') %></b><strong><%= L('Essayer','Try it') %> ↗</strong></span>
+    </a>
+  </section>
+  <section class="container ac-program" id="programme">
+    <aside>
+      <p class="ac-kicker"><%= L('VOTRE PARCOURS','YOUR COURSE') %></p>
+      <h2><%= L('À votre rythme','At your pace') %></h2>
+      <% if (learner) { %>
+        <strong><%= count %> / 9 <%= L('étapes validées','steps complete') %></strong>
+        <progress max="9" value="<%= count %>" aria-label="<%= L('Progression','Progress') %>"></progress>
+        <p><%= L('Votre meilleur résultat est conservé pour chaque étape. Réussissez toutes les questions pour la valider.','Your best score is saved for each step. Answer every question correctly to complete it.') %></p>
+        <a href="<%= accountUrl %>"><%= L('Mon espace candidat','My candidate account') %> →</a>
+      <% } else { %>
+        <p><%= L('Essayez toutes les leçons sans compte. Pour enregistrer vos résultats et obtenir votre attestation interne, connectez-vous avant de répondre.','Try every lesson without an account. Sign in before answering to save your scores and earn an internal completion record.') %></p>
+        <a href="<%= accountUrl %>"><%= L('Me connecter','Sign in') %> →</a>
+        <a href="<%= urlFor('/join-annotator-network') %>"><%= L('Créer un profil candidat','Create a candidate profile') %> →</a>
+      <% } %>
+    </aside>
+    <div class="ac-list">
+      <% lessons.forEach((item,i)=>{ const done=state.passed.includes(item.id);const result=learner?.academy?.[item.id]; %>
+        <a class="<%= done?'ac-complete':'' %>" href="<%= link(item.id) %>">
+          <span class="ac-num"><%= done?'✓':number(i+1) %></span>
+          <span><b><%= item.title %></b><small><%= result ? L('Meilleur résultat','Best score')+' · '+result.best+'/'+item.questions.length : item.questions.length+L(' questions',' questions') %><%= done?L(' · Validé',' · Complete'):'' %></small></span>
+          <span aria-hidden="true">↗</span>
+        </a>
+      <% }) %>
+    </div>
+  </section>
+  <section class="container ac-note"><h2><%= L('Et après le bilan ?','After the assessment') %></h2><p><%= L('Une fois les neuf étapes validées sur votre compte, vous pourrez imprimer une attestation interne. L’équipe peut voir votre avancement. Ce parcours ne modifie pas votre score de candidature et ne garantit aucune mission.','Complete all nine steps while signed in to print an internal completion record. The team can see your progress. Learning does not affect your application score or guarantee work.') %></p></section>
+<% } else { const index=lessons.indexOf(lesson); const following=lessons[index+1]; %>
+  <section class="container ac-lesson">
+    <nav class="ac-bar"><a href="<%= link() %>#programme">← <%= L('Toutes les leçons','All lessons') %></a><span><%= number(index+1) %> / 09</span></nav>
+    <h1><%= lesson.title %></h1>
+    <p class="ac-lead"><%= lesson.intro %></p>
+    <div class="ac-rule"><h2><%= L('La consigne','Your instructions') %></h2><p><%= lesson.rule %></p><p><strong><%= lesson.id==='final'?L('À savoir','Note'):L('Exemple','Example') %> · </strong><%= lesson.example %></p></div>
+    <% if(!learner) { %><p class="ac-guest"><%= L('Mode découverte. Les résultats ne seront pas enregistrés.','Guest mode. Your results will not be saved.') %> <a href="<%= accountUrl %>"><%= L('Me connecter','Sign in') %> →</a></p><% } %>
+    <% if(['image','boxes'].includes(lesson.id) && !feedback) { %><p class="ac-muted"><%= L('Illustration fictive pour cet exercice.','Illustration created for this exercise.') %></p><% } %>
+    <div id="result">
+      <% if(error) { %><p class="form-error" role="alert"><%= error %></p><% } %>
+      <% if(feedback) { const success=feedback.score===lesson.questions.length; %>
+        <div class="ac-result" role="status">
+          <p class="ac-kicker"><%= L('VOTRE RÉSULTAT','YOUR SCORE') %></p>
+          <h2><%= feedback.score %> / <%= lesson.questions.length %> · <%= success ? L('Étape réussie','Step passed') : L('À retravailler','Keep practicing') %></h2>
+          <p><%= L('Lisez les explications sous chaque réponse.','Read the explanation below each answer.') %></p>
+          <% if(learner && !error) { %><p><%= L('Meilleur résultat enregistré','Best score saved') %> · <%= learner.academy[lesson.id].best %> / <%= lesson.questions.length %></p><% } %>
+        </div>
+      <% } %>
+    </div>
+    <form method="post" action="<%= link(lesson.id) %>#result" class="ac-quiz">
+      <% lesson.questions.forEach((q,i)=>{const result=feedback?.results[i]; %>
+        <fieldset>
+          <legend><span><%= number(i+1) %></span> <%= q.prompt %></legend>
+          <% if (lesson.id==='image' && i===0) { %><%- include('partials/academy-bird',{preview:false,box:false}) %><% } %>
+          <% if(q.kind==='audio'){ %><audio controls preload="none" src="/academy-<%= locale %>.wav"></audio><% } %>
+          <% if(q.kind==='box') { %>
+            <p><%= L('Touchez deux coins opposés du cadre ou faites glisser le pointeur. Vous pouvez aussi saisir les coordonnées en pixels, depuis le haut à gauche.','Tap two opposite corners or drag to draw. You can also enter coordinates in pixels, measured from the top left.') %></p>
+            <div class="ac-draw"><%- include('partials/academy-bird',{preview:false,box:true}) %></div>
+            <div class="ac-coordinates">
+              <% ['left','top','right','bottom'].forEach((name,n)=>{ %>
+                <label><%= L(['Gauche','Haut','Droite','Bas'],['Left','Top','Right','Bottom'])[n] %>
+                  <input name="<%= name %>" type="number" inputmode="numeric" min="0" max="<%= n%2?400:600 %>" value="<%= (result?.coords || [45,45,554,360])[n] %>" required>
+                </label>
+              <% }) %>
+            </div>
+            <button class="ac-reset" type="button" data-reset hidden><%= L('Recommencer le cadre','Reset box') %></button>
+            <p class="ac-muted" data-draw-status aria-live="polite"></p>
+          <% } else if(q.options) { q.options.forEach((option,n)=>{ %>
+            <label class="ac-choice"><input type="radio" name="q<%= i %>" value="<%= n %>" <%= result?.value===String(n)?'checked':'' %> required><span><%= option %></span></label>
+          <% }) } else { %>
+            <input aria-label="<%= q.prompt %>" class="ac-answer" name="q<%= i %>" value="<%= result?.value || '' %>" maxlength="240" required autocomplete="off">
+          <% } %>
+          <% if(result){ %><div class="ac-comment <%= result.correct?'good':'' %>">
+            <strong><%= result.correct ? L('✓ Correct','✓ Correct') : L('À corriger','Try again') %></strong>
+            <% if(q.kind==='box') { %><p><%= L('Recouvrement','Overlap') %> · <%= result.ratio %> % · <%= L('Votre cadre en violet, la référence en pointillés.','Your box is purple. The reference is dashed.') %></p>
+            <% } else if(!result.correct) { %><p><%= L('Réponse attendue','Expected answer') %> · <%= q.options?q.options[q.key]:q.key %></p><% } %>
+            <p><%= q.why %></p>
+          </div><% } %>
+        </fieldset>
+      <% }) %>
+      <div class="ac-actions">
+        <button class="btn" type="submit"><%= feedback?L('Vérifier à nouveau','Check again'):L('Vérifier mes réponses','Check answers') %></button>
+        <% if(feedback && learner && !state.next) { %><a href="<%= link('certificate') %>"><%= L('Voir mon attestation','View my record') %> →</a>
+        <% } else if (feedback && following) { %><a href="<%= link(following.id) %>"><%= L('Étape suivante','Next step') %> →</a>
+        <% } else { %><a href="<%= link() %>#programme"><%= L('Retour au parcours','Back to course') %></a><% } %>
+      </div>
+    </form>
+  </section>
+<% } %>
+</div>
+<script src="/js/academy.js?v=1" defer></script>
+<%- include('partials/footer') %>

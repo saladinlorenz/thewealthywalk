@@ -70,7 +70,7 @@ app.use(localeMiddleware);
 if (process.env.RECRUITMENT_DB) {
   const store = require('./lib/application-store');
   app.use(async (req, res, next) => {
-    if (/^\/(join-annotator-network|candidate|admin)/.test(req.path)) {
+    if (/^\/(join-annotator-network|candidate|academy|admin)/.test(req.path)) {
       for (let i=0; i<40 && !store.databaseReady(); i++) await new Promise(resolve=>setTimeout(resolve,50));
     }
     next();
@@ -90,6 +90,7 @@ app.use('/', require('./routes/samples'));
 app.use('/', require('./routes/annotator-network'));
 app.use('/', require('./routes/for-annotators'));
 app.use('/', require('./routes/candidate-auth'));
+app.use('/', require('./routes/academy'));
 app.use('/', require('./routes/admin'));
 app.use('/', require('./routes/annotator-test'));
 app.use('/', require('./routes/services'));
@@ -99,7 +100,7 @@ app.use('/', require('./routes/legal'));
 app.use('/', require('./routes/security'));
 
 // 🤖 SEO
-const PAGES = ['/', '/about', '/services', '/services/data/image', '/services/data/text', '/services/data/audio', '/samples', '/contact', '/website-audit', '/ai-lab', '/portfolio', '/project-brief', '/blog', '/legal', '/privacy', '/security', '/for-annotators', '/join-annotator-network'];
+const PAGES = ['/', '/academy', '/about', '/services', '/services/data/image', '/services/data/text', '/services/data/audio', '/samples', '/contact', '/website-audit', '/ai-lab', '/portfolio', '/project-brief', '/blog', '/legal', '/privacy', '/security', '/for-annotators', '/join-annotator-network'];
 
 app.get('/robots.txt', (req, res) => {
   res.type('text/plain').send(

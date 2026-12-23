@@ -16,6 +16,9 @@
       <h2><%= detail.applicant.name %></h2>
       <% if (detail.applicant.source === 'tiktok') { %><p>Source · TikTok</p><% } %>
       <p><%= detail.applicant.email %> · <%= detail.applicant.country %> · <%= detail.applicant.city || '—' %></p>
+      <% if (detail.applicant.academy) { %>
+        <p><strong><%= locale === 'fr' ? 'Académie · étapes validées' : 'Academy · steps completed' %></strong> · <%= Object.entries(detail.applicant.academy).filter(([id,s])=>s.best===(id==='final'?5:3)).length %> / 9</p>
+      <% } %>
       <% if (detail.applicant.practice) { %>
         <p><%= locale === 'fr' ? 'Entraînement facultatif' : 'Optional practice' %> · <%= Object.entries(detail.applicant.practice).map(([mode,item]) => mode + ' ' + item.correct + '/3').join(' · ') %></p>
       <% } %>

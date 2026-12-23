@@ -158,6 +158,7 @@
       <h2><%= fr ? 'Après votre candidature' : 'After you apply' %></h2>
       <ol><% t.forAnnotators.steps.slice(1).forEach(function(step) { %><li><strong><%= step.title %></strong><br><%= step.text %></li><% }) %></ol>
     </div>
+    <a class="learn-strip" href="<%= urlFor('/academy') %>"><strong><%= fr ? 'Apprendre gratuitement avec l’académie' : 'Learn for free in the academy' %> →</strong></a>
     <div class="info-card">
       <h2><%= fr ? 'Déjà inscrit ?' : 'Already applied?' %></h2>
       <a class="card-link" href="<%= urlFor('/candidate-login') %>"><%= t.experience.login %> →</a>

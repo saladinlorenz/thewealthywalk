@@ -57,6 +57,15 @@ router.get('/candidate/verify-email', async (req, res, next) => {
   } catch (error) { return next(error); }
 });
 
+function courseReturn(value) {
+  if (value==='start') return '/academy';
+  if (require('../lib/academy').ids.includes(value)) return '/academy/'+value;
+  return '';
+}
+router.use('/candidate-login', express.urlencoded({extended:false}), (req,res,next)=>{
+  res.locals.courseTarget=courseReturn(req.query.course || req.body?.course);
+  next();
+});
 router.get('/candidate-login', (req, res) => renderPage(req, res, 'candidate-login', { error: null, values: {} }));
 
 router.post('/candidate-login', candidateRateLimit, express.urlencoded({ extended: false }), async (req, res, next) => {
@@ -67,7 +76,7 @@ router.post('/candidate-login', candidateRateLimit, express.urlencoded({ extende
     const account = await authenticateApplicant(email, password);
     if (!account) return renderPage(req, res, 'candidate-login', { error: req.t.candidateAuth.loginInvalid, values: { email } });
     issueCandidateSession(res, account._id);
-    return res.redirect(res.locals.urlFor('/candidate-account'));
+    return res.redirect(res.locals.urlFor(res.locals.courseTarget || '/candidate-account'));
   } catch (error) { return next(error); }
 });
 

@@ -132,8 +132,9 @@
   <% } %>
   <% if (pagePath === '/join-annotator-network') { %><link rel="stylesheet" href="/css/recruit.css"><% } %>
   <link rel="stylesheet" href="/css/interface.css?v=2">
+  <link rel="stylesheet" href="/css/academy.css?v=1">
 </head>
-<body class="<%= pagePath.startsWith('/candidate') || ['/for-annotators','/join-annotator-network','/annotator-test'].includes(pagePath) ? 'candidate-view' : 'agency-view' %>">
+<body class="<%= pagePath.startsWith('/candidate') || pagePath.startsWith('/academy') || ['/for-annotators','/join-annotator-network','/annotator-test'].includes(pagePath) ? 'candidate-view' : 'agency-view' %>">
   <a class="skip-link" href="#main-content"><%= t.studio.skip %></a>
   <header class="site-header">
     <div class="container nav">
@@ -147,16 +148,17 @@
           { path: '/services/data', title: t.nav.dataLabeling },
           { path: '/samples', title: t.nav.samples },
           { path: '/security', title: t.nav.security },
-          { path: '/about', title: t.nav.about }
+          { path: '/about', title: t.nav.about },
+          { path: '/academy', title: locale === 'fr' ? 'Académie' : 'Academy' }
         ].forEach(function(item) { %>
         <a href="<%= urlFor(item.path) %>"<% if (pagePath === item.path || pagePath.startsWith(item.path + '/') || (item.path === '/services' && canonicalPath === serviceUrl('video'))) { %> aria-current="<%= pagePath === item.path ? 'page' : 'true' %>"<% } %>><%= item.title %></a>
         <% }) %>
         <a href="<%= urlFor('/for-annotators') %>" class="nav-careers"<% if(pagePath === '/for-annotators') { %> aria-current="page"<% } %>><%= t.nav.workWithUs %> ↗</a>
         <a href="<%= switchPath %>" class="lang-switch" lang="<%= t.switchTo %>" hreflang="<%= t.switchTo %>"><%= t.switchLabel %></a>
-        <% if (pagePath.startsWith('/candidate') || ['/for-annotators','/join-annotator-network','/annotator-test'].includes(pagePath)) { %>
-          <% if (pagePath === '/candidate-account') { %><a class="btn" href="<%= urlFor('/candidate-account') %>"><%= t.candidateAuth.accountTitle %></a>
+        <% if (pagePath.startsWith('/candidate') || pagePath.startsWith('/academy') || ['/for-annotators','/join-annotator-network','/annotator-test'].includes(pagePath)) { %>
+          <% if (pagePath === '/candidate-account' || (typeof learner !== 'undefined' && learner)) { %><a class="btn" href="<%= urlFor('/candidate-account') %>"><%= t.candidateAuth.accountTitle %></a>
           <% } else if (pagePath === '/candidate-login') { %><a class="btn" href="<%= urlFor('/join-annotator-network') %>"><%= t.forAnnotators.apply %></a>
-          <% } else { %><a class="btn" href="<%= urlFor('/candidate-login') %>"><%= t.experience.login %></a><% } %>
+          <% } else { %><a class="btn" href="<%= typeof academyLogin === 'string' ? academyLogin : urlFor('/candidate-login') %>"><%= t.experience.login %></a><% } %>
         <% } else { %><a href="<%= urlFor('/contact?service=data') %>" class="btn"><%= t.nav.contact %></a><% } %>
       </nav>
     </div>
