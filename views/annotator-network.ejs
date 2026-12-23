@@ -1,22 +1,24 @@
 <%- include('partials/header') %>
 
-<section class="page-hero studio-service-hero">
-  <div class="container">
-    <h1><%= t.siteOrganization.joinMeta.title %></h1>
-    <p><%= t.annotatorNetwork.intro %></p>
-    <p><%= t.annotatorNetwork.notice %></p>
-  </div>
+<% const fr = locale === 'fr'; const tt = typeof fromTikTok !== 'undefined' && fromTikTok; %>
+<section class="container recruit-intro">
+  <span><%= fr ? 'RÉSEAU D’ANNOTATEURS' : 'ANNOTATOR NETWORK' %> · 18+</span>
+  <h1><%= fr ? 'Rejoignez notre équipe d’annotation' : 'Join our annotation team' %></h1>
+  <p><%= fr ? 'Classez des images, évaluez des textes ou transcrivez des extraits audio. Débutants bienvenus.' : 'Classify images, review text or transcribe audio clips. Beginners welcome.' %></p>
+  <p><strong><%= fr ? 'Inscription gratuite.' : 'Free to apply.' %></strong> <%= fr ? 'Nous vous écrirons si une mission rémunérée correspond à votre profil. Aucune mission ni rémunération garantie.' : 'We’ll email you if a paid project matches your profile. Work and income are not guaranteed.' %></p>
 </section>
 
-<section class="container section contact-layout">
+<section class="container section contact-layout recruit">
   <div class="contact-form">
-    <h2><%= t.annotatorNetwork.formTitle %></h2>
+
     <% if (sent) { %>
-      <p class="form-success" role="status"><%= t.annotatorNetwork.success %></p>
+      <p class="form-success" role="status" data-received><%= mailFailed ? (fr ? 'Candidature enregistrée. L’e-mail de vérification n’a pas pu partir. Demandez un nouveau lien sur la page de connexion.' : 'Application saved. We could not send the verification email. Request a new link on the sign-in page.') : t.annotatorNetwork.success %></p>
+      <p><%= fr ? 'Vérifiez aussi les indésirables. Déjà inscrit ? Connectez-vous avec votre compte existant. Besoin d’aide ?' : 'Check your spam folder too. Already applied? Sign in with your existing account. Need help?' %> <a href="mailto:<%= contactEmail %>"><%= contactEmail %></a></p>
       <p><a class="card-link" href="<%= urlFor('/candidate-login') %>"><%= t.annotatorNetwork.candidateLoginLink %> →</a></p>
     <% } else { %>
       <% if (error) { %><p class="form-error" role="alert"><%= error %></p><% } %>
-      <form method="post" action="<%= urlFor('/join-annotator-network') %>" enctype="multipart/form-data" data-annotator-form data-file-too-large="<%= t.annotatorNetwork.fileTooLarge %>">
+      <form method="post" action="<%= urlFor('/join-annotator-network') + (tt ? '?utm_source=tiktok' : '') %>" enctype="multipart/form-data" data-annotator-form novalidate data-file-too-large="<%= t.annotatorNetwork.fileTooLarge %>">
+        <noscript><p><%= fr ? 'Activez JavaScript pour remplir le formulaire.' : 'Enable JavaScript to complete this form.' %></p></noscript>
         <progress class="form-progress" data-progress value="1" max="6" aria-label="<%= t.annotatorNetwork.progress %>"></progress>
         <p class="form-progress-label" data-progress-label><%= t.annotatorNetwork.progress %> 1 / 6</p>
 
@@ -25,6 +27,7 @@
           <input id="website" name="website" tabindex="-1" autocomplete="off">
         </div>
 
+        <p data-feedback role="alert" hidden></p>
         <ol class="form-step-list">
           <% t.annotatorNetwork.stepLabels.forEach(function(label, index) { %>
             <li data-step-number="<%= index %>" aria-current="<%= index === 0 ? 'step' : 'false' %>"><%= index + 1 %>. <%= label %></li>
@@ -33,10 +36,11 @@
 
         <fieldset data-step>
           <legend>1. <%= t.annotatorNetwork.stepLabels[0] %></legend>
+          <small><%= fr ? 'Les champs marqués * sont obligatoires. Brouillon temporaire dans cet onglet, hors CV, mots de passe et consentements.' : 'Fields marked * are required. Temporary draft in this tab, excluding CV, passwords and consent.' %></small>
           <% Object.entries(t.annotatorNetwork.stepsForm[0].fields).forEach(function([field, label]) { %>
             <div class="form-group">
-              <label for="annotator-<%= field %>"><%= label[0] %> *</label>
-              <input id="annotator-<%= field %>" name="<%= field %>" type="<%= field === 'email' ? 'email' : 'text' %>" maxlength="<%= field === 'email' ? 254 : 120 %>" placeholder="<%= label[1] %>" value="<%= values[field] || '' %>" required>
+              <label for="annotator-<%= field %>"><%= label[0] %><%= ['city','whatsapp'].includes(field) ? (fr ? ' (facultatif)' : ' (optional)') : ' *' %></label>
+              <input id="annotator-<%= field %>" name="<%= field %>" type="<%= field === 'email' ? 'email' : field === 'whatsapp' ? 'tel' : 'text' %>" autocomplete="<%= ({name:'name',email:'email',country:'country-name',city:'address-level2',whatsapp:'tel'})[field] || 'off' %>" maxlength="<%= ({email:254,name:120,whatsapp:80})[field] || 100 %>" placeholder="<%= label[1] %>" value="<%= values[field] || '' %>" <%= ['city','whatsapp'].includes(field) ? '' : 'required' %>>
             </div>
           <% }) %>
           <div class="form-group">
@@ -48,6 +52,7 @@
 
         <fieldset data-step hidden>
           <legend>2. <%= t.annotatorNetwork.stepLabels[1] %></legend>
+          <p><%= fr ? 'A1–A2 débutant · B1–B2 intermédiaire · C1–C2 avancé. Ajoutez uniquement les langues de travail.' : 'A1–A2 beginner · B1–B2 intermediate · C1–C2 advanced. Include working languages only.' %></p>
           <div data-language-list>
             <% (languages.length ? languages : [{}]).forEach(function(language) { %>
               <div class="language-row">
@@ -78,6 +83,7 @@
 
         <fieldset data-step hidden>
           <legend>3. <%= t.annotatorNetwork.stepLabels[2] %> *</legend>
+          <p><%= fr ? 'Choisissez votre spécialité principale et cochez au moins une tâche qui vous intéresse.' : 'Choose a main specialty and check at least one task you are interested in.' %></p>
           <div class="form-group"><label for="primary-specialty"><%= t.annotatorNetwork.experience.primarySpecialty %> *</label><select id="primary-specialty" name="primarySpecialty" required><option value="">—</option><% t.annotatorNetwork.experience.primaryOptions.forEach(function(item) { %><option value="<%= item[0] %>" <%= values.primarySpecialty === item[0] ? 'selected' : '' %>><%= item[1] %></option><% }) %></select></div>
           <% ['image', 'text', 'audio'].forEach(function(group) { %>
             <div class="form-group skill-group">
@@ -96,6 +102,7 @@
           <div class="form-group"><label for="experience-level"><%= t.annotatorNetwork.experience.level %> *</label><select id="experience-level" name="experienceLevel" required><option value="">—</option><% t.annotatorNetwork.experience.levels.forEach(function(item) { %><option value="<%= item[0] %>" <%= values.experienceLevel === item[0] ? 'selected' : '' %>><%= item[1] %></option><% }) %></select></div>
           <div class="form-group"><label for="worker-type"><%= t.annotatorNetwork.experience.workerType %> *</label><select id="worker-type" name="workerType" required><option value="">—</option><% t.annotatorNetwork.experience.workerTypes.forEach(function(item) { %><option value="<%= item[0] %>" <%= values.workerType === item[0] ? 'selected' : '' %>><%= item[1] %></option><% }) %></select></div>
           <div class="form-group"><label for="instruction-following"><%= t.annotatorNetwork.experience.instructionFollowing %> *</label><select id="instruction-following" name="instructionFollowing" required><option value="">—</option><% t.annotatorNetwork.experience.instructionLevels.forEach(function(item) { %><option value="<%= item[0] %>" <%= values.instructionFollowing === item[0] ? 'selected' : '' %>><%= item[1] %></option><% }) %></select></div>
+          <details><summary><%= fr ? 'Ajouter mon expertise, mes diplômes ou mon CV (facultatif)' : 'Add professional skills, education or a CV (optional)' %></summary>
           <div class="form-group"><label for="annotation-volume"><%= t.annotatorNetwork.experience.annotationVolume %></label><input id="annotation-volume" name="annotationVolume" maxlength="300" value="<%= values.annotationVolume || '' %>" placeholder="<%= t.annotatorNetwork.experience.annotationVolumePh %>"></div>
           <div class="form-group"><label for="platforms"><%= t.annotatorNetwork.experience.platforms %></label><textarea id="platforms" name="platforms" maxlength="1000" rows="2"><%= values.platforms || '' %></textarea></div>
           <div class="form-group skill-group"><span class="form-label"><%= t.annotatorNetwork.experience.tools %></span><% t.annotatorNetwork.experience.toolOptions.forEach(function(tool) { %><label><input type="checkbox" name="tool" value="<%= tool %>"<% if (tools.includes(tool)) { %> checked<% } %>> <%= tool %></label><% }) %></div>
@@ -116,13 +123,14 @@
           <div class="form-group"><label for="project-example"><%= t.annotatorNetwork.experience.projectExample %></label><textarea id="project-example" name="projectExample" maxlength="1500" rows="4" placeholder="<%= t.annotatorNetwork.experience.projectExamplePh %>"><%= values.projectExample || '' %></textarea></div>
           <div class="form-group"><label for="portfolio"><%= t.annotatorNetwork.experience.portfolio %></label><input id="portfolio" name="portfolio" type="url" maxlength="300" value="<%= values.portfolio || '' %>" placeholder="https://"></div>
           <div class="form-group"><label for="cv"><%= t.annotatorNetwork.experience.cv %></label><input id="cv" name="cv" type="file" accept=".pdf,.docx,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document"></div>
+          </details>
           <div class="form-actions"><button class="btn btn-outline" type="button" data-back><%= t.annotatorNetwork.back %></button><button class="btn" type="button" data-next><%= t.annotatorNetwork.next %></button></div>
         </fieldset>
 
         <fieldset data-step hidden>
           <legend>5. <%= t.annotatorNetwork.stepLabels[4] %></legend>
           <% [['hours', 'number', '1', '168'], ['slots', 'text', '', '500'], ['internet', 'text', '', '300'], ['rate', 'number', '0', '10000']].forEach(function(item) { %>
-            <div class="form-group"><label for="availability-<%= item[0] %>"><%= t.annotatorNetwork.availability[item[0]] %><%= item[0] === 'hours' ? ' *' : '' %></label><input id="availability-<%= item[0] %>" name="<%= item[0] %>" type="<%= item[1] %>" min="<%= item[2] %>" max="<%= item[3] %>" maxlength="500" value="<%= values[item[0]] || '' %>"<%= item[0] === 'hours' ? ' required' : '' %>></div>
+            <div class="form-group"><label for="availability-<%= item[0] %>"><%= t.annotatorNetwork.availability[item[0]] %><%= item[0] === 'hours' ? ' *' : '' %></label><input id="availability-<%= item[0] %>" name="<%= item[0] %>" type="<%= item[1] %>" min="<%= item[2] %>" max="<%= item[3] %>" maxlength="<%= item[3] %>" step="<%= item[0] === 'rate' ? '0.01' : '1' %>" value="<%= values[item[0]] || '' %>"<%= item[0] === 'hours' ? ' required' : '' %>></div>
           <% }) %>
           <% [['computer', 'computer'], ['headset', 'headset']].forEach(function(item) { %><div class="form-group"><label for="availability-<%= item[0] %>"><%= t.annotatorNetwork.availability[item[1]] %><%= item[0] === 'computer' ? ' *' : '' %></label><select id="availability-<%= item[0] %>" name="<%= item[0] %>"<%= item[0] === 'computer' ? ' required' : '' %>><option value="">—</option><option value="yes" <%= values[item[0]] === 'yes' ? 'selected' : '' %>><%= t.annotatorNetwork.yes %></option><option value="no" <%= values[item[0]] === 'no' ? 'selected' : '' %>><%= t.annotatorNetwork.no %></option></select></div><% }) %>
           <div class="form-group"><label for="payment-method"><%= t.annotatorNetwork.availability.paymentMethod %> *</label><select id="payment-method" name="paymentMethod" required><option value="">—</option><% t.annotatorNetwork.availability.paymentMethods.forEach(function(item) { %><option value="<%= item[0] %>" <%= values.paymentMethod === item[0] ? 'selected' : '' %>><%= item[1] %></option><% }) %></select><small><%= t.annotatorNetwork.availability.paymentNote %></small></div>
@@ -131,6 +139,7 @@
 
         <fieldset data-step hidden>
           <legend>6. <%= t.annotatorNetwork.stepLabels[5] %></legend>
+          <p data-review></p>
           <p class="contact-note"><%= t.annotatorNetwork.consentDetails %></p>
           <div class="form-group"><label for="candidate-password"><%= t.annotatorNetwork.password %> *</label><input id="candidate-password" name="password" type="password" required minlength="12" maxlength="200" autocomplete="new-password" aria-describedby="candidate-password-rules"></div>
           <p id="candidate-password-rules" class="contact-note"><%= t.annotatorNetwork.passwordRules %></p>
@@ -150,5 +159,5 @@
   </aside>
 </section>
 
-<script src="/js/annotator-form.js" defer></script>
+<script src="/js/annotator-form.js?v=24" defer></script>
 <%- include('partials/footer') %>

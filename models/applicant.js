@@ -1,6 +1,7 @@
 const mongoose = require('mongoose');
 
 const applicantSchema = new mongoose.Schema({
+  source: { type: String, enum: ['web', 'tiktok'] },
   name: { type: String, required: true, maxlength: 120 },
   email: { type: String, required: true, unique: true, lowercase: true, trim: true, maxlength: 254 },
   whatsapp: { type: String, maxlength: 80 },
@@ -37,6 +38,7 @@ const applicantSchema = new mongoose.Schema({
   paymentMethod: { type: String, required: true, maxlength: 80 },
   sensitiveContentConsent: { type: Boolean, required: true },
   status: { type: String, enum: ['new', 'tested', 'validated', 'reserve', 'rejected'], default: 'new', index: true },
+  practice: { type: mongoose.Schema.Types.Mixed, default: {} },
   score: { type: Number, default: 0 },
   scoreMax: { type: Number, default: 60 },
   scoreComponents: { type: mongoose.Schema.Types.Mixed, default: {} },

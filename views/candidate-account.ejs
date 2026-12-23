@@ -1,4 +1,45 @@
 <%- include('partials/header') %>
-<section class="page-hero"><div class="container"><h1><%= t.candidateAuth.accountTitle %></h1><p><%= account.email %></p></div></section>
-<section class="container section narrow-form"><div class="service-card"><h2><%= t.candidateAuth.applicationStatus %></h2><p><%= applicant.status %></p><p><%= t.candidateAuth.score %>: <%= applicant.score %> / <%= applicant.scoreMax %></p><p><%= account.verifiedAt ? t.candidateAuth.emailVerified : t.candidateAuth.emailNotVerified %></p></div><form method="post" action="<%= urlFor('/candidate-logout') %>"><button class="btn btn-outline" type="submit"><%= t.candidateAuth.logout %></button></form></section>
+<% const fr = locale === 'fr';
+const status = t.admin.statusOptions.find(item => item[0] === applicant.status);
+const sentences = fr ? ['Awa part de Lomé pour Dakar.', 'Le colis envoyé de Paris arrive à Cotonou.', 'Depuis Accra, Koffi rejoindra Abidjan via Lomé.'] : ['Awa leaves Lomé for Dakar.', 'The parcel from Paris arrives in Cotonou.', 'Koffi will travel from Accra to Abidjan via Lomé.'];
+const shapes = ['osxoss','sooxso','ssxsos'];
+%>
+<section class="container section narrow-form">
+  <h1><%= t.candidateAuth.accountTitle %></h1>
+  <p><%= applicant.name %> · <%= account.email %></p>
+  <div class="service-card">
+    <h2><%= t.candidateAuth.applicationStatus %></h2>
+    <p><strong><%= status ? status[1] : applicant.status %></strong> · <%= account.verifiedAt ? t.candidateAuth.emailVerified : t.candidateAuth.emailNotVerified %></p>
+    <p><%= t.annotatorTests.specialties[applicant.primarySpecialty] %> · <%= applicant.hours %> <%= fr ? 'h par semaine' : 'h per week' %></p>
+    <p><%= fr ? 'Nous vous écrirons si une mission correspond à votre profil.' : 'We will email you if a project matches your profile.' %></p>
+  </div>
+  <h2><%= fr ? 'Exercices pratiques' : 'Practice tasks' %></h2>
+  <p><%= fr ? 'Entraînement facultatif. Votre dernier résultat est visible par l’équipe. Ces exercices ne modifient pas votre classement et ne valent pas certification.' : 'Optional practice. Our team can see your latest result. These tasks do not affect your ranking or certify your skills.' %></p>
+  <% for (const mode of ['image','text','audio']) { const result = applicant.practice?.[mode]; %>
+    <details class="service-card" id="<%= mode %>" <%= active === mode ? 'open' : '' %>>
+      <summary><strong><%= t.annotatorTests.specialties[mode] %></strong> · <%= result ? result.correct + ' / 3' : (fr ? 'Commencer' : 'Start') %></summary>
+      <% if (result) { %><p role="status"><%= fr ? 'Dernier résultat' : 'Latest result' %> · <%= result.correct %> / 3</p><% } %>
+      <form method="post" action="<%= urlFor('/candidate/practice/' + mode) %>">
+        <p><%= mode === 'image' ? (fr ? 'Comptez les disques pleins de chaque image. Ignorez les anneaux et les carrés.' : 'Count filled circles in each image. Ignore rings and squares.') : mode === 'text' ? (fr ? 'Recopiez uniquement la ville de destination finale.' : 'Copy only the final destination city.') : (fr ? 'Écoutez chaque extrait et comptez les bips distincts.' : 'Listen to each clip and count separate beeps.') %></p>
+        <% for (let i = 0; i < 3; i++) { %>
+        <div class="form-group">
+          <% if (mode === 'image') { %>
+            <svg viewBox="0 0 300 64" width="100%" role="img" aria-label="<%= fr ? 'Formes à compter' : 'Shapes to count' %>">
+              <% [...shapes[i]].forEach((shape,j) => { %>
+                <% if (shape === 's') { %><rect x="<%= 10+j*50 %>" y="17" width="30" height="30" fill="#155b58"/>
+                <% } else { %><circle cx="<%= 25+j*50 %>" cy="32" r="14" stroke="#155b58" stroke-width="3" fill="<%= shape === 'o' ? '#155b58' : 'none' %>"/><% } %>
+              <% }) %>
+            </svg>
+          <% } else if (mode === 'text') { %><p><%= sentences[i] %></p>
+          <% } else { %><audio controls preload="none" src="/candidate/sound/<%= i %>" style="max-width:100%"></audio><% } %>
+          <label for="<%= mode+i %>"><%= fr ? 'Réponse' : 'Answer' %> <%= i+1 %></label>
+          <input id="<%= mode+i %>" name="item<%= i %>" required maxlength="50" <%= mode === 'text' ? '' : 'type=number min=0 max=10' %>>
+        </div>
+        <% } %>
+        <button class="btn" type="submit"><%= fr ? 'Vérifier mes réponses' : 'Check answers' %></button>
+      </form>
+    </details>
+  <% } %>
+  <form method="post" action="<%= urlFor('/candidate-logout') %>"><button class="btn btn-outline" type="submit"><%= t.candidateAuth.logout %></button></form>
+</section>
 <%- include('partials/footer') %>

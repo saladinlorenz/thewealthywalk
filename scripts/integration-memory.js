@@ -21,13 +21,14 @@ function applicationForm() {
   })) form.append(key, value);
   for (const skill of ['image_boxes', 'text_ner', 'audio_transcription']) form.append('skill', skill);
   form.append('tool', 'CVAT');
+  form.append('cv', new Blob([]), '');
   return form;
 }
 
 async function main() {
-  const first = await fetch(base + '/join-annotator-network', { method: 'POST', body: applicationForm() });
+  const first = await fetch(base + '/fr/join-annotator-network?utm_source=tiktok', { method: 'POST', body: applicationForm() });
   assert.equal(first.status, 200);
-  assert.match(await first.text(), /application was received|candidature est reçue/i);
+  assert.match(await first.text(), /application was received|candidature a bien été transmise|candidature enregistrée/i);
 
   const auth = 'Basic ' + Buffer.from(username + ':' + password).toString('base64');
   const list = await fetch(base + '/admin', { headers: { Authorization: auth } });
@@ -56,8 +57,8 @@ async function main() {
   const detailHtml = await detail.text();
   assert.equal(detail.status, 200);
   assert.match(detailHtml, /Automotive mechanics and industrial maintenance/);
-  assert.match(detailHtml, /100%/);
-  assert.match(detailHtml, /Tested|Testé/);
+  assert.doesNotMatch(detailHtml, /100%/);
+  assert.match(detailHtml, /Source · TikTok/);
 
   const postOptions = { headers: { Authorization: auth, Cookie: cookie, 'content-type': 'application/x-www-form-urlencoded' } };
   const note = await fetch(base + '/admin/' + id + '/notes', { ...postOptions, method: 'POST', body: new URLSearchParams({ _csrf: csrf, note: 'Integration note' }) });
@@ -76,7 +77,7 @@ async function main() {
   assert.equal(deleted.status, 200);
   const afterDelete = await fetch(base + '/admin', { headers: { Authorization: auth } });
   assert.equal((await afterDelete.text()).includes('Integration Applicant'), false);
-  console.log('integration-memory: application, admin score, test result, duplicate-email and delete behavior passed');
+  console.log('integration-memory: application, admin score, demo isolation, duplicate-email and delete behavior passed');
 }
 
 main().catch(error => {

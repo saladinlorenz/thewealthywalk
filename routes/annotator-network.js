@@ -42,7 +42,7 @@ function valuesFromRequest(req) {
   const values = Object.fromEntries(names.map(name => [name, stringValue(body[name])]));
   const languages = arrayValue(body.language).map((language, index) => ({
     language,
-    dialect: arrayValue(body.dialect)[index] || '',
+    dialect: stringValue([body.dialect].flat()[index]),
     native: arrayValue(body.native)[index] === 'yes',
     readLevel: arrayValue(body.readLevel)[index] || '',
     writtenLevel: arrayValue(body.writtenLevel)[index] || '',
@@ -84,6 +84,9 @@ function validateApplication(application) {
   const validGraduationYear = values.graduationYear === '' || (/^\d{4}$/.test(values.graduationYear) && Number(values.graduationYear) >= 1900 && Number(values.graduationYear) <= new Date().getFullYear() + 10);
   const validCv = !cv || (cv.size <= 5 * 1024 * 1024 && /\.(pdf|docx)$/i.test(cv.originalname));
   return required.every(field => values[field].length > 0) &&
+    ['yes', 'no'].includes(values.computer) && validOptionalText(values.whatsapp, 80) &&
+    validOptionalText(values.country, 100) && validOptionalText(values.city, 100) && validOptionalText(values.timezone, 100) &&
+    validOptionalText(values.internet, 300) && validOptionalText(values.slots, 500) &&
     values.name.length >= 2 && values.name.length <= 120 &&
     validEmail && values.adult === 'yes' && values.consent === 'yes' &&
     validLanguages && skills.length > 0 && primarySpecialties.has(values.primarySpecialty) && experienceLevels.has(values.experienceLevel) &&
@@ -96,21 +99,28 @@ function validateApplication(application) {
     validHours && validRate && validPortfolio(values.portfolio) && validCv && validPassword(values.password) && values.password === values.passwordConfirmation;
 }
 
-function render(req, res, { values = {}, languages = [], skills = [], tools = [], consent = false, status = 200, error, sent = false } = {}) {
+function render(req, res, { values = {}, languages = [], skills = [], tools = [], consent = false, status = 200, error, sent = false, mailFailed = false } = {}) {
+  res.set('Cache-Control', 'no-store');
   const meta = req.t.siteOrganization.joinMeta;
   return res.status(status).render('annotator-network', {
     meta: sent ? { ...meta, noindex: true } : meta,
     values, languages, skills, tools, consent, error, sent,
+    mailFailed,
+    fromTikTok: req.query.utm_source === 'tiktok',
     contactEmail,
     formEnabled: Boolean(mailer)
   });
 }
 
-router.get(route, (req, res) => render(req, res));
+router.get('/tiktok', (req, res) => res.redirect((req.locale === 'fr' ? '/fr' : '') + route + '?utm_source=tiktok'));
+router.get(route, (req, res) => render(req, res, databaseReady() ? {} : {
+  status: 503, error: req.t.annotatorNetwork.unavailable
+}));
 
 router.post(route, applicationRateLimit, multipartForm, async (req, res) => {
   const application = valuesFromRequest(req);
   application.locale = req.locale;
+  application.source = req.query.utm_source === 'tiktok' ? 'tiktok' : 'web';
   const { values, languages, skills, tools } = application;
   const form = { values, languages, skills, tools, consent: values.consent === 'yes' };
   const resumeType = application.cv ? detectResumeType(application.cv) : null;
@@ -120,12 +130,13 @@ router.post(route, applicationRateLimit, multipartForm, async (req, res) => {
   }
   if (!databaseReady()) return render(req, res, { ...form, status: 503, error: req.t.annotatorNetwork.unavailable });
 
+  let mailFailed = !emailEnabled;
   try {
     const saved = await saveApplication(application, resumeType);
     if (saved.duplicate) return render(req, res, { sent: true });
     if (emailEnabled && saved.verificationToken) {
       try {
-        const site = (process.env.SITE_URL || 'http://localhost:3000').replace(/\/+$/, '');
+        const site = (process.env.SITE_URL || 'https://thewealthywalk.com').replace(/\/+$/, '');
         const prefix = req.locale === 'fr' ? '/fr' : '';
         await mailer.sendMail({
           from: process.env.SMTP_USER,
@@ -137,6 +148,7 @@ router.post(route, applicationRateLimit, multipartForm, async (req, res) => {
             : 'To verify the email address used for your application, open this link (valid for 24 hours): ' + site + prefix + '/candidate/verify-email?token=' + encodeURIComponent(saved.verificationToken)
         });
       } catch (verificationError) {
+        mailFailed = true;
         console.error('Candidate verification email failed:', verificationError.code || 'unknown');
       }
     }
@@ -149,6 +161,7 @@ router.post(route, applicationRateLimit, multipartForm, async (req, res) => {
           subject: 'The Wealthy Walk | New annotator application',
           text: [
             'A new application is available in /admin.',
+            'Source: ' + application.source,
             'Name: ' + values.name,
             'Email: ' + values.email,
             'Country: ' + values.country,
@@ -166,7 +179,7 @@ router.post(route, applicationRateLimit, multipartForm, async (req, res) => {
     console.error('Annotator application persistence failed:', error.message);
     return render(req, res, { ...form, status: 503, error: req.t.annotatorNetwork.unavailable });
   }
-  return render(req, res, { sent: true });
+  return render(req, res, { sent: true, mailFailed });
 });
 
 module.exports = router;

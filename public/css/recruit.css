@@ -1,0 +1,26 @@
+.recruit-intro {padding-top:clamp(22px,4vw,54px);max-width:1050px}
+.recruit-intro span,.recruit .form-progress-label {color:#126457;font-size:.8rem;letter-spacing:.08em;font-weight:750}
+.recruit-intro h1 {font-size:clamp(1.85rem,4vw,3.3rem);line-height:1.08;letter-spacing:-.045em;margin:12px 0 16px}
+.recruit-intro p {max-width:72ch;margin:8px 0;line-height:1.5}
+.recruit.contact-layout {padding-block:24px 60px;max-width:1050px;align-items:start}
+.recruit .contact-form,.recruit fieldset,.recruit .form-group,.recruit .language-row {min-width:0;min-inline-size:0}
+.recruit form,.recruit input,.recruit select,.recruit textarea,.recruit .form-error {scroll-margin-top:100px}
+.recruit [hidden] {display:none!important}
+.recruit [data-review],.recruit summary {background:#edf6f3;padding:14px;border-radius:12px;color:#144c43;overflow-wrap:anywhere;margin-bottom:18px}
+.recruit summary {cursor:pointer;font-weight:650}
+.recruit [data-feedback] {color:#972c19;font-weight:650}
+.recruit progress {accent-color:#126457;width:100%}
+.recruit .skill-group label {display:flex;gap:10px;align-items:center;min-height:44px}
+.recruit input[type=checkbox] {width:20px;height:20px;flex:none}
+.recruit button {min-height:46px;white-space:normal}
+.recruit button:disabled {opacity:.65}
+@media(max-width:760px){
+ .recruit.contact-layout {display:block;padding-top:12px}
+ .recruit .contact-form {padding:16px;margin-bottom:24px}
+ .recruit .form-step-list {display:none}
+ .recruit .language-row {display:block}
+ .recruit input,.recruit select,.recruit textarea {max-width:100%;font-size:16px}
+ .recruit .form-actions {display:flex;flex-wrap:wrap;gap:10px}
+ .recruit .form-actions button {flex:1 1 auto;padding-inline:15px}
+ .recruit-intro p {font-size:.95rem}
+}

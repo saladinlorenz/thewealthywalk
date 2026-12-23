@@ -5,6 +5,8 @@ const { candidateRateLimit } = require('../lib/candidate-rate-limit');
 const { issueCandidateSession, clearCandidateSession, requireCandidate } = require('../lib/candidate-session');
 
 const router = express.Router();
+const practice = require('../lib/practice');
+const { savePractice, renewVerification } = require('../lib/application-store');
 const emailEnabled = Boolean(mailer) && process.env.DISABLE_OUTBOUND_EMAIL !== '1';
 
 function passwordIsStrong(password) {
@@ -12,11 +14,12 @@ function passwordIsStrong(password) {
 }
 
 function baseUrl(req, path) {
-  const site = (process.env.SITE_URL || 'http://localhost:3000').replace(/\/+$/, '');
+  const site = (process.env.SITE_URL || 'https://thewealthywalk.com').replace(/\/+$/, '');
   return site + (req.locale === 'fr' ? '/fr' : '') + path;
 }
 
 function renderPage(req, res, view, data = {}) {
+  res.set('Cache-Control', 'no-store');
   return res.render(view, { meta: { ...req.t.siteOrganization.joinMeta, noindex: true }, ...data });
 }
 
@@ -95,13 +98,42 @@ router.post('/candidate/reset-password', candidateRateLimit, express.urlencoded(
   } catch (error) { return next(error); }
 });
 
+router.post('/candidate/resend', candidateRateLimit, express.urlencoded({ extended: false }), async (req, res, next) => {
+  try {
+    const email = typeof req.body.email === 'string' ? req.body.email.trim().toLowerCase() : '';
+    if (!databaseReady() || !emailEnabled) return renderPage(req, res, 'candidate-message', { message: req.t.candidateAuth.unavailable });
+    if (/^[^\s@<>]+@[^\s@<>]+\.[^\s@<>]+$/.test(email)) {
+      const token = await renewVerification(email);
+      if (token) await sendVerification(req, email, token);
+    }
+    return renderPage(req, res, 'candidate-message', { loginLink: true, message: req.locale === 'fr' ? 'Si votre adresse reste à confirmer, consultez votre boîte de réception et vos indésirables.' : 'If your address still needs verification, check your inbox and spam folder.' });
+  } catch (error) { return next(error); }
+});
+
+router.get('/candidate/sound/:index', requireCandidate, (req, res) => {
+  if (!/^[012]$/.test(req.params.index)) return res.sendStatus(404);
+  return res.type('audio/wav').send(practice.clip(Number(req.params.index)));
+});
+
+router.post('/candidate/practice/:mode', requireCandidate, express.urlencoded({ extended: false }), async (req, res, next) => {
+  try {
+    const mode = req.params.mode;
+    const correct = practice.grade(mode, req.body || {});
+    if (correct === null) return res.sendStatus(400);
+    const account = databaseReady() && await getApplicantAccountById(req.candidateAccountId);
+    if (!account || !account.verifiedAt) return res.redirect(res.locals.urlFor('/candidate-login'));
+    if (!await savePractice(account.applicantId, mode, correct)) return res.sendStatus(503);
+    return res.redirect(303, res.locals.urlFor('/candidate-account?practice=' + mode + '#' + mode));
+  } catch (error) { return next(error); }
+});
+
 router.get('/candidate-account', requireCandidate, async (req, res, next) => {
   try {
     if (!databaseReady()) return renderPage(req, res, 'candidate-message', { message: req.t.candidateAuth.unavailable });
     const account = await getApplicantAccountById(req.candidateAccountId);
     const bundle = account ? await getApplicantBundle(account.applicantId) : null;
     if (!account || !bundle) { clearCandidateSession(res); return res.redirect(res.locals.urlFor('/candidate-login')); }
-    return renderPage(req, res, 'candidate-account', { account, applicant: bundle.applicant });
+    return renderPage(req, res, 'candidate-account', { account, applicant: bundle.applicant, active: req.query.practice });
   } catch (error) { return next(error); }
 });
 

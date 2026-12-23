@@ -1,85 +1,137 @@
 (function () {
   const form = document.querySelector('[data-annotator-form]');
-  if (!form) return;
-  const steps = Array.from(form.querySelectorAll('[data-step]'));
-  const progress = form.querySelector('[data-progress]');
-  const languageList = form.querySelector('[data-language-list]');
-  const languageTemplate = form.querySelector('[data-language-template]');
-  let current = 0;
-
-  function showStep(index) {
-    current = index;
-    steps.forEach((step, i) => {
-      step.hidden = i !== current;
-      step.classList.toggle('is-active', i === current);
-    });
-    form.querySelectorAll('[data-step-number]').forEach((item, i) => item.setAttribute('aria-current', i === current ? 'step' : 'false'));
-    progress.value = current + 1;
-    progress.max = steps.length;
-    const label = form.querySelector('[data-progress-label]');
-    if (label) label.textContent = (current + 1) + ' / ' + steps.length;
+  const key = 'ww-recruit-session-v1';
+  if (!form) {
+    if (document.querySelector('[data-received]')) {
+      try { sessionStorage.removeItem(key); } catch {}
+    }
+    return;
   }
-
-  function validateStep() {
-    const fields = steps[current].querySelectorAll('input, select, textarea');
-    for (const field of fields) {
-      if (!field.checkValidity()) {
-        field.reportValidity();
+  const fr = document.documentElement.lang === 'fr';
+  const steps = [...form.querySelectorAll('[data-step]')];
+  const list = form.querySelector('[data-language-list]');
+  const feedback = form.querySelector('[data-feedback]');
+  const fields = form.elements;
+  const add = () => list.append(form.querySelector('template').content.cloneNode(true));
+  const submit = form.querySelector('[type=submit]');
+  const original = submit.textContent;
+  let current = 0;
+  let busy = false;
+  function show(index, scroll = true) {
+    current = index;
+    feedback.hidden = true;
+    steps.forEach((step, i) => {
+      step.hidden = i !== index;
+      step.classList.toggle('is-active', i === index);
+    });
+    form.querySelectorAll('[data-step-number]').forEach((el,i) => el.setAttribute('aria-current', i === index ? 'step' : 'false'));
+    form.querySelector('progress').value = index + 1;
+    form.querySelector('[data-progress-label]').textContent = (fr ? 'Étape ' : 'Step ') + (index + 1) + ' / ' + steps.length;
+    if (index === 5) {
+      form.querySelector('[data-review]').textContent = [fields.namedItem('name').value,fields.email.value,fields.country.value,
+        ...new FormData(form).getAll('language'),fields.primarySpecialty.selectedOptions[0]?.textContent,fields.hours.value + (fr ? ' h / semaine' : ' h / week')].join(' · ');
+    }
+    if (scroll) {
+      const legend = steps[index].querySelector('legend');
+      legend.tabIndex = -1;
+      legend.focus({preventScroll:true});
+      form.scrollIntoView({block:'start'});
+    }
+  }
+  function validate(i) {
+    for (const el of steps[i].querySelectorAll('input,select,textarea')) {
+      let msg = '';
+      const value = el.value.trim();
+      if (el.required && !value) msg = fr ? 'Remplissez ce champ.' : 'Complete this field.';
+      if (['name','language'].includes(el.name) && value.length < 2) msg = fr ? 'Entrez au moins deux caractères.' : 'Enter at least two characters.';
+      if (el.name === 'adult' && value === 'no') msg = fr ? 'Vous devez avoir au moins 18 ans.' : 'You must be at least 18.';
+      if (el.name === 'skill' && !form.querySelector('[name=skill]:checked')) msg = fr ? 'Cochez au moins une tâche.' : 'Select at least one task.';
+      if (el.name === 'cv' && el.files.length) {
+        if (el.files[0].size > 5242880) msg = form.dataset.fileTooLarge;
+        else if (!/\.(pdf|docx)$/i.test(value)) msg = fr ? 'Joignez un PDF ou DOCX.' : 'Attach a PDF or DOCX.';
+      }
+      if (el.name === 'password' && (value !== el.value || value.length < 12 || !/[a-z]/.test(value) || !/[A-Z]/.test(value) || !/\d/.test(value) || !/[^a-z0-9]/i.test(value))) msg = document.querySelector('#candidate-password-rules').textContent;
+      if (el.name === 'passwordConfirmation' && el.value !== fields.password.value) msg = fr ? 'Les mots de passe diffèrent.' : 'Passwords do not match.';
+      el.setCustomValidity(msg);
+      if (!el.checkValidity()) {
+        if (current !== i) show(i);
+        if (el.closest('details')) el.closest('details').open = true;
+        feedback.textContent = msg || el.validationMessage;
+        feedback.hidden = false;
+        el.focus();
+        el.reportValidity();
         return false;
       }
     }
-    if (current === 1 && !languageList.querySelector('[name="language"]')) {
-      languageList.querySelector('input')?.reportValidity();
-      return false;
-    }
-    if (current === 2 && !steps[current].querySelector('input[name="skill"]:checked')) {
-      steps[current].querySelector('input[name="skill"]')?.focus();
-      return false;
-    }
     return true;
   }
-
-  form.addEventListener('click', event => {
-    const next = event.target.closest('[data-next]');
-    const back = event.target.closest('[data-back]');
-    if (next) {
-      event.preventDefault();
-      if (validateStep() && current < steps.length - 1) showStep(current + 1);
-    }
-    if (back) {
-      event.preventDefault();
-      if (current > 0) showStep(current - 1);
-    }
-    const addLanguage = event.target.closest('[data-add-language]');
-    if (addLanguage) {
-      event.preventDefault();
-      const fragment = languageTemplate.content.cloneNode(true);
-      languageList.appendChild(fragment);
-    }
-    const removeLanguage = event.target.closest('[data-remove-language]');
-    if (removeLanguage) {
-      event.preventDefault();
-      const rows = languageList.querySelectorAll('.language-row');
-      if (rows.length > 1) removeLanguage.closest('.language-row').remove();
-    }
+  // Keep only non-secret fields in this tab, never passwords, attachments or consent.
+  const draftFields = () => [...form.querySelectorAll('fieldset:not(:last-of-type) input,fieldset:not(:last-of-type) select,fieldset:not(:last-of-type) textarea')]
+    .filter(el => !['file','password','hidden'].includes(el.type) && !el.name.includes('onsent'));
+  function save() {
+    try {
+      sessionStorage.setItem(key, JSON.stringify({time:Date.now(),current, rows:list.children.length,
+        entries:draftFields().map(el => [el.name,el.type === 'checkbox' ? el.checked : el.value])}));
+    } catch {}
+  }
+  let start = 0;
+  const error = document.querySelector('.form-error');
+  try {
+    const draft = JSON.parse(sessionStorage.getItem(key));
+    if (draft && Date.now()-draft.time < 3600000 && draft.rows <= 20) {
+      if (!error || !fields.email.value) {
+        while (list.children.length < draft.rows) add();
+        draftFields().forEach((el,i) => {
+          const entry = draft.entries[i];
+          if (entry?.[0] === el.name) {
+            if (el.type === 'checkbox') el.checked = entry[1];
+            else el.value = entry[1];
+          }
+        });
+      }
+      start = draft.current;
+    } else sessionStorage.removeItem(key);
+  } catch {}
+  if (!fields.timezone.value) fields.timezone.value = Intl.DateTimeFormat().resolvedOptions().timeZone || '';
+  function languages() {
+    list.querySelectorAll('[data-remove-language]').forEach(b => b.hidden = list.children.length === 1);
+    form.querySelector('[data-add-language]').disabled = list.children.length >= 20;
+  }
+  languages();
+  show(start,false);
+  form.addEventListener('input', e => {
+    e.target.setCustomValidity?.('');
+    feedback.hidden = true;
+    save();
   });
-
-  form.addEventListener('submit', event => {
-    if (!validateStep()) event.preventDefault();
-    const file = form.querySelector('input[type="file"]')?.files[0];
-    if (file && file.size > 5 * 1024 * 1024) {
-      event.preventDefault();
-      file.setCustomValidity(form.dataset.fileTooLarge || 'File too large');
-      file.reportValidity();
+  form.addEventListener('click', e => {
+    const btn = e.target.closest('button');
+    if (!btn || busy) return;
+    if (btn.hasAttribute('data-next') && validate(current)) show(current+1);
+    if (btn.hasAttribute('data-back')) show(current-1);
+    if (btn.hasAttribute('data-add-language')) {
+      add();
+      list.lastElementChild.querySelector('input').focus();
     }
+    if (btn.hasAttribute('data-remove-language') && list.children.length > 1) btn.closest('.language-row').remove();
+    languages();
+    save();
   });
-
-  form.addEventListener('change', event => {
-    if (event.target.name === 'skill') {
-      const required = form.querySelector('[name="skillsRequired"]');
-      if (required) required.value = form.querySelectorAll('input[name="skill"]:checked').length ? 'selected' : '';
+  form.addEventListener('submit', e => {
+    if (busy || current !== steps.length-1) {
+      e.preventDefault();
+      if (!busy && validate(current)) { show(current+1); save(); }
+      return;
     }
+    for (let i=0; i<steps.length; i++) if (!validate(i)) { e.preventDefault(); return; }
+    save();
+    busy = true;
+    submit.disabled = true;
+    submit.textContent = fr ? 'Envoi en cours…' : 'Sending…';
   });
-
-  showStep(0);
+  window.addEventListener('pageshow', () => {
+    busy = false;
+    submit.disabled = false;
+    submit.textContent = original;
+  });
 }());

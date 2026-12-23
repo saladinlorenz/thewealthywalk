@@ -23,3 +23,8 @@ test('test result contributes up to 40 points', () => {
   assert.equal(score.components.test, 40);
   assert.equal(score.total, 45);
 });
+
+test('adding a secondary language never lowers the primary language score', () => {
+  const languages = ['C2','A1'].map(level => ({readLevel:level,writtenLevel:level,spokenLevel:level}));
+  assert.equal(scoreApplication({languages}).components.languages,20);
+});

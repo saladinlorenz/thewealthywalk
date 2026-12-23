@@ -15,7 +15,6 @@
   <% } %>
   <form method="post" action="<%= urlFor('/annotator-test') %>" class="service-card annotation-test-form">
     <input type="hidden" name="specialty" value="<%= specialty %>">
-    <% if (applicantId) { %><input type="hidden" name="applicant" value="<%= applicantId %>"><% } %>
     <% questions.forEach(function(question, index) { %>
       <fieldset>
         <legend><%= index + 1 %>. <%= question.prompt %></legend>
