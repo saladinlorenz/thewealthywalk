@@ -1,4 +1,9 @@
 require('dotenv').config();
+// Hostinger rotates the application folder on each build. Keep data and settings outside it.
+const recruitmentConfig = require('path').join(require('os').homedir(), 'domains', 'thewealthywalk.com', '.recruitment', 'settings.env');
+if (process.env.NODE_ENV === 'production' && require('fs').existsSync(recruitmentConfig)) {
+  require('dotenv').config({ path: recruitmentConfig, quiet: true });
+}
 const express = require('express');
 const mongoose = require('mongoose');
 const helmet = require('helmet');
@@ -22,14 +27,17 @@ if (MONGODB_URI) {
   mongoose.connect(MONGODB_URI, { serverSelectionTimeoutMS: 5000 })
     .then(() => console.log('📊 Database connected'))
     .catch(err => console.warn('⚠️ DB error (continuing without DB):', err.message));
+} else if (process.env.RECRUITMENT_DB) {
+  console.log('Private recruitment database configured');
 } else {
-  console.log('ℹ️ No MONGODB_URI set — running without database');
+  console.log('No database configured');
 }
 
 // 🔒 Security & Middleware
 app.use(helmet({ contentSecurityPolicy: false }));
 app.use(cors());
 app.use(cookieParser());
+morgan.token('url', req => req.originalUrl.split('?')[0]);
 app.use(morgan('dev'));
 
 // Resolve the real client IP when running behind a local reverse proxy
