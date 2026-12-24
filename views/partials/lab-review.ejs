@@ -1,0 +1,16 @@
+<% const tr=(a,b)=>locale==='fr'?a:b, ref=labReferences; %>
+<section class="vl-review">
+<h3><%= tr('Examen de vision','Vision exam') %> · <%= ({approved:tr('Validé','Approved'),pending:tr('À corriger','Pending'),retry:tr('À refaire','Retry')})[exam.status] %></h3>
+<p><%= tr('Contour','Outline') %> · <%= exam.scores.polygon %> %</p>
+<svg viewBox="0 0 600 400"><polygon fill="#f89339" points="<%= ref.exam.map(p=>p.join(',')).join(' ') %>"/><polygon class="vl-line" points="<%= exam.work.polygon.map(p=>p.join(',')).join(' ') %>"/></svg>
+<p><%= tr('Masque · orange = oubli, violet = débordement','Mask · orange = missed, purple = spill') %> · <%= exam.scores.mask %> %</p>
+<div class="vl-mask"><% [...ref.examMask.join('')].forEach((v,i)=>{ %><span class="<%= exam.work.mask.includes(i)?(v==='#'?'marked':'extra'):(v==='#'?'orange':'') %>"></span><% }) %></div>
+<p><%= tr('Suivi · réponse / cible','Tracking · answer / target') %> · <%= exam.scores.tracking %> %</p>
+<% exam.work.tracking.forEach((p,i)=>{ %><div>#<%= i*30 %> · (<%= p.join(', ') %>) / (<%= ref.examTracking[i].join(', ') %>)</div><% }) %>
+<% if(exam.status==='pending'){ %>
+<form method="post" action="<%= urlFor('/admin/'+detail.applicant._id+'/vision-review') %>">
+<input type="hidden" name="_csrf" value="<%= adminCsrf %>"><input type="hidden" name="attempt" value="<%= exam.attempt %>">
+<label><%= tr('Commentaire visible par le candidat','Feedback visible to candidate') %><textarea name="note" maxlength="600" required></textarea></label>
+<button class="btn btn-small" name="decision" value="retry"><%= tr('Demander un nouvel essai','Request retry') %></button>
+<button class="btn btn-small" name="decision" value="approved"><%= tr('Valider','Approve') %></button></form>
+<% }else{ %><p><%= exam.note %></p><% } %></section>

@@ -10,6 +10,7 @@ async function check() {
     const saved = await store.saveApplication({values:{name:'Probe',email,password:'ExampleOnly!12', hours:'10',country:'Test',experienceLevel:'beginner',primarySpecialty:'image'}, languages:[],skills:['image_boxes'],locale:'fr',
       cv:{originalname:'sample.pdf',size:5,buffer:Buffer.from('%PDF-')}},{extension:'pdf',mimeType:'application/pdf'});
     assert.ok(await store.verifyApplicantEmail(saved.verificationToken));
+    assert.ok(await store.labUpdate(saved.applicant._id,{kind:'submit',id:'polygon',result:{score:91}}));
     assert.ok(await store.saveLesson(saved.applicant._id,'boxes',3));
     assert.ok(await store.saveLesson(saved.applicant._id,'boxes',1));
     assert.ok(await store.savePractice(saved.applicant._id,'image',2));
@@ -17,6 +18,7 @@ async function check() {
     const account = await store.authenticateApplicant(email,'ExampleOnly!12');
     const bundle = await store.getApplicantBundle(account.applicantId);
     assert.equal(bundle.applicant.practice.image.correct,2);
+    assert.equal(bundle.applicant.labs.polygon.best,91);
     assert.equal(bundle.applicant.academy.boxes.best,3);
     assert.equal(bundle.applicant.academy.boxes.attempts,2);
     assert.equal(bundle.account.passwordHash,undefined);

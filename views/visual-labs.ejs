@@ -1,0 +1,69 @@
+<%- include('partials/header') %>
+<% const link=k=>urlFor('/academy/labs'+(k?'/'+k:'')), item=content[id], done=k=>state[k]?.best>=threshold(k), count=labs.slice(0,5).filter(done).length, report=state.exam;
+const status={pending:L('En correction','Under review'),approved:L('Validé par l’équipe','Approved by the team'),retry:L('À refaire','Retry requested')};
+const next=labs.find(k=>k!=='exam'&&!done(k)&&k!==id)||'exam'; %>
+<div class="academy"><section class="container vl">
+<a href="<%= id?link():urlFor('/academy') %>">← <%= id?L('Tous les ateliers','All workshops'):L('Retour à l’Académie','Back to Academy') %></a>
+<header class="vl-head">
+<div><p class="ac-kicker">THE WEALTHY WALK · <%= L('VISION PAR ORDINATEUR','COMPUTER VISION') %></p>
+<h1><%= meta.title %></h1>
+<p><%= item?.intro||L('Entraînez-vous à annoter des images et des vidéos. Validez les cinq ateliers pour accéder à l’examen pratique.','Practice image and video annotation. Pass all five workshops to unlock the practical exam.') %></p>
+<% if(!learner){ %><p><a href="<%= academyLogin %>"><%= L('Se connecter','Sign in') %></a> <%= L('pour enregistrer vos résultats. Les essais en visite libre ne sont pas conservés.','to save your results. Guest attempts are not saved.') %></p>
+<% }else{ %><progress max="5" value="<%= count %>" aria-label="<%= L('Ateliers validés','Workshops passed') %>"></progress> <strong><%= count %>/5 <%= L('validés','passed') %></strong><% } %></div>
+<% if(!id){ %><video muted playsinline preload="metadata" aria-hidden="true" src="/flight-a.mp4#t=0.1"></video><% } %>
+</header>
+<% if(!id){ %>
+<div class="vl-grid">
+<% labs.forEach((k,i)=>{ %><a class="vl-card" href="<%= link(k) %>">
+<span class="ac-kicker">0<%= i+1 %> · <%= k==='exam'?(status[report?.status]||(eligible?L('Disponible','Available'):L('Après les 5 ateliers','After 5 workshops'))):done(k)?L('Validé','Passed')+' ✓':L('Objectif ','Target ')+threshold(k)+' %' %></span>
+<h2><%= content[k].title %></h2><p><%= content[k].intro %></p>
+<strong><%= state[k]?.best!=null?L('Meilleur score ','Best score ')+state[k].best+' %':L('Découvrir','Explore') %> →</strong></a><% }) %>
+</div>
+<% }else{ %>
+<% if(exam && report){ %><section class="vl-panel"><h2><%= status[report.status] %></h2>
+<% Object.entries(report.scores).forEach(([k,v])=>{ %><p><%= content[k].title %> · <%= v %> %</p><% }) %>
+<% if(report.note){ %><p><strong><%= L('Retour de l’équipe','Reviewer feedback') %></strong><br><%= report.note %></p><% } %></section><% } %>
+<% if(exam && !eligible){ %><p class="vl-panel"><%= L('Connectez-vous et validez les cinq ateliers pour ouvrir les trois épreuves.','Sign in and pass all five workshops to open the three tasks.') %> <a href="<%= link() %>"><%= L('Voir les ateliers','View workshops') %></a></p><% } %>
+<% if(!exam||allowed){ %>
+<% if(exam){ %><p><%= item.tip %></p><% } %>
+<% if(error||result){ %><div class="vl-panel" id="result" role="status">
+<% if(error){ %><%= error %><% }else{ const passed=result.score>=threshold(id); %>
+<h2><%= result.score %> % · <%= passed?L('Objectif atteint','Target reached'):L('Encore un essai','Try again') %></h2>
+<% if(item.questions){item.questions.forEach((q,i)=>{ %><p><%= result.work.correct[i]?'✓':'✗' %> <%= q[4] %></p><% })}else if(id==='tracking'){ %>
+<p><%= L('Écart au centre de la cible par image','Distance from target center per frame') %></p>
+<% result.work.tracking.forEach(([x,y],i)=>{const [a,b]=references.tracking[i],d=Math.round(Math.hypot(x-a,y-b)); %>
+<div><%= d<=20?'✓':'✗' %> <%= L('Image','Frame') %> <%= i*30 %> · <%= d %> px</div><% }) %>
+<% }else if(id==='mask'){const ref=references.mask.join(''),hits=result.work.mask.filter(n=>ref[n]==='#').length; %>
+<p><%= L('Cases oubliées','Missed cells') %> · <%= ref.split('#').length-1-hits %> / <%= L('Cases en trop','Extra cells') %> · <%= result.work.mask.length-hits %></p>
+<% }else{ %><p><%= L('Le score mesure la surface commune aux deux formes par rapport à leur surface totale, sans compter deux fois le chevauchement. Vérifiez les angles rentrants de la flèche.','The score compares shared area with the total area covered by either shape. Check the inner corners of the arrow.') %></p><% } %>
+<% if(passed){const dest=learner?next:labs[labs.indexOf(id)+1]; %><a href="<%= link(dest) %>"><%= content[dest].title %> →</a><% } %><% } %></div><% } %>
+<form method="post" action="<%= link(id) %>#result" data-lab>
+<% if(item.questions){ %><section class="vl-panel"><ol><% item.steps.forEach(s=>{ %><li><%= s %></li><% }) %></ol><a href="<%= item.url %>" target="_blank" rel="noopener noreferrer"><%= L('Documentation officielle','Official documentation') %> ↗</a></section>
+<p><%= L('Quiz de compréhension · Les trois réponses doivent être justes.','Knowledge check · Get all three answers right.') %></p>
+<% item.questions.forEach((q,i)=>{ %><fieldset class="vl-panel"><legend><%= i+1 %>. <%= q[0] %></legend>
+<% q.slice(1,4).forEach((option,j)=>{ %><label class="vl-option"><input type="radio" required name="q<%= i %>" value="<%= j %>" <%= result?.work.choices[i]===String(j)?'checked':'' %>><%= option %></label><% }) %></fieldset><% }) %>
+<% }else{ %>
+<noscript><%= L('Activez JavaScript pour annoter.','Enable JavaScript to annotate.') %></noscript>
+<% (exam?labs.slice(0,3):[id]).forEach(k=>{ %>
+<section class="vl-panel" data-task="<%= k %>">
+<% if(exam){ %><h2><%= content[k].title %></h2><% } %><p><%= content[k].tip %></p>
+<input type="hidden" name="<%= k %>" value="<%= draft[k]||JSON.stringify(result?.work[k]||[]) %>">
+<% if(k==='mask'){ %><div class="vl-mask">
+<% [...(exam?references.examMask:references.mask).join('')].forEach((v,i)=>{ %><button type="button" aria-pressed="false" class="<%= v==='#'?'orange':'' %>" aria-label="<%= String.fromCharCode(65+Math.floor(i/12))+(i%12+1)+' '+(v==='#'?'orange':L('fond','background')) %>"></button><% }) %></div>
+<% }else{ %><div class="vl-board">
+<% if(k==='tracking'){ %><video muted playsinline preload="auto" src="/flight-<%= exam?'b':'a' %>.mp4"></video><% } %>
+<svg viewBox="0 0 600 400" aria-label="<%= content[k].title %>">
+<% if(k==='polygon'){ %><polygon fill="#f89339" points="<%= (exam?references.exam:references.polygon).map(p=>p.join(',')).join(' ') %>"/><polygon class="vl-line"/><% } %><g></g></svg></div>
+<% if(k==='tracking'){ %><div class="vl-tools"><button type="button" data-play>▶ <%= L('Lire','Play') %></button><% [0,30,60].forEach((n,i)=>{ %><button type="button" data-frame="<%= i %>"><%= L('Image','Frame') %> <%= n %></button><% }) %></div><% } %>
+<details><summary><%= L('Saisir les coordonnées au clavier','Enter coordinates with keyboard') %></summary><div class="vl-tools">
+<label>X <input type="number" min="0" max="600"></label><label>Y <input type="number" min="0" max="400"></label><button type="button" data-add><%= L('Placer','Place') %></button></div></details>
+<% } %>
+<div class="vl-tools"><output aria-live="polite"></output>
+<% if(k==='polygon'){ %><button type="button" data-undo><%= L('Annuler le dernier point','Undo last point') %></button><% } %>
+<button type="button" data-clear><%= L('Effacer','Clear') %></button></div></section><% }) %><% } %>
+<p role="alert" data-warning></p>
+<button class="btn" type="submit"><%= exam?L('Envoyer à l’équipe pour correction','Submit for review'):L('Vérifier ma réponse','Check my answer') %></button>
+</form><% } %><% } %>
+</section></div>
+<script src="/js/visual-labs.js" defer></script>
+<%- include('partials/footer') %>

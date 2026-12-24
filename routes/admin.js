@@ -78,7 +78,7 @@ router.get('/admin', async (req, res, next) => {
     const { bundles, filters } = await loadList(req);
     let detail = null;
     if (req.query.id && mongoose.isValidObjectId(req.query.id)) detail = await getApplicantBundle(req.query.id);
-    return res.render('admin', { meta: { ...req.t.admin, noindex: true }, error: null, bundles, filters, detail, saved: req.query.saved === '1' });
+    return res.render('admin', { meta: { ...req.t.admin, noindex: true }, error: null, labReferences:require("../lib/visual-labs").references, bundles, filters, detail, saved: req.query.saved === '1' });
   } catch (error) { return next(error); }
 });
 
@@ -113,6 +113,15 @@ router.post('/admin/:id/status', express.urlencoded({ extended: false }), async 
   } catch (error) { next(error); }
 });
 
+router.post('/admin/:id/vision-review',express.urlencoded({extended:false}),async(req,res,next)=>{
+  try {
+    const {decision,attempt,note}=req.body;
+    if(!mongoose.isValidObjectId(req.params.id) || !['approved','retry'].includes(decision) || typeof attempt!=='string' || typeof note!=='string' || !note.trim() || note.length>600) return res.sendStatus(400);
+    const ok=await require('../lib/application-store').labUpdate(req.params.id,{kind:'review',attempt,decision,note:note.trim(),author:req.adminUser});
+    if(!ok) return res.sendStatus(409);
+    res.redirect(303,res.locals.urlFor('/admin?id='+req.params.id+'&saved=1'));
+  } catch(e){next(e);}
+});
 router.post('/admin/:id/notes', express.urlencoded({ extended: false }), async (req, res, next) => {
   try {
     if (!mongoose.isValidObjectId(req.params.id)) return res.status(404).send('Not found');

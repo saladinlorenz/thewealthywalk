@@ -58,6 +58,7 @@ router.get('/candidate/verify-email', async (req, res, next) => {
 });
 
 function courseReturn(value) {
+  if (value==='labs') return '/academy/labs';
   if (value==='start') return '/academy';
   if (require('../lib/academy').ids.includes(value)) return '/academy/'+value;
   return '';

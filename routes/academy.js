@@ -4,6 +4,7 @@ const store = require('../lib/application-store');
 const { progress,grade } = require('../lib/academy');
 const curriculum = require('../locales/academy');
 const router = express.Router();
+router.use(require('./visual-labs'));
 
 async function academy(req,res,next) {
   try {

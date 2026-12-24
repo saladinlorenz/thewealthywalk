@@ -133,6 +133,7 @@
   <% if (pagePath === '/join-annotator-network') { %><link rel="stylesheet" href="/css/recruit.css"><% } %>
   <link rel="stylesheet" href="/css/interface.css?v=2">
   <link rel="stylesheet" href="/css/academy.css?v=1">
+  <% if(pagePath.startsWith('/academy/labs')||pagePath.startsWith('/admin')){ %><link rel="stylesheet" href="/css/visual-labs.css"><% } %>
 </head>
 <body class="<%= pagePath.startsWith('/candidate') || pagePath.startsWith('/academy') || ['/for-annotators','/join-annotator-network','/annotator-test'].includes(pagePath) ? 'candidate-view' : 'agency-view' %>">
   <a class="skip-link" href="#main-content"><%= t.studio.skip %></a>
