@@ -6,12 +6,12 @@
 .vl progress{accent-color:#246742;vertical-align:middle;margin-right:10px}
 .vl-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
 .vl-panel,.vl .vl-card{display:block;min-width:0;padding:clamp(16px,3vw,32px);border:1px solid #cedcd2;border-radius:20px;background:white;color:#153e33}
-.vl .vl-card{display:flex;flex-direction:column;text-decoration:none;font-weight:400}
+.academy .vl a.vl-card{display:flex;flex-direction:column;text-decoration:none;font-weight:400}
 .vl-card:hover{border-color:#24714e;box-shadow:0 6px 18px #123c2912}
 .vl .vl-card:last-child{background:#e9f5ce}
 .vl .vl-card h2,.vl-panel h2{font-size:1.6rem;margin:0}
 .vl-card p,.vl-panel p{margin:14px 0}
-.vl-card strong{margin-top:auto}
+.vl-card strong{margin-top:auto;text-decoration:underline;text-underline-offset:4px}
 .vl-panel,.vl form{max-width:810px;margin:24px 0;scroll-margin-top:112px}
 .vl-panel li{list-style:decimal;margin:0 0 14px 20px;line-height:1.6}
 .vl-panel legend{font-weight:700;padding:0 8px}
