@@ -16,6 +16,18 @@ function answers(lesson) {
   return body;
 }
 
+test('guided examples and practice cases match across languages',()=>{
+  for(const fr of [true,false]){
+    const guide=require('../locales/guide')(fr);
+    assert.deepEqual(Object.keys(guide),ids.slice(0,-1));
+    assert.equal(Object.values(guide).flatMap(g=>g.drills).length,20);
+    for(const g of Object.values(guide)){
+      assert.equal(g.steps.length,3);
+      for(const d of g.drills)assert.ok(d.options[d.key]&&d.why);
+    }
+  }
+});
+
 test('both curricula have the same milestones and validate expected answers',()=>{
   for(const lang of ['fr','en']) {
     const lessons=curriculum(lang);
@@ -34,7 +46,7 @@ test('both curricula have the same milestones and validate expected answers',()=
   }
 });
 
-test('guest practice, personalized saved progress and gated completion record',async t=>{
+test('guest preview, personalized saved progress and gated completion record',async t=>{
   const app=express();
   app.set('view engine','ejs');
   app.use(require('cookie-parser')());
@@ -57,9 +69,9 @@ test('guest practice, personalized saved progress and gated completion record',a
   }
   assert.equal((await send('/academy/certificate')).status,302);
   assert.equal((await send('/academy/unknown')).status,404);
-  assert.equal((await send('/academy/audio',{})).status,400);
+  assert.equal((await send('/academy/audio',{})).status,303);
   const guest=await send('/fr/academy/basics',answers(course[0]));
-  assert.match(await guest.text(),/Mode découverte/);
+  assert.equal(guest.headers.get('location'),'/fr/join-annotator-network?course=basics');
   const register=async email=>{
     const password='IsolatedExample!54';
     const saved=await store.saveApplication({values:{email,name:'Test Learner',primarySpecialty:'text',password,hours:'10',experienceLevel:'beginner'},languages:[],skills:[],locale:'fr'});

@@ -17,7 +17,9 @@ async function workshop(req,res,next){
     let state=learner?.labs || {}, result=null,error='';
     const exam=id==='exam';
     const allowed=()=>learner && eligible(state) && !['approved','pending'].includes(state.exam?.status);
+    res.locals.academyJoin=res.locals.urlFor('/join-annotator-network?course=labs');
     if(req.method==='POST'){
+      if(!learner && id!=='polygon')return res.redirect(303,res.locals.academyJoin);
       if(req.get('Sec-Fetch-Site')==='cross-site')return res.sendStatus(403);
       if(exam && !allowed())return res.redirect(303,res.locals.urlFor('/academy/labs'));
       result=gradeLab(id,req.body||{});

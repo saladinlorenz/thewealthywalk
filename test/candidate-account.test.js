@@ -2,6 +2,7 @@ const test = require('node:test');
 const assert = require('node:assert/strict');
 
 process.env.DEV_MEMORY_DB = '1';
+process.env.DISABLE_OUTBOUND_EMAIL = '1';
 const { saveApplication, verifyApplicantEmail, requestPasswordReset, resetApplicantPassword, authenticateApplicant, deleteApplicant } = require('../lib/application-store');
 const { validPassword } = require('../routes/annotator-network');
 
@@ -76,4 +77,39 @@ test('verification renewal and separate practice results in the signed-in accoun
   assert.deepEqual(Object.values(bundle.applicant.practice).map(item=>item.correct),[3,3,3]);
   assert.equal(bundle.applicant.status,'new');
   assert.equal(bundle.applicant.scoreMax,60);
+});
+
+test('academy preview, signup, verification and course return',async t=>{
+  const app=require('express')();
+  app.set('view engine','ejs');
+  app.use(require('cookie-parser')());
+  app.use(require('../middleware/locale').localeMiddleware);
+  for(const route of ['annotator-network','candidate-auth','academy'])app.use(require('../routes/'+route));
+  const server=app.listen(0,'127.0.0.1');
+  await require('node:events').once(server,'listening');
+  t.after(()=>server.close());
+  const base='http://127.0.0.1:'+server.address().port+'/fr';
+  const send=(path,body,cookie='')=>fetch(base+path,{method:body?'POST':'GET',redirect:'manual',headers:{cookie},body});
+  const demo=await (await send('/academy/text')).text();
+  assert.match(demo,/join-annotator-network\?course=text/);
+  assert.equal((demo.match(/data-drill=/g)||[]).length,1);
+  assert.doesNotMatch(demo,/class="ac-quiz"/);
+  const data=application('course-join@example.test');
+  const form=new FormData();
+  for(const [k,v] of Object.entries({...data.values,...data.languages[0],skill:data.skills[0]}))form.set(k,v);
+  const joined=await send('/join-annotator-network?course=text',form);
+  assert.equal(joined.status,303);
+  assert.match(joined.headers.get('location'),/^\/fr\/academy\/welcome\?course=text/);
+  assert.match(await (await send('/academy/welcome?course=text')).text(),/candidate-login\?course=text/);
+  const token=await require('../lib/application-store').renewVerification(data.values.email);
+  const verified=await send('/candidate/verify-email?token='+encodeURIComponent(token)+'&course=text');
+  assert.equal(verified.headers.get('location'),'/fr/candidate-login?course=text&confirmed=1');
+  assert.equal(verified.headers.get('set-cookie'),null);
+  const login=await send('/candidate-login',new URLSearchParams({email:data.values.email,password:data.values.password,course:'text'}));
+  assert.equal(login.headers.get('location'),'/fr/academy/text');
+  const cookie=login.headers.get('set-cookie').split(';')[0];
+  const course=await (await send('/academy/text',null,cookie)).text();
+  assert.match(course,/class="ac-quiz"/);
+  assert.equal((course.match(/data-drill=/g)||[]).length,2);
+  assert.equal(require('../lib/academy').entryCourse('//example.test'),'basics');
 });

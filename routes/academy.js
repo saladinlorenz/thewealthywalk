@@ -6,6 +6,12 @@ const curriculum = require('../locales/academy');
 const router = express.Router();
 router.use(require('./visual-labs'));
 
+router.get('/academy/welcome',(req,res)=>{
+  const fr=req.locale==='fr';
+  res.set('Cache-Control','private, no-store');
+  res.render('academy-welcome',{fr,retry:req.query.delivery==='retry',academyLogin:res.locals.urlFor('/candidate-login?course='+require('../lib/academy').entryCourse(req.query.course)),
+    meta:{title:fr?'Bienvenue à l’Académie':'Welcome to the Academy',description:'The Wealthy Walk Academy',noindex:true}});
+});
 async function academy(req,res,next) {
   try {
     const fr=req.locale==='fr';
@@ -29,6 +35,7 @@ async function academy(req,res,next) {
     let feedback=null;
     let error='';
     if(req.method==='POST') {
+      if(!learner) return res.redirect(303,res.locals.urlFor('/join-annotator-network?course='+slug));
       if(req.get('Sec-Fetch-Site')==='cross-site') return res.sendStatus(403);
       feedback=grade(lesson,req.body || {});
       if(!feedback) {
@@ -46,9 +53,10 @@ async function academy(req,res,next) {
         }
       }
     }
+    res.locals.academyJoin=res.locals.urlFor('/join-annotator-network?course='+(lesson?.id||'basics'));
     res.locals.academyLogin=res.locals.urlFor('/candidate-login?course='+(lesson?.id || 'start'));
     const title=certificate ? (fr?'Attestation de fin de parcours':'Course completion record') : lesson?.title || (fr?'Académie d’annotation':'Annotation Academy');
-    return res.render('academy',{fr,lessons,lesson,learner,state,feedback,error,certificate,
+    return res.render('academy',{guide:require('../locales/guide')(fr)[slug],fr,lessons,lesson,learner,state,feedback,error,certificate,
       meta:{title,description:fr?'Apprenez à annoter des images, des textes et des sons avec huit leçons gratuites et un bilan corrigé.':'Learn to label images, text and audio with eight free lessons and a graded assessment.',noindex:certificate || req.method==='POST'}});
   } catch(e) {next(e);}
 }

@@ -8,7 +8,7 @@ const next=labs.find(k=>k!=='exam'&&!done(k)&&k!==id)||'exam'; %>
 <div><p class="ac-kicker">THE WEALTHY WALK · <%= L('VISION PAR ORDINATEUR','COMPUTER VISION') %></p>
 <h1><%= meta.title %></h1>
 <p><%= item?.intro||L('Entraînez-vous à annoter des images et des vidéos. Validez les cinq ateliers pour accéder à l’examen pratique.','Practice image and video annotation. Pass all five workshops to unlock the practical exam.') %></p>
-<% if(!learner){ %><p><a href="<%= academyLogin %>"><%= L('Se connecter','Sign in') %></a> <%= L('pour enregistrer vos résultats. Les essais en visite libre ne sont pas conservés.','to save your results. Guest attempts are not saved.') %></p>
+<% if(!learner){ %><p><a class="btn" href="<%= academyJoin %>"><%= L('Débloquer les ateliers gratuitement','Unlock free workshops') %> →</a></p><p><a href="<%= academyLogin %>"><%= L('Se connecter','Sign in') %></a> <%= L('si vous avez déjà un compte. Le premier atelier est en accès libre.','if you have an account. Try the first workshop without signing up.') %></p>
 <% }else{ %><progress max="5" value="<%= count %>" aria-label="<%= L('Ateliers validés','Workshops passed') %>"></progress> <strong><%= count %>/5 <%= L('validés','passed') %></strong><% } %></div>
 <% if(!id){ %><video muted playsinline preload="metadata" aria-hidden="true" src="/flight-a.mp4#t=0.1"></video><% } %>
 </header>
@@ -23,8 +23,8 @@ const next=labs.find(k=>k!=='exam'&&!done(k)&&k!==id)||'exam'; %>
 <% if(exam && report){ %><section class="vl-panel"><h2><%= status[report.status] %></h2>
 <% Object.entries(report.scores).forEach(([k,v])=>{ %><p><%= content[k].title %> · <%= v %> %</p><% }) %>
 <% if(report.note){ %><p><strong><%= L('Retour de l’équipe','Reviewer feedback') %></strong><br><%= report.note %></p><% } %></section><% } %>
-<% if(exam && !eligible){ %><p class="vl-panel"><%= L('Connectez-vous et validez les cinq ateliers pour ouvrir les trois épreuves.','Sign in and pass all five workshops to open the three tasks.') %> <a href="<%= link() %>"><%= L('Voir les ateliers','View workshops') %></a></p><% } %>
-<% if(!exam||allowed){ %>
+<% if(exam && !eligible && learner){ %><p class="vl-panel"><%= L('Connectez-vous et validez les cinq ateliers pour ouvrir les trois épreuves.','Sign in and pass all five workshops to open the three tasks.') %> <a href="<%= link() %>"><%= L('Voir les ateliers','View workshops') %></a></p><% } %>
+<% if((learner||id==='polygon')&&(!exam||allowed)){ %>
 <% if(exam){ %><p><%= item.tip %></p><% } %>
 <% if(error||result){ %><div class="vl-panel" id="result" role="status">
 <% if(error){ %><%= error %><% }else{ const passed=result.score>=threshold(id); %>
@@ -36,7 +36,7 @@ const next=labs.find(k=>k!=='exam'&&!done(k)&&k!==id)||'exam'; %>
 <% }else if(id==='mask'){const ref=references.mask.join(''),hits=result.work.mask.filter(n=>ref[n]==='#').length; %>
 <p><%= L('Cases oubliées','Missed cells') %> · <%= ref.split('#').length-1-hits %> / <%= L('Cases en trop','Extra cells') %> · <%= result.work.mask.length-hits %></p>
 <% }else{ %><p><%= L('Le score mesure la surface commune aux deux formes par rapport à leur surface totale, sans compter deux fois le chevauchement. Vérifiez les angles rentrants de la flèche.','The score compares shared area with the total area covered by either shape. Check the inner corners of the arrow.') %></p><% } %>
-<% if(passed){const dest=learner?next:labs[labs.indexOf(id)+1]; %><a href="<%= link(dest) %>"><%= content[dest].title %> →</a><% } %><% } %></div><% } %>
+<% if(passed){const dest=learner?next:labs[labs.indexOf(id)+1]; %><a href="<%= learner?link(dest):academyJoin %>"><%= learner?content[dest].title:L('M’inscrire pour continuer','Sign up to continue') %> →</a><% } %><% } %></div><% } %>
 <form method="post" action="<%= link(id) %>#result" data-lab>
 <% if(item.questions){ %><section class="vl-panel"><ol><% item.steps.forEach(s=>{ %><li><%= s %></li><% }) %></ol><a href="<%= item.url %>" target="_blank" rel="noopener noreferrer"><%= L('Documentation officielle','Official documentation') %> ↗</a></section>
 <p><%= L('Quiz de compréhension · Les trois réponses doivent être justes.','Knowledge check · Get all three answers right.') %></p>

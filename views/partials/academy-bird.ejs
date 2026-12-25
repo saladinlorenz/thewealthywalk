@@ -1,10 +1,10 @@
 <svg class="bird-art" viewBox="0 0 600 400" role="img" aria-label="<%= fr ? 'Illustration d’un martin-pêcheur turquoise et orange sur une branche' : 'Illustration of a turquoise and orange kingfisher on a branch' %>" data-art>
   <defs>
-    <linearGradient id="sky" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#e8f5cf"/><stop offset="1" stop-color="#a8d7c0"/></linearGradient>
-    <linearGradient id="wing" x2="1" y2=".6"><stop stop-color="#1d988f"/><stop offset="1" stop-color="#064955"/></linearGradient>
-    <pattern id="dots" width="20" height="20" patternUnits="userSpaceOnUse"><circle cx="4" cy="4" r="1" fill="#1f5c44" opacity=".14"/></pattern>
+    <linearGradient id="<%= typeof demoArt!=='undefined'&&demoArt?'demo-':'' %>sky" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#e8f5cf"/><stop offset="1" stop-color="#a8d7c0"/></linearGradient>
+    <linearGradient id="<%= typeof demoArt!=='undefined'&&demoArt?'demo-':'' %>wing" x2="1" y2=".6"><stop stop-color="#1d988f"/><stop offset="1" stop-color="#064955"/></linearGradient>
+    <pattern id="<%= typeof demoArt!=='undefined'&&demoArt?'demo-':'' %>dots" width="20" height="20" patternUnits="userSpaceOnUse"><circle cx="4" cy="4" r="1" fill="#1f5c44" opacity=".14"/></pattern>
   </defs>
-  <rect width="600" height="400" fill="url(#sky)"/><rect width="600" height="400" fill="url(#dots)"/>
+  <rect width="600" height="400" fill="url(#<%= typeof demoArt!=='undefined'&&demoArt?'demo-':'' %>sky)"/><rect width="600" height="400" fill="url(#<%= typeof demoArt!=='undefined'&&demoArt?'demo-':'' %>dots)"/>
   <circle cx="373" cy="178" r="142" fill="#f9f5c3" opacity=".8"/>
   <path d="M0 341Q96 278 185 332T412 314T600 271V400H0" fill="#83baa1"/>
   <path d="M0 368Q100 327 221 366T454 341T600 320V400H0" fill="#539b84"/>
@@ -18,13 +18,13 @@
   <path d="M274 245L119 306L154 320L286 285Z" fill="#163f53"/><path d="M119 306L249 247L212 282Z" fill="#168d99"/>
   <path d="M213 257C238 158 274 112 330 111C392 110 427 182 395 247C367 304 286 311 213 257Z" fill="#ef8c36"/>
   <path d="M285 277C336 302 404 254 386 188Q359 204 347 179Q356 244 285 277" fill="#ffb84f"/>
-  <path d="M264 180C275 94 313 65 365 65C409 65 426 99 427 136L390 170L321 177Z" fill="url(#wing)"/>
+  <path d="M264 180C275 94 313 65 365 65C409 65 426 99 427 136L390 170L321 177Z" fill="url(#<%= typeof demoArt!=='undefined'&&demoArt?'demo-':'' %>wing)"/>
   <path d="M308 87Q370 37 417 99Q365 77 308 108Z" fill="#2db7b1"/>
   <path d="M379 145L404 124L417 150Q412 180 382 211Q352 183 350 160Z" fill="#fff6d6"/>
   <path d="M395 127L492 137L400 147Z" fill="#142e3b"/><path d="M399 142L492 137L405 155Z" fill="#a14b25"/>
   <path d="M325 138Q356 140 375 116L400 127Q381 157 356 162Z" fill="#ec7626"/>
   <circle cx="381" cy="115" r="14" fill="#102b36"/><circle cx="385" cy="111" r="4.5" fill="white"/>
-  <path d="M335 166C268 112 205 216 155 288C225 283 315 266 337 200Z" fill="url(#wing)"/>
+  <path d="M335 166C268 112 205 216 155 288C225 283 315 266 337 200Z" fill="url(#<%= typeof demoArt!=='undefined'&&demoArt?'demo-':'' %>wing)"/>
   <path d="M166 282Q225 199 313 179Q237 238 166 282" fill="#4dc4c1"/>
   <path d="M180 279Q265 225 308 214M198 277Q271 254 313 230" stroke="#72caca" stroke-width="4" fill="none" stroke-linecap="round"/>
   <g fill="#81ded0"><circle cx="282" cy="168" r="4"/><circle cx="267" cy="177" r="4"/><circle cx="300" cy="163" r="3"/><circle cx="251" cy="187" r="3"/></g>

@@ -31,8 +31,8 @@ async function sendVerification(req, email, token) {
     replyTo: { address: contactEmail },
     subject: req.locale === 'fr' ? 'The Wealthy Walk | Vérifiez votre adresse e-mail' : 'The Wealthy Walk | Verify your email address',
     text: req.locale === 'fr'
-      ? 'Pour confirmer votre adresse e-mail de candidature, ouvrez ce lien (valable 24 heures) : ' + baseUrl(req, '/candidate/verify-email?token=' + encodeURIComponent(token))
-      : 'To verify the email address used for your application, open this link (valid for 24 hours): ' + baseUrl(req, '/candidate/verify-email?token=' + encodeURIComponent(token))
+      ? 'Pour confirmer votre adresse e-mail de candidature, ouvrez ce lien (valable 24 heures) : ' + baseUrl(req, '/candidate/verify-email?token=' + encodeURIComponent(token)+'&course='+require('../lib/academy').entryCourse(req.body?.course))
+      : 'To verify the email address used for your application, open this link (valid for 24 hours): ' + baseUrl(req, '/candidate/verify-email?token=' + encodeURIComponent(token)+'&course='+require('../lib/academy').entryCourse(req.body?.course))
   });
 }
 
@@ -53,7 +53,9 @@ router.get('/candidate/verify-email', async (req, res, next) => {
   try {
     if (!databaseReady()) return renderPage(req, res, 'candidate-message', { message: req.t.candidateAuth.unavailable });
     const account = await verifyApplicantEmail(typeof req.query.token === 'string' ? req.query.token : '');
-    return renderPage(req, res, 'candidate-message', { message: account ? req.t.candidateAuth.verified : req.t.candidateAuth.invalidToken, loginLink: true });
+    res.set({'Cache-Control':'no-store','Referrer-Policy':'no-referrer'});
+    if(account) return res.redirect(303,res.locals.urlFor('/candidate-login?course='+require('../lib/academy').entryCourse(req.query.course)+'&confirmed=1'));
+    return renderPage(req,res,'candidate-message',{message:req.t.candidateAuth.invalidToken,loginLink:true});
   } catch (error) { return next(error); }
 });
 
@@ -64,6 +66,7 @@ function courseReturn(value) {
   return '';
 }
 router.use('/candidate-login', express.urlencoded({extended:false}), (req,res,next)=>{
+  res.locals.confirmed=req.query.confirmed==='1';
   res.locals.courseTarget=courseReturn(req.query.course || req.body?.course);
   next();
 });

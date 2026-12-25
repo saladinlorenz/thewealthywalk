@@ -2,9 +2,10 @@
 
 <% const fr = locale === 'fr'; const tt = typeof fromTikTok !== 'undefined' && fromTikTok; %>
 <section class="container recruit-intro">
-  <div class="recruit-top"><span><%= fr ? 'RÉSEAU D’ANNOTATEURS' : 'ANNOTATOR NETWORK' %> · 18+</span><a href="<%= urlFor('/candidate-login') %>"><%= fr ? 'Connexion' : 'Sign in' %> →</a></div>
-  <h1><%= fr ? 'Devenez annotateur de données' : 'Become a data annotator' %></h1>
-  <p><%= fr ? 'Images, textes ou audio. Les débutants peuvent postuler, même sans CV.' : 'Work with images, text or audio. Beginners are welcome. No CV required.' %></p>
+  <div class="recruit-top"><span><%= fr ? 'RÉSEAU D’ANNOTATEURS' : 'ANNOTATOR NETWORK' %> · 18+</span><a href="<%= urlFor('/candidate-login?course='+course) %>"><%= fr ? 'Connexion' : 'Sign in' %> →</a></div>
+  <h1><%= typeof viaAcademy!=='undefined'&&viaAcademy?(fr?'Continuez votre formation':'Continue your course'):fr ? 'Devenez annotateur de données' : 'Become a data annotator' %></h1>
+  <% if(viaAcademy){ %><p><%= fr?'Créez votre profil candidat en six étapes. Après confirmation de votre e-mail, reprenez votre module et accédez aux exercices corrigés.':'Create your candidate profile in six steps. After confirming your email, return to your module and access the practice cases.' %></p><% }else{ %>
+  <p><%= fr ? 'Images, textes ou audio. Après votre inscription, vous rejoignez l’Académie gratuite. Aucune expérience ni aucun CV requis.' : 'Work with images, text or audio. After registration, start your free Academy course. No experience or CV required.' %></p><% } %>
   <p><strong><%= fr ? 'Inscription gratuite.' : 'Free to apply.' %></strong> <%= fr ? 'Nous vous écrirons si une mission rémunérée correspond à votre profil. Aucune mission ni rémunération garantie.' : 'We’ll email you if a paid project matches your profile. Work and income are not guaranteed.' %></p>
 </section>
 
@@ -14,10 +15,10 @@
     <% if (sent) { %>
       <p class="form-success" role="status" data-received><%= mailFailed ? (fr ? 'Candidature enregistrée. L’e-mail de vérification n’a pas pu partir. Demandez un nouveau lien sur la page de connexion.' : 'Application saved. We could not send the verification email. Request a new link on the sign-in page.') : t.annotatorNetwork.success %></p>
       <p><%= fr ? 'Vérifiez aussi les indésirables. Déjà inscrit ? Connectez-vous avec votre compte existant. Besoin d’aide ?' : 'Check your spam folder too. Already applied? Sign in with your existing account. Need help?' %> <a href="mailto:<%= contactEmail %>"><%= contactEmail %></a></p>
-      <p><a class="card-link" href="<%= urlFor('/candidate-login') %>"><%= t.annotatorNetwork.candidateLoginLink %> →</a></p>
+      <p><a class="card-link" href="<%= urlFor('/candidate-login?course='+course) %>"><%= t.annotatorNetwork.candidateLoginLink %> →</a></p>
     <% } else { %>
       <% if (error) { %><p class="form-error" role="alert"><%= error %></p><% } %>
-      <form method="post" action="<%= urlFor('/join-annotator-network') + (tt ? '?utm_source=tiktok' : '') %>" enctype="multipart/form-data" data-annotator-form novalidate data-file-too-large="<%= t.annotatorNetwork.fileTooLarge %>">
+      <form method="post" action="<%= urlFor('/join-annotator-network') + '?course='+course+(tt ? '&utm_source=tiktok' : '') %>" enctype="multipart/form-data" data-annotator-form novalidate data-file-too-large="<%= t.annotatorNetwork.fileTooLarge %>">
         <noscript><p><%= fr ? 'Activez JavaScript pour remplir le formulaire.' : 'Enable JavaScript to complete this form.' %></p></noscript>
         <progress class="form-progress" data-progress value="1" max="6" aria-label="<%= t.annotatorNetwork.progress %>"></progress>
         <p class="form-progress-label" data-progress-label><%= t.annotatorNetwork.progress %> 1 / 6</p>
@@ -161,7 +162,7 @@
     <a class="learn-strip" href="<%= urlFor('/academy') %>"><strong><%= fr ? 'Apprendre gratuitement avec l’académie' : 'Learn for free in the academy' %> →</strong></a>
     <div class="info-card">
       <h2><%= fr ? 'Déjà inscrit ?' : 'Already applied?' %></h2>
-      <a class="card-link" href="<%= urlFor('/candidate-login') %>"><%= t.experience.login %> →</a>
+      <a class="card-link" href="<%= urlFor('/candidate-login?course='+course) %>"><%= t.experience.login %> →</a>
       <p><%= fr ? 'Sur la page de connexion, vous pouvez demander un nouveau lien de vérification ou réinitialiser votre mot de passe.' : 'On the sign-in page you can request another verification link or reset your password.' %></p>
     </div>
   </aside>

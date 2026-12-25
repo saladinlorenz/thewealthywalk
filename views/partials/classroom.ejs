@@ -1,0 +1,104 @@
+<% const nDrills=guide?(learner?guide.drills.length:1):0;
+const stages=L(['La mission','Démonstration','Entraînement','Évaluation'],['Brief','Walkthrough','Practice','Assessment']); %>
+<section class="container room" data-room data-start="<%= feedback||error?'quiz':'intro' %>" data-course="<%= lesson.id %>" data-mode="<%= learner?'member':'trial' %>">
+  <nav class="ac-bar"><a href="<%= link() %>#programme">← <%= L('Programme','Curriculum') %></a><span><%= L('Module','Module') %> <%= number(index+1) %> / 09</span></nav>
+  <div class="room-layout">
+    <aside><h1><%= lesson.title %></h1>
+      <div class="room-map"><% stages.forEach((s,i)=>{if(!guide&&[1,2].includes(i))return; %>
+        <button type="button" aria-label="<%= !learner&&i===3?L('Inscription','Registration'):s %>" data-jump="<%= i %>" disabled><%= !learner&&i===3?L('Inscription','Registration'):s %></button>
+      <% }) %></div>
+      <details><summary><%= L('Consigne de référence','Project instructions') %></summary><p><%= lesson.rule %></p></details>
+      <% if(!learner){ %><p><a href="<%= academyJoin %>"><%= L('M’inscrire','Sign up') %></a> · <a href="<%= accountUrl %>"><%= L('Déjà inscrit ?','Already registered?') %></a></p><% } %>
+    </aside>
+    <div class="room-main">
+      <div class="room-meter" hidden><progress></progress><span></span></div>
+      <article data-stage="0">
+        <p class="ac-kicker"><%= L('VOTRE MISSION','YOUR BRIEF') %></p>
+        <p><%= lesson.intro %></p>
+        <div class="room-sample"><%= lesson.rule %></div>
+        <% if(!guide){ %><p><b><%= L('Exemple','Example') %></b> · <%= lesson.example %></p><% } %>
+        <% if(guide){ %><p class="room-hint"><%= learner?guide.drills.length+L(' cas pratiques puis 3 questions de validation.',' practice cases followed by 3 assessment questions.'):L('Essayez une démonstration et un cas corrigé sans compte. Inscrivez-vous gratuitement pour la suite.','Try a walkthrough and a practice case without an account. Sign up for free to continue.') %></p><% } %>
+      </article>
+      <% if(guide){ %>
+      <article data-stage="1" data-demo>
+        <p class="ac-kicker"><%= L('DÉMONSTRATION GUIDÉE','GUIDED WALKTHROUGH') %></p>
+        <div class="room-sample"><%= guide.sample %></div>
+        <% if(['image','boxes'].includes(lesson.id)){ %>
+          <div class="room-art"><%- include('academy-bird',{preview:false,box:false,feedback:null,demoArt:true}) %></div>
+        <% }else if(lesson.id==='audio'){ %><audio controls preload="none" src="/academy-<%= locale %>.wav"></audio><% } %>
+        <% guide.steps.forEach((step,i)=>{ %><div data-explain><h2><%= L(['Observer','Décider','Vérifier'],['Observe','Decide','Check'])[i] %></h2><p><%= step %></p></div><% }) %>
+      </article>
+      <% guide.drills.slice(0,nDrills).forEach((d,i)=>{ %>
+      <article data-stage="2" data-drill="<%= d.key %>">
+        <p class="ac-kicker"><%= L('À VOUS DE JOUER','YOUR TURN') %> · <%= i+1 %> / <%= nDrills %></p>
+        <h2><%= d.prompt %></h2>
+        <% d.options.forEach((o,j)=>{ %><button type="button" class="room-option" aria-pressed="false" data-pick="<%= j %>"><b><%= 'ABC'[j] %></b> <%= o %></button><% }) %>
+        <div class="ac-comment" hidden role="status"><strong></strong><p><%= d.why %></p></div>
+        <noscript><p><%= d.options[d.key] %> · <%= d.why %></p></noscript>
+      </article><% }) %><% } %>
+      <% if(!learner){ %>
+      <article data-stage="3">
+        <p class="ac-kicker">THE WEALTHY WALK ACADEMY</p>
+        <h2><%= guide?L('Passez au lot complet','Continue with the full batch'):L('Prêt pour le bilan ?','Ready for the assessment?') %></h2>
+        <p><%= guide?L('Continuez avec les autres cas, puis validez ce module. Votre compte conserve vos meilleurs scores dans les huit modules.','Complete the remaining cases and pass this module. Your account saves your best scores across eight modules.'):L('Inscrivez-vous pour accéder aux cinq épreuves du bilan.','Sign up to access the five assessment questions.') %></p>
+        <p><%= L('Votre profil sert aussi de candidature au réseau d’annotateurs. L’inscription est gratuite et réservée aux adultes. Aucune mission n’est garantie.','Your profile also serves as an application to the annotator network. Registration is free for adults. Work is not guaranteed.') %></p>
+        <div class="ac-actions"><a class="btn" href="<%= academyJoin %>"><%= L('Créer mon compte gratuit','Create my free account') %> →</a><a href="<%= accountUrl %>"><%= L('Me connecter','Sign in') %></a></div>
+      </article>
+      <% }else{ %>
+      <div data-stage="3" data-assessment>
+        <% if(['text','evaluation','review'].includes(lesson.id)){ %><div class="room-source"><%= lesson.rule %></div><% } %>
+            <div id="result">
+      <% if(error) { %><p class="form-error" role="alert"><%= error %></p><% } %>
+      <% if(feedback) { const success=feedback.score===lesson.questions.length; %>
+        <div class="ac-result" role="status">
+          <p class="ac-kicker"><%= L('VOTRE RÉSULTAT','YOUR SCORE') %></p>
+          <h2><%= feedback.score %> / <%= lesson.questions.length %> · <%= success ? L('Étape réussie','Step passed') : L('À retravailler','Keep practicing') %></h2>
+          <p><%= L('Reprenez les réponses une à une pour consulter chaque correction.','Review each answer to see its explanation.') %></p>
+          <% if(learner && !error) { %><p><%= L('Meilleur résultat enregistré','Best score saved') %> · <%= learner.academy[lesson.id].best %> / <%= lesson.questions.length %></p><% } %>
+        </div>
+      <% } %>
+    </div>
+    <form method="post" action="<%= link(lesson.id) %>#result" class="ac-quiz">
+      <% lesson.questions.forEach((q,i)=>{const result=feedback?.results[i]; %>
+        <fieldset>
+          <legend><span><%= number(i+1) %></span> <%= q.prompt %></legend>
+          <% if (lesson.id==='image' && i===0) { %><%- include('academy-bird',{preview:false,box:false}) %><% } %>
+          <% if(q.kind==='audio'){ %><audio controls preload="none" src="/academy-<%= locale %>.wav"></audio><% } %>
+          <% if(q.kind==='box') { %>
+            <p><%= L('Touchez deux coins opposés du cadre ou faites glisser le pointeur. Vous pouvez aussi saisir les coordonnées en pixels, depuis le haut à gauche.','Tap two opposite corners or drag to draw. You can also enter coordinates in pixels, measured from the top left.') %></p>
+            <div class="ac-draw"><%- include('academy-bird',{preview:false,box:true}) %></div>
+            <div class="ac-coordinates">
+              <% ['left','top','right','bottom'].forEach((name,n)=>{ %>
+                <label><%= L(['Gauche','Haut','Droite','Bas'],['Left','Top','Right','Bottom'])[n] %>
+                  <input name="<%= name %>" type="number" inputmode="numeric" min="0" max="<%= n%2?400:600 %>" value="<%= (result?.coords || [45,45,554,360])[n] %>" required>
+                </label>
+              <% }) %>
+            </div>
+            <button class="ac-reset" type="button" data-reset hidden><%= L('Recommencer le cadre','Reset box') %></button>
+            <p class="ac-muted" data-draw-status aria-live="polite"></p>
+          <% } else if(q.options) { q.options.forEach((option,n)=>{ %>
+            <label class="ac-choice"><input type="radio" name="q<%= i %>" value="<%= n %>" <%= result?.value===String(n)?'checked':'' %> required><span><%= option %></span></label>
+          <% }) } else { %>
+            <input aria-label="<%= q.prompt %>" class="ac-answer" name="q<%= i %>" value="<%= result?.value || '' %>" maxlength="240" required autocomplete="off">
+          <% } %>
+          <% if(result){ %><div class="ac-comment <%= result.correct?'good':'' %>">
+            <strong><%= result.correct ? L('✓ Correct','✓ Correct') : L('À corriger','Try again') %></strong>
+            <% if(q.kind==='box') { %><p><%= L('Recouvrement','Overlap') %> · <%= result.ratio %> % · <%= L('Votre cadre en violet, la référence en pointillés.','Your box is purple. The reference is dashed.') %></p>
+            <% } else if(!result.correct) { %><p><%= L('Réponse attendue','Expected answer') %> · <%= q.options?q.options[q.key]:q.key %></p><% } %>
+            <p><%= q.why %></p>
+          </div><% } %>
+        </fieldset>
+      <% }) %>
+      <div class="ac-actions">
+        <button class="btn" type="submit"><%= feedback?L('Vérifier à nouveau','Check again'):L('Vérifier mes réponses','Check answers') %></button>
+        <% if(feedback && learner && !state.next) { %><a href="<%= link('certificate') %>"><%= L('Voir mon attestation','View my record') %> →</a>
+        <% } else if (feedback && feedback.score===lesson.questions.length && following) { %><a href="<%= link(following.id) %>"><%= L('Étape suivante','Next step') %> →</a>
+        <% } else { %><a href="<%= link() %>#programme"><%= L('Retour au parcours','Back to course') %></a><% } %>
+      </div>
+    </form>
+      </div><% } %>
+      <div class="room-nav" hidden><button data-back type="button">← <%= L('Retour','Back') %></button><button class="btn" data-forward type="button"><%= L('Continuer','Continue') %> →</button></div>
+    </div>
+  </div>
+</section>
+<script src="/js/classroom.js?v=1" defer></script>

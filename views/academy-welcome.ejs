@@ -1,0 +1,10 @@
+<%- include('partials/header') %>
+<div class="academy"><section class="container ac-lesson" data-received>
+<p class="ac-kicker">THE WEALTHY WALK ACADEMY</p>
+<h1><%= meta.title %></h1>
+<div class="ac-rule"><h2><%= fr?'Confirmez votre adresse e-mail':'Confirm your email' %></h2>
+<p><%= retry?(fr?'L’envoi a échoué. Demandez un nouveau lien depuis la page de connexion.':'Delivery failed. Request a new link from the sign-in page.'):(fr?'Pour une nouvelle inscription, ouvrez le lien reçu par e-mail dans les 24 heures. Pensez aux indésirables. Si vous avez déjà un compte, connectez-vous directement.':'For a new registration, use the email link within 24 hours. Check your spam folder. Already registered? Sign in directly.') %></p></div>
+<p><%= fr?'Une fois votre adresse confirmée, connectez-vous avec le mot de passe choisi pour accéder au cours et enregistrer vos résultats.':'After confirming, sign in with the password you chose to access the course and save your scores.' %></p>
+<div class="ac-actions"><a class="btn" href="<%= academyLogin %>"><%= fr?'Accéder à mon cours':'Go to my course' %> →</a><a href="<%= urlFor('/academy') %>"><%= fr?'Voir le programme':'View curriculum' %></a></div>
+</section></div><script src="/js/annotator-form.js?v=25" defer></script>
+<%- include('partials/footer') %>

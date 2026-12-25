@@ -6,6 +6,7 @@ const { databaseReady, saveApplication } = require('../lib/application-store');
 const { detectResumeType } = require('../lib/private-files');
 
 const router = express.Router();
+const {entryCourse}=require('../lib/academy');
 const route = '/join-annotator-network';
 const allowedLevels = new Set(['A1', 'A2', 'B1', 'B2', 'C1', 'C2', 'Native', 'Natif']);
 const allowedSkills = new Set([
@@ -106,6 +107,7 @@ function render(req, res, { values = {}, languages = [], skills = [], tools = []
     meta: sent ? { ...meta, noindex: true } : meta,
     values, languages, skills, tools, consent, error, sent,
     mailFailed,
+    course:entryCourse(req.query.course),viaAcademy:Boolean(req.query.course),
     fromTikTok: req.query.utm_source === 'tiktok',
     contactEmail,
     formEnabled: Boolean(mailer)
@@ -118,13 +120,15 @@ router.get(route, (req, res) => render(req, res, databaseReady() ? {} : {
 }));
 
 router.post(route, applicationRateLimit, multipartForm, async (req, res) => {
+  const course=entryCourse(req.query.course);
+  const welcome='/academy/welcome?course='+course;
   const application = valuesFromRequest(req);
   application.locale = req.locale;
   application.source = req.query.utm_source === 'tiktok' ? 'tiktok' : 'web';
   const { values, languages, skills, tools } = application;
   const form = { values, languages, skills, tools, consent: values.consent === 'yes' };
   const resumeType = application.cv ? detectResumeType(application.cv) : null;
-  if (application.honeypot) return render(req, res, { sent: true });
+  if (application.honeypot) return res.redirect(303,res.locals.urlFor(welcome));
   if (!validateApplication(application) || (application.cv && !resumeType)) {
     return render(req, res, { ...form, status: 400, error: req.t.annotatorNetwork.invalid });
   }
@@ -133,7 +137,7 @@ router.post(route, applicationRateLimit, multipartForm, async (req, res) => {
   let mailFailed = !emailEnabled;
   try {
     const saved = await saveApplication(application, resumeType);
-    if (saved.duplicate) return render(req, res, { sent: true });
+    if (saved.duplicate) return res.redirect(303,res.locals.urlFor(welcome));
     if (emailEnabled && saved.verificationToken) {
       try {
         const site = (process.env.SITE_URL || 'https://thewealthywalk.com').replace(/\/+$/, '');
@@ -144,8 +148,8 @@ router.post(route, applicationRateLimit, multipartForm, async (req, res) => {
           replyTo: { address: contactEmail },
           subject: req.locale === 'fr' ? 'The Wealthy Walk | Vérifiez votre adresse e-mail' : 'The Wealthy Walk | Verify your email address',
           text: req.locale === 'fr'
-            ? 'Pour confirmer votre adresse e-mail de candidature, ouvrez ce lien (valable 24 heures) : ' + site + prefix + '/candidate/verify-email?token=' + encodeURIComponent(saved.verificationToken)
-            : 'To verify the email address used for your application, open this link (valid for 24 hours): ' + site + prefix + '/candidate/verify-email?token=' + encodeURIComponent(saved.verificationToken)
+            ? 'Pour confirmer votre adresse e-mail de candidature, ouvrez ce lien (valable 24 heures) : ' + site + prefix + '/candidate/verify-email?token=' + encodeURIComponent(saved.verificationToken)+'&course='+course
+            : 'To verify the email address used for your application, open this link (valid for 24 hours): ' + site + prefix + '/candidate/verify-email?token=' + encodeURIComponent(saved.verificationToken)+'&course='+course
         });
       } catch (verificationError) {
         mailFailed = true;
@@ -179,7 +183,7 @@ router.post(route, applicationRateLimit, multipartForm, async (req, res) => {
     console.error('Annotator application persistence failed:', error.message);
     return render(req, res, { ...form, status: 503, error: req.t.annotatorNetwork.unavailable });
   }
-  return render(req, res, { sent: true, mailFailed });
+  return res.redirect(303,res.locals.urlFor(welcome+(mailFailed?'&delivery=retry':'')));
 });
 
 module.exports = router;
