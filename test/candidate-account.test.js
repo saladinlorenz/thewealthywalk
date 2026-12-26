@@ -79,7 +79,7 @@ test('verification renewal and separate practice results in the signed-in accoun
   assert.equal(bundle.applicant.scoreMax,60);
 });
 
-test('academy preview, signup, verification and course return',async t=>{
+test('academy login gate, signup, verification and course return',async t=>{
   const app=require('express')();
   app.set('view engine','ejs');
   app.use(require('cookie-parser')());
@@ -90,9 +90,11 @@ test('academy preview, signup, verification and course return',async t=>{
   t.after(()=>server.close());
   const base='http://127.0.0.1:'+server.address().port+'/fr';
   const send=(path,body,cookie='')=>fetch(base+path,{method:body?'POST':'GET',redirect:'manual',headers:{cookie},body});
-  const demo=await (await send('/academy/text')).text();
+  const blocked=await send('/academy/text');
+  assert.equal(blocked.status,302);
+  const demo=await (await send('/candidate-login?course=text')).text();
   assert.match(demo,/join-annotator-network\?course=text/);
-  assert.equal((demo.match(/data-drill=/g)||[]).length,1);
+  assert.doesNotMatch(demo,/data-drill=/);
   assert.doesNotMatch(demo,/class="ac-quiz"/);
   const data=application('course-join@example.test');
   const form=new FormData();

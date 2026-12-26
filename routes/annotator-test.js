@@ -2,6 +2,10 @@ const express = require('express');
 const { publicTest, gradeTest, specialties } = require('../lib/annotation-tests');
 
 const router = express.Router();
+router.use('/annotator-test',require('../lib/academy-access').membersOnly(req=>{
+  const type=req.query.specialty||req.body?.specialty;
+  return 'test-'+(specialties.includes(type)?type:'image');
+}));
 
 function renderTest(req, res, specialty, result) {
   const selected = specialties.includes(specialty) ? specialty : 'image';

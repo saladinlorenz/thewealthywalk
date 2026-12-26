@@ -60,6 +60,7 @@ router.get('/candidate/verify-email', async (req, res, next) => {
 });
 
 function courseReturn(value) {
+  if(['test-image','test-text','test-audio'].includes(value))return '/annotator-test?specialty='+value.slice(5);
   if (value==='labs') return '/academy/labs';
   if (value==='start') return '/academy';
   if (require('../lib/academy').ids.includes(value)) return '/academy/'+value;
@@ -67,7 +68,10 @@ function courseReturn(value) {
 }
 router.use('/candidate-login', express.urlencoded({extended:false}), (req,res,next)=>{
   res.locals.confirmed=req.query.confirmed==='1';
-  res.locals.courseTarget=courseReturn(req.query.course || req.body?.course);
+  const requested=req.query.course||req.body?.course;
+  res.locals.courseTarget=courseReturn(requested);
+  res.locals.courseKey=res.locals.courseTarget?requested:'';
+  if(res.locals.courseTarget)res.locals.academyJoin=res.locals.urlFor('/join-annotator-network?course='+res.locals.courseKey);
   next();
 });
 router.get('/candidate-login', (req, res) => renderPage(req, res, 'candidate-login', { error: null, values: {} }));
@@ -123,7 +127,7 @@ router.post('/candidate/resend', candidateRateLimit, express.urlencoded({ extend
   } catch (error) { return next(error); }
 });
 
-router.get('/candidate/sound/:index', requireCandidate, (req, res) => {
+router.get('/candidate/sound/:index', requireCandidate, require('../lib/academy-access').membersOnly('audio'), (req, res) => {
   if (!/^[012]$/.test(req.params.index)) return res.sendStatus(404);
   return res.type('audio/wav').send(practice.clip(Number(req.params.index)));
 });
@@ -145,7 +149,7 @@ router.get('/candidate-account', requireCandidate, async (req, res, next) => {
     if (!databaseReady()) return renderPage(req, res, 'candidate-message', { message: req.t.candidateAuth.unavailable });
     const account = await getApplicantAccountById(req.candidateAccountId);
     const bundle = account ? await getApplicantBundle(account.applicantId) : null;
-    if (!account || !bundle) { clearCandidateSession(res); return res.redirect(res.locals.urlFor('/candidate-login')); }
+    if (!account?.verifiedAt || !bundle) { clearCandidateSession(res); return res.redirect(res.locals.urlFor('/candidate-login')); }
     return renderPage(req, res, 'candidate-account', { account, applicant: bundle.applicant, active: req.query.practice });
   } catch (error) { return next(error); }
 });

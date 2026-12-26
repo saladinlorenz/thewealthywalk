@@ -70,7 +70,7 @@ app.use(localeMiddleware);
 if (process.env.RECRUITMENT_DB) {
   const store = require('./lib/application-store');
   app.use(async (req, res, next) => {
-    if (/^\/(join-annotator-network|candidate|academy|admin)/.test(req.path)) {
+    if (/^\/(join-annotator-network|candidate|academy|annotator-test|flight-|admin)/.test(req.path)) {
       for (let i=0; i<40 && !store.databaseReady(); i++) await new Promise(resolve=>setTimeout(resolve,50));
     }
     next();

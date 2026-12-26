@@ -9,19 +9,16 @@
     return parts.map((part,i)=>({page,part,i,stage:Number(page.dataset.stage)}));
   });
   const back=one('[data-back]'),next=one('[data-forward]'),meter=one('.room-meter'),form=one('.ac-quiz');
-  const reviewed=!!one('.ac-result'),trial=room.dataset.mode==='trial';
+  const reviewed=!!one('.ac-result');
   const storage='ww-class-v1-'+room.dataset.mode+'-'+location.pathname;
-  const previewKey='ww-preview-v1-'+location.pathname;
   const quiz=timeline.findIndex(t=>t.stage===3);
   let current=0,furthest=0;
   if(room.dataset.start==='quiz'){
     current=quiz;
     furthest=reviewed?timeline.length-1:quiz;
-  }else if(!trial){
+  }else{
     try{
-      const finished=!!sessionStorage.getItem(previewKey);
-      const pos=Number(sessionStorage.getItem(storage))||(finished?timeline.findIndex(t=>t.stage===2)+1:0);
-      sessionStorage.removeItem(previewKey);
+      const pos=Number(sessionStorage.getItem(storage));
       if(Number.isInteger(pos)&&pos>0&&pos<=quiz)current=furthest=pos;
     }catch{}
   }
@@ -38,7 +35,7 @@
     room.querySelectorAll('audio').forEach(a=>a.pause());
     current=pos;
     furthest=Math.max(pos,furthest);
-    if(!trial)try{
+    try{
       if(reviewed)sessionStorage.removeItem(storage);
       else sessionStorage.setItem(storage,String(Math.min(pos,quiz)));
     }catch{}
@@ -65,7 +62,6 @@
     next.disabled=stage===2&&!page.querySelector('[aria-pressed=true]');
     next.textContent=(stage===0&&steps.length?L('Voir la démonstration','See walkthrough'):
       stage===1&&i===2?L('Passer à la pratique','Start practice'):
-      stage===2&&trial?L('Accéder à la suite','Continue the course'):
       stage===3?L('Question suivante','Next question'):L('Continuer','Continue'))+' →';
     if(form){
       const actions=form.querySelector('.ac-actions');
@@ -89,8 +85,6 @@
       note.hidden=false;note.classList.toggle('good',ok);
       note.querySelector('strong').textContent=ok?L('✓ Bonne décision','✓ Correct decision'):L('À revoir. Réponse attendue · ','Review this. Expected answer · ')+choices[Number(el.dataset.drill)].innerText.slice(1).trim();
       next.disabled=false;
-      if(trial)try{sessionStorage.setItem(previewKey,'1')}catch{}
-      if(trial)next.textContent=L('Continuer gratuitement','Continue for free')+' →';
     });
   });
   back.onclick=()=>go(current-1);

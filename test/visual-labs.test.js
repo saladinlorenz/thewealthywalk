@@ -37,10 +37,10 @@ test('practice, exam access and review',async t=>{
   const root='/fr/academy/labs/';
   for(const k of ['',...labs])for(const prefix of ['/fr','']){
     const page=await send(prefix+'/academy/labs/'+k);
-    assert.equal(page.status,200,k);
+    assert.equal(page.status,302,k);
     await page.text();
   }
-  assert.match(await (await send(root+'polygon',work.polygon)).text(),/Objectif atteint/);
+  assert.equal((await send(root+'polygon',work.polygon)).status,303);
   assert.equal((await send(root+'exam',work.exam)).status,303);
   const email='vision@example.test',password='IsolatedExample!54';
   const saved=await store.saveApplication({values:{email,name:'Test Learner',primarySpecialty:'image',password,hours:'10',experienceLevel:'beginner'},languages:[],skills:[],locale:'fr'});
@@ -48,6 +48,7 @@ test('practice, exam access and review',async t=>{
   const login=await send('/candidate-login',{email,password,course:'labs'});
   assert.equal(login.headers.get('location'),'/academy/labs');
   const cookie=login.headers.get('set-cookie').split(';')[0],id=saved.applicant._id;
+  for(const k of ['',...labs])assert.equal((await send(root+k,null,cookie)).status,200,k);
   const read=async()=>(await store.getApplicantBundle(id)).applicant;
   assert.equal((await send(root+'exam',work.exam,cookie)).status,303);
   assert.equal((await read()).labs?.exam,undefined);

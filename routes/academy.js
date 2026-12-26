@@ -1,10 +1,15 @@
 const express = require('express');
-const { candidateAccountId } = require('../lib/candidate-session');
+const {verifiedProfile,deny,membersOnly}=require('../lib/academy-access');
 const store = require('../lib/application-store');
 const { progress,grade } = require('../lib/academy');
 const curriculum = require('../locales/academy');
 const router = express.Router();
 router.use(require('./visual-labs'));
+for(const file of ['academy-fr.wav','academy-en.wav','flight-a.mp4','flight-b.mp4']){
+  router.get(['/academy/media/'+file,'/'+file],membersOnly(file.endsWith('.wav')?'audio':'labs'),(req,res)=>{
+    res.sendFile(file,{root:require('node:path').join(__dirname,'../lib/academy-media'),cacheControl:false});
+  });
+}
 
 router.get('/academy/welcome',(req,res)=>{
   const fr=req.locale==='fr';
@@ -22,20 +27,15 @@ async function academy(req,res,next) {
     if (slug && !lesson && !certificate) return next();
     if(req.method==='POST' && !lesson) return res.sendStatus(405);
     res.set('Cache-Control','private, no-store');
-    const accountId=candidateAccountId(req);
-    async function profile() {
-      if(!accountId || !store.databaseReady()) return null;
-      const account=await store.getApplicantAccountById(accountId);
-      if(!account?.verifiedAt) return null;
-      return (await store.getApplicantBundle(account.applicantId))?.applicant || null;
-    }
-    let learner=await profile();
+    let learner=await verifiedProfile(req);
+    if(slug&&!learner)return deny(req,res,slug);
+    if(slug)res.set('X-Robots-Tag','noindex');
     let state=progress(learner?.academy);
     if(certificate && (!learner || state.next)) return res.redirect(res.locals.urlFor('/academy'));
     let feedback=null;
     let error='';
     if(req.method==='POST') {
-      if(!learner) return res.redirect(303,res.locals.urlFor('/join-annotator-network?course='+slug));
+
       if(req.get('Sec-Fetch-Site')==='cross-site') return res.sendStatus(403);
       feedback=grade(lesson,req.body || {});
       if(!feedback) {
@@ -44,7 +44,7 @@ async function academy(req,res,next) {
       } else if(learner) {
         try {
           if(!await store.saveLesson(learner._id,slug,feedback.score)) throw new Error('Not saved');
-          learner=await profile();
+          learner=await verifiedProfile(req);
           if(!learner) throw new Error('No profile');
           state=progress(learner.academy);
         } catch {

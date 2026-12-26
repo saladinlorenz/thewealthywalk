@@ -46,7 +46,7 @@ test('both curricula have the same milestones and validate expected answers',()=
   }
 });
 
-test('guest preview, personalized saved progress and gated completion record',async t=>{
+test('guest access restrictions, personalized saved progress and gated completion record',async t=>{
   const app=express();
   app.set('view engine','ejs');
   app.use(require('cookie-parser')());
@@ -62,16 +62,17 @@ test('guest preview, personalized saved progress and gated completion record',as
   for (const prefix of ['', '/fr']) {
     for(const id of ['',...ids.map(id=>'/'+id)]) {
       const response=await send(prefix+'/academy'+id);
-      assert.equal(response.status,200,id);
+      assert.equal(response.status,id?302:200,id);
       assert.equal(response.headers.get('cache-control'),'private, no-store');
-      assert.match(await response.text(),/class="academy"/);
+      if(id)assert.equal(response.headers.get('location'),prefix+'/candidate-login?course='+id.slice(1));
+      else assert.match(await response.text(),/class="academy"/);
     }
   }
   assert.equal((await send('/academy/certificate')).status,302);
   assert.equal((await send('/academy/unknown')).status,404);
   assert.equal((await send('/academy/audio',{})).status,303);
   const guest=await send('/fr/academy/basics',answers(course[0]));
-  assert.equal(guest.headers.get('location'),'/fr/join-annotator-network?course=basics');
+  assert.equal(guest.headers.get('location'),'/fr/candidate-login?course=basics');
   const register=async email=>{
     const password='IsolatedExample!54';
     const saved=await store.saveApplication({values:{email,name:'Test Learner',primarySpecialty:'text',password,hours:'10',experienceLevel:'beginner'},languages:[],skills:[],locale:'fr'});

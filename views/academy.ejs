@@ -24,19 +24,19 @@ const accountUrl=learner ? urlFor('/candidate-account') : academyLogin; %>
     <div>
       <p class="ac-kicker"><span></span> THE WEALTHY WALK ACADEMY</p>
       <h1><%= L('Apprenez à','Learn to') %> <em><%= L('annoter des données.','label data.') %></em></h1>
-      <p class="ac-lead"><%= learner?L('Retrouvez votre prochain module, entraînez-vous sur des cas concrets et validez chaque compétence à votre rythme.','Continue your next module, practice with concrete cases and complete each skill at your pace.'):L('Essayez votre première mission sans compte. Observez la méthode, classez un message et découvrez comment un réviseur justifie sa décision.','Try a first assignment without an account. Watch the method, classify a message and see how a reviewer explains the decision.') %></p>
+      <p class="ac-lead"><%= learner?L('Retrouvez votre prochain module, entraînez-vous sur des cas concrets et validez chaque compétence à votre rythme.','Continue your next module, practice with concrete cases and complete each skill at your pace.'):L('Créez votre compte gratuit et confirmez votre adresse e-mail pour accéder aux cours, aux exercices corrigés et aux tests.','Create your free account and verify your email to access courses, practice cases and tests.') %></p>
       <div class="ac-actions">
-        <a class="btn" href="<%= link(nextId) %>"><%= !state.next ? L('Mon attestation','My record') : count ? L('Reprendre le parcours','Resume course') : learner?L('Commencer ma formation','Start my course'):L('Essayer le premier cours','Try the first class') %> →</a>
-        <% if(!learner){ %><a href="<%= academyJoin %>"><%= L('M’inscrire gratuitement','Sign up free') %> →</a><% }else{ %><a href="#programme"><%= L('Programme','Curriculum') %> ↓</a><% } %>
+        <a class="btn" href="<%= learner?link(nextId):academyJoin %>"><%= !state.next ? L('Mon attestation','My record') : count ? L('Reprendre le parcours','Resume course') : learner?L('Commencer ma formation','Start my course'):L('M’inscrire gratuitement','Sign up free') %> →</a>
+        <% if(!learner){ %><a href="<%= academyLogin %>"><%= L('Déjà inscrit ? Me connecter','Already registered? Sign in') %> →</a><% }else{ %><a href="#programme"><%= L('Programme','Curriculum') %> ↓</a><% } %>
       </div>
       <p class="ac-muted"><%= L('8 modules · 20 cas pratiques · Bilan final','8 modules · 20 practice cases · Final assessment') %></p>
     </div>
-    <a class="ac-preview" href="<%= link('boxes') %>">
+    <% if(learner){ %><a class="ac-preview" href="<%= link('boxes') %>">
       <%- include('partials/academy-bird',{preview:true,box:false}) %>
       <span><b><%= L('03 / Cadrer un objet','03 / Frame an object') %></b><strong><%= L('Essayer','Try it') %> ↗</strong></span>
-    </a>
+    </a><% }else{ %><div><%- include('partials/annotation-scene') %></div><% } %>
   </section>
-  <div class="container"><a class="learn-strip" href="<%= urlFor('/academy/labs') %>"><span><%= L('Niveau avancé · Polygones, masques et suivi vidéo','Advanced · Polygons, masks and video tracking') %></span><strong><%= L('Ouvrir les ateliers','Explore workshops') %> →</strong></a></div>
+  <div class="container"><a class="learn-strip" href="<%= urlFor('/academy/labs') %>"><span><%= L('Niveau avancé · Polygones, masques et suivi vidéo','Advanced · Polygons, masks and video tracking') %></span><strong><%= learner?L('Ouvrir les ateliers','Explore workshops'):L('Accès membre','Members only') %> →</strong></a></div>
   <section class="container ac-program" id="programme">
     <aside>
       <p class="ac-kicker"><%= L('VOTRE PARCOURS','YOUR COURSE') %></p>
@@ -47,17 +47,17 @@ const accountUrl=learner ? urlFor('/candidate-account') : academyLogin; %>
         <p><%= L('Votre meilleur résultat est conservé pour chaque étape. Réussissez toutes les questions pour la valider.','Your best score is saved for each step. Answer every question correctly to complete it.') %></p>
         <a href="<%= accountUrl %>"><%= L('Mon espace candidat','My candidate account') %> →</a>
       <% } else { %>
-        <p><%= L('Découvrez un cas corrigé par module. Créez votre profil candidat gratuit pour traiter les lots complets, enregistrer vos résultats et passer le bilan.','Try one practice case per module. Create your free candidate profile to work through full batches, save scores and take the assessment.') %></p>
+        <p><%= L('Une fois connecté, suivez les modules à votre rythme. Votre compte conserve vos meilleurs résultats et vous donne accès au bilan.','Once signed in, work through the modules at your pace. Your account saves your best scores and unlocks the assessment.') %></p>
         <a href="<%= accountUrl %>"><%= L('Me connecter','Sign in') %> →</a>
         <a href="<%= urlFor('/join-annotator-network') %>"><%= L('M’inscrire gratuitement','Sign up for free') %> →</a>
       <% } %>
     </aside>
     <div class="ac-list">
       <% lessons.forEach((item,i)=>{ const done=state.passed.includes(item.id);const result=learner?.academy?.[item.id]; %>
-        <a class="<%= done?'ac-complete':'' %>" href="<%= link(item.id) %>">
+        <a class="<%= done?'ac-complete':'' %>" href="<%= learner?link(item.id):urlFor('/join-annotator-network?course='+item.id) %>">
           <span class="ac-num"><%= done?'✓':number(i+1) %></span>
           <span><b><%= item.title %></b><small><%= result ? L('Meilleur résultat','Best score')+' · '+result.best+'/'+item.questions.length : item.id==='final'?L('5 mises en situation','5 scenarios'):L('Démonstration · Pratique · Évaluation','Walkthrough · Practice · Assessment') %><%= done?L(' · Validé',' · Complete'):'' %></small></span>
-          <span aria-hidden="true">↗</span>
+          <span aria-hidden="true"><%= learner?'↗':'🔒' %></span>
         </a>
       <% }) %>
     </div>

@@ -31,7 +31,7 @@ def scene(exam):
   rect((x,y,x+9+i%21,y+1),'#b4d7bf')
  return im
 for exam in [False,True]:
- output='public/'+('flight-b' if exam else 'flight-a')+'.mp4'
+ output='lib/academy-media/'+('flight-b' if exam else 'flight-a')+'.mp4'
  p=subprocess.Popen(['ffmpeg','-loglevel','error','-y','-f','rawvideo','-pix_fmt','rgb24','-s','600x400','-r','12','-i','-','-an','-vcodec','libx264','-crf','18','-g','12','-pix_fmt','yuv420p','-movflags','+faststart',output],stdin=subprocess.PIPE)
  bg=scene(exam)
  for frame in range(61):

@@ -8,9 +8,8 @@ const next=labs.find(k=>k!=='exam'&&!done(k)&&k!==id)||'exam'; %>
 <div><p class="ac-kicker">THE WEALTHY WALK · <%= L('VISION PAR ORDINATEUR','COMPUTER VISION') %></p>
 <h1><%= meta.title %></h1>
 <p><%= item?.intro||L('Entraînez-vous à annoter des images et des vidéos. Validez les cinq ateliers pour accéder à l’examen pratique.','Practice image and video annotation. Pass all five workshops to unlock the practical exam.') %></p>
-<% if(!learner){ %><p><a class="btn" href="<%= academyJoin %>"><%= L('Débloquer les ateliers gratuitement','Unlock free workshops') %> →</a></p><p><a href="<%= academyLogin %>"><%= L('Se connecter','Sign in') %></a> <%= L('si vous avez déjà un compte. Le premier atelier est en accès libre.','if you have an account. Try the first workshop without signing up.') %></p>
-<% }else{ %><progress max="5" value="<%= count %>" aria-label="<%= L('Ateliers validés','Workshops passed') %>"></progress> <strong><%= count %>/5 <%= L('validés','passed') %></strong><% } %></div>
-<% if(!id){ %><video muted playsinline preload="metadata" aria-hidden="true" src="/flight-a.mp4#t=0.1"></video><% } %>
+<progress max="5" value="<%= count %>" aria-label="<%= L('Ateliers validés','Workshops passed') %>"></progress> <strong><%= count %>/5 <%= L('validés','passed') %></strong></div>
+<% if(!id){ %><video muted playsinline preload="metadata" aria-hidden="true" src="/academy/media/flight-a.mp4#t=0.1"></video><% } %>
 </header>
 <% if(!id){ %>
 <div class="vl-grid">
@@ -24,7 +23,7 @@ const next=labs.find(k=>k!=='exam'&&!done(k)&&k!==id)||'exam'; %>
 <% Object.entries(report.scores).forEach(([k,v])=>{ %><p><%= content[k].title %> · <%= v %> %</p><% }) %>
 <% if(report.note){ %><p><strong><%= L('Retour de l’équipe','Reviewer feedback') %></strong><br><%= report.note %></p><% } %></section><% } %>
 <% if(exam && !eligible && learner){ %><p class="vl-panel"><%= L('Connectez-vous et validez les cinq ateliers pour ouvrir les trois épreuves.','Sign in and pass all five workshops to open the three tasks.') %> <a href="<%= link() %>"><%= L('Voir les ateliers','View workshops') %></a></p><% } %>
-<% if((learner||id==='polygon')&&(!exam||allowed)){ %>
+<% if(!exam||allowed){ %>
 <% if(exam){ %><p><%= item.tip %></p><% } %>
 <% if(error||result){ %><div class="vl-panel" id="result" role="status">
 <% if(error){ %><%= error %><% }else{ const passed=result.score>=threshold(id); %>
@@ -51,7 +50,7 @@ const next=labs.find(k=>k!=='exam'&&!done(k)&&k!==id)||'exam'; %>
 <% if(k==='mask'){ %><div class="vl-mask">
 <% [...(exam?references.examMask:references.mask).join('')].forEach((v,i)=>{ %><button type="button" aria-pressed="false" class="<%= v==='#'?'orange':'' %>" aria-label="<%= String.fromCharCode(65+Math.floor(i/12))+(i%12+1)+' '+(v==='#'?'orange':L('fond','background')) %>"></button><% }) %></div>
 <% }else{ %><div class="vl-board">
-<% if(k==='tracking'){ %><video muted playsinline preload="auto" src="/flight-<%= exam?'b':'a' %>.mp4"></video><% } %>
+<% if(k==='tracking'){ %><video muted playsinline preload="auto" src="/academy/media/flight-<%= exam?'b':'a' %>.mp4"></video><% } %>
 <svg viewBox="0 0 600 400" aria-label="<%= content[k].title %>">
 <% if(k==='polygon'){ %><polygon fill="#f89339" points="<%= (exam?references.exam:references.polygon).map(p=>p.join(',')).join(' ') %>"/><polygon class="vl-line"/><% } %><g></g></svg></div>
 <% if(k==='tracking'){ %><div class="vl-tools"><button type="button" data-play>▶ <%= L('Lire','Play') %></button><% [0,30,60].forEach((n,i)=>{ %><button type="button" data-frame="<%= i %>"><%= L('Image','Frame') %> <%= n %></button><% }) %></div><% } %>
