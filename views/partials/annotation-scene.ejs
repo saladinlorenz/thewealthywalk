@@ -1,5 +1,6 @@
 <figure class="annotation-scene">
-  <div class="scene-toolbar"><span><%= locale === 'fr' ? 'L’annotation en pratique' : 'Annotation in practice' %></span><span class="scene-demo"><%= locale === 'fr' ? 'Scène illustrée' : 'Illustrated scene' %></span></div>
+  <% if(typeof coverOnly==="undefined"){ %><div class="scene-toolbar"><span><%= locale === 'fr' ? 'L’annotation en pratique' : 'Annotation in practice' %></span><span class="scene-demo"><%= locale === 'fr' ? 'Scène illustrée' : 'Illustrated scene' %></span></div>
+  <% } %>
   <svg class="scene-art" viewBox="0 0 640 440" role="img" aria-label="<%= locale === 'fr' ? 'Illustration originale : une voiture et un piéton entourés de boîtes, un passage piéton délimité par un polygone.' : 'Original illustration: a car and pedestrian marked with boxes, a crossing outlined with a polygon.' %>">
     <defs>
       <linearGradient id="scene-sky" x2="0" y2="1"><stop stop-color="#a5bce5"/><stop offset="1" stop-color="#edf2fa"/></linearGradient>
@@ -33,6 +34,7 @@
       <g fill="#132d3c" stroke="none" font-family="Inter, sans-serif" font-size="12"><rect x="405" y="354" width="180" height="24" rx="3" fill="#63e1d0"/><text x="414" y="371"><%= locale === 'fr' ? 'passage piéton · polygone' : 'crossing · polygon' %></text></g>
     </g>
   </svg>
-  <figcaption><span><%= locale === 'fr' ? 'Exemple fictif · boîtes et polygone' : 'Fictional example · boxes and polygon' %></span><button type="button" class="scene-toggle" aria-pressed="true" data-scene-toggle><%= locale === 'fr' ? 'Annotations' : 'Labels' %> <span aria-hidden="true">◉</span></button></figcaption>
+  <% if(typeof coverOnly==="undefined"){ %><figcaption><span><%= locale === 'fr' ? 'Exemple fictif · boîtes et polygone' : 'Fictional example · boxes and polygon' %></span><button type="button" class="scene-toggle" aria-pressed="true" data-scene-toggle><%= locale === 'fr' ? 'Annotations' : 'Labels' %> <span aria-hidden="true">◉</span></button></figcaption>
   <div class="scene-text"><span class="scene-type">TEXT / NLP</span><p>« Où en est ma commande ? »</p><code>intent: track_order</code></div>
+  <% } %>
 </figure>

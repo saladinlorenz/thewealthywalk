@@ -34,7 +34,7 @@ const accountUrl=learner ? urlFor('/candidate-account') : academyLogin; %>
     <% if(learner){ %><a class="ac-preview" href="<%= link('boxes') %>">
       <%- include('partials/academy-bird',{preview:true,box:false}) %>
       <span><b><%= L('03 / Cadrer un objet','03 / Frame an object') %></b><strong><%= L('Essayer','Try it') %> ↗</strong></span>
-    </a><% }else{ %><div><%- include('partials/annotation-scene') %></div><% } %>
+    </a><% }else{ %><div><%- include('partials/annotation-scene',{coverOnly:true}) %></div><% } %>
   </section>
   <div class="container"><a class="learn-strip" href="<%= urlFor('/academy/labs') %>"><span><%= L('Niveau avancé · Polygones, masques et suivi vidéo','Advanced · Polygons, masks and video tracking') %></span><strong><%= learner?L('Ouvrir les ateliers','Explore workshops'):L('Accès membre','Members only') %> →</strong></a></div>
   <section class="container ac-program" id="programme">
